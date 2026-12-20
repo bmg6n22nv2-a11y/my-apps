@@ -1,0 +1,2270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpeakFull Studio — ビジネス英語スピーキング</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55); }
+      70% { transform: scale(1); box-shadow: 0 0 0 18px rgba(225, 29, 72, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    }
+    .mic-recording {
+      animation: pulse-ring 1.6s infinite;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .diff-token {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin: 2px;
+      font-size: 0.875rem;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 text-white flex items-center justify-center shadow-sm flex-shrink-0">
+          <i class="ph-bold ph-microphone-stage text-xl"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-none truncate">SpeakFull Studio</h1>
+          <p class="text-[11px] text-slate-500 font-medium mt-0.5 hidden sm:block">口頭英作文 × 独り言英会話トレーニング</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold">
+          <i class="ph-fill ph-fire text-amber-500"></i>
+          <span id="headerStreak">0日連続</span>
+        </div>
+        <button id="openSettingsBtn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+          <i class="ph-bold ph-gear text-sm"></i>
+          <span class="hidden sm:inline">設定</span>
+          <span id="apiDot" class="w-2 h-2 rounded-full bg-slate-300" title="AI API状態"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-5xl mx-auto px-4 flex gap-1 overflow-x-auto border-t border-slate-100">
+      <button type="button" data-tab="home" class="nav-tab px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-indigo-600 text-indigo-700 flex items-center gap-1.5 whitespace-nowrap transition">
+        <i class="ph-bold ph-house text-base"></i> ホーム
+      </button>
+      <button type="button" data-tab="oral" class="nav-tab px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+        <i class="ph-bold ph-lightning text-base"></i> 口頭英作文
+      </button>
+      <button type="button" data-tab="monologue" class="nav-tab px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+        <i class="ph-bold ph-chats-circle text-base"></i> 独り言英会話
+      </button>
+      <button type="button" data-tab="history" class="nav-tab px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition">
+        <i class="ph-bold ph-clock-counter-clockwise text-base"></i> 復習・履歴
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <section id="panel-home" class="tab-panel active space-y-6">
+      <!-- Greeting & Daily Goals -->
+      <div class="bg-gradient-to-br from-indigo-900 via-slate-900 to-indigo-950 text-white rounded-2xl p-5 sm:p-6 shadow-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <div>
+            <p id="todayDateLabel" class="text-xs text-indigo-300 font-semibold"></p>
+            <h2 class="text-xl sm:text-2xl font-extrabold mt-1">今日のスピーキング目標</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs font-bold flex items-center gap-1.5">
+              <i class="ph-fill ph-fire text-amber-400"></i>
+              <span id="homeStreakText">連続 0 日</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-white/10 rounded-xl p-4 border border-white/10 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-indigo-100 flex items-center gap-1.5"><i class="ph-bold ph-lightning text-amber-300"></i> 口頭英作文</span>
+              <span id="goalOralText" class="font-mono font-bold">0 / 10 問</span>
+            </div>
+            <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
+              <div id="goalOralBar" class="h-full bg-amber-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-white/10 rounded-xl p-4 border border-white/10 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-indigo-100 flex items-center gap-1.5"><i class="ph-bold ph-chats-circle text-emerald-300"></i> 独り言英会話</span>
+              <span id="goalMonoText" class="font-mono font-bold">0 / 1 回</span>
+            </div>
+            <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
+              <div id="goalMonoBar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+          <p class="text-xs font-semibold text-slate-500">累計口頭英作文</p>
+          <p id="kpiTotalOral" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">問回答</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+          <p class="text-xs font-semibold text-slate-500">口頭英作文 合格率</p>
+          <p id="kpiOralPassRate" class="text-2xl font-extrabold text-emerald-600 mt-1">--%</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">基準: 一致率85%以上</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+          <p class="text-xs font-semibold text-slate-500">独り言 平均WPM</p>
+          <p id="kpiAvgWpm" class="text-2xl font-extrabold text-indigo-600 mt-1">--</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">words / min</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+          <p class="text-xs font-semibold text-slate-500">要復習フレーズ</p>
+          <p id="kpiWeakCount" class="text-2xl font-extrabold text-rose-600 mt-1">0</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">件（間違い回数1以上）</p>
+        </div>
+      </div>
+
+      <!-- Quick Start Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">
+              <i class="ph-bold ph-lightning"></i> インプット・瞬発力
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">口頭英作文トレーニング</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              日本語を見て制限時間内に英語で発話。85%一致判定、単語単位のDiff表示、苦手優先出題、TTS模範音声で瞬発力を鍛えます。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="startOralNormalBtn" class="flex-1 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition">
+              通常トレーニング
+            </button>
+            <button type="button" id="startOralWeakBtn" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bold transition">
+              苦手のみ復習
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">
+              <i class="ph-bold ph-chats-circle"></i> アウトプット・発話構成力
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">独り言英会話（1分間）</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              ビジネスのお題に対して15秒準備→60秒発話。WPM・フィラー語を自動計測し、AI（Gemini）で文法修正・表現提案・模範解答を取得できます。
+            </p>
+          </div>
+          <button type="button" id="startMonoBtn" class="w-full px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">
+            独り言英会話を始める
+          </button>
+        </div>
+      </div>
+
+      <!-- Speech API Support Notice -->
+      <div id="browserNotice" class="hidden rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-800 flex items-start gap-2.5">
+        <i class="ph-fill ph-warning-circle text-amber-500 text-base mt-0.5 flex-shrink-0"></i>
+        <span id="browserNoticeText"></span>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ORAL COMPOSITION ==================== -->
+    <section id="panel-oral" class="tab-panel space-y-5">
+      <!-- Controls Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="oralCategorySelect" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">全カテゴリ</option>
+            <option value="Meeting">会議・議論</option>
+            <option value="Presentation">プレゼン・要約</option>
+            <option value="Negotiation">交渉・調整</option>
+            <option value="Daily">日常ビジネス・報告</option>
+          </select>
+
+          <select id="oralTimerSetting" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" title="発話開始の目標時間">
+            <option value="3">瞬発: 3秒</option>
+            <option value="5" selected>瞬発: 5秒</option>
+            <option value="10">瞬発: 10秒</option>
+            <option value="0">タイマーなし</option>
+          </select>
+
+          <select id="oralRateSelect" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" title="正解音声の速度">
+            <option value="0.8">音声 0.8x</option>
+            <option value="1.0" selected>音声 1.0x</option>
+            <option value="1.2">音声 1.2x</option>
+          </select>
+
+          <button type="button" id="oralWeakToggleBtn" class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition">
+            苦手のみ: OFF
+          </button>
+        </div>
+
+        <button type="button" id="generateOralBtn" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold flex items-center gap-1.5 transition">
+          <i class="ph-bold ph-sparkle"></i> AIで5問追加
+        </button>
+      </div>
+
+      <!-- Training Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="oralCatBadge" class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">Meeting</span>
+            <span id="oralMistakeBadge" class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600">間違い: 0回</span>
+            <span id="oralPoolBadge" class="text-[11px] text-slate-400 font-medium"></span>
+          </div>
+          <div id="oralCountdownBox" class="flex items-center gap-1.5 text-xs font-bold text-slate-600">
+            <i class="ph-bold ph-timer text-indigo-500"></i>
+            <span id="oralCountdownText">5秒</span>
+          </div>
+        </div>
+
+        <!-- Japanese Prompt -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">日本語を口頭で英訳してください</span>
+            <button type="button" id="oralHintBtn" class="text-[11px] font-semibold text-indigo-600 hover:underline">
+              ヒントを表示
+            </button>
+          </div>
+          <h2 id="oralJaPrompt" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed"></h2>
+          <p id="oralHintText" class="hidden text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5"></p>
+        </div>
+
+        <!-- Voice Recognition Display -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-slate-600">あなたの回答（音声認識テキスト）</span>
+            <span id="oralRecStatus" class="font-semibold text-slate-400">待機中</span>
+          </div>
+          <div id="oralLiveTranscript" class="min-h-[68px] p-3.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-800 leading-relaxed">
+            <span class="text-slate-400 italic text-xs">マイクボタンを押して話し、言い終わったらもう一度押して判定します。</span>
+          </div>
+        </div>
+
+        <!-- Mic & Primary Actions -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <button type="button" id="oralMicBtn" class="w-16 h-16 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow-lg transition focus:outline-none">
+            <i id="oralMicIcon" class="ph-bold ph-microphone text-2xl"></i>
+          </button>
+          <button type="button" id="oralCheckBtn" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition disabled:opacity-40" disabled>
+            <i class="ph-bold ph-check-circle"></i> 判定する
+          </button>
+          <button type="button" id="oralShowAnswerBtn" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
+            答えを見る
+          </button>
+          <button type="button" id="oralNextBtn" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-bold flex items-center gap-1 transition">
+            次へ <i class="ph-bold ph-arrow-right"></i>
+          </button>
+        </div>
+
+        <!-- Fallback Text Input -->
+        <div class="pt-3 border-t border-slate-100">
+          <label for="oralManualInput" class="block text-[11px] font-semibold text-slate-500 mb-1.5">
+            マイクが使えない環境ではテキスト入力で回答できます:
+          </label>
+          <div class="flex gap-2">
+            <input id="oralManualInput" type="text" placeholder="Type your English answer..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <button type="button" id="oralManualSubmitBtn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition whitespace-nowrap">
+              入力で判定
+            </button>
+          </div>
+        </div>
+
+        <!-- Result Panel -->
+        <div id="oralResultBox" class="hidden border-t border-slate-200 pt-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span id="oralScoreNum" class="text-3xl font-black text-emerald-600">--%</span>
+              <span id="oralVerdictBadge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-100 text-emerald-800">PASS</span>
+            </div>
+            <button type="button" id="oralAiJudgeBtn" class="px-3 py-1.5 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 text-xs font-bold flex items-center gap-1.5 transition">
+              <i class="ph-bold ph-sparkle"></i> 言い換え・ニュアンスをAI評価
+            </button>
+          </div>
+
+          <!-- Expected Sentence & Audio -->
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-500">模範解答</span>
+              <button type="button" id="oralPlayBtn" class="px-3 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold flex items-center gap-1.5 transition">
+                <i class="ph-bold ph-speaker-high"></i> <span id="oralPlayLabel">音声再生</span>
+              </button>
+            </div>
+            <p id="oralExpectedText" class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed"></p>
+          </div>
+
+          <!-- Word Diff -->
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-slate-500">単語差分チェック（正規化比較）</span>
+              <span class="text-[11px] text-slate-400">緑:一致 / 赤:置換 / 黄:抜け / 灰:余分</span>
+            </div>
+            <div id="oralDiffContainer" class="p-3 rounded-xl bg-white border border-slate-200 min-h-[48px] flex flex-wrap items-center"></div>
+          </div>
+
+          <!-- AI Semantic Evaluation -->
+          <div id="oralAiBox" class="hidden rounded-xl border border-violet-200 bg-violet-50/70 p-3.5 text-xs text-slate-700 space-y-1.5 leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MONOLOGUE ==================== -->
+    <section id="panel-monologue" class="tab-panel space-y-5">
+      <!-- Topic Selector Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="monoTopicCat" class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-100">ビジネス意見</span>
+            <span class="text-xs font-bold text-slate-500">今日のお題</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="monoPrepSelect" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-slate-700">
+              <option value="0">準備なし</option>
+              <option value="15" selected>準備 15秒</option>
+              <option value="30">準備 30秒</option>
+            </select>
+            <select id="monoDurationSelect" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-slate-700">
+              <option value="30">回答 30秒</option>
+              <option value="60" selected>回答 60秒</option>
+              <option value="90">回答 90秒</option>
+            </select>
+            <button type="button" id="monoShuffleBtn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1 transition">
+              <i class="ph-bold ph-shuffle"></i> 別のお題
+            </button>
+          </div>
+        </div>
+
+        <h2 id="monoTopicJa" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed"></h2>
+        <p id="monoTopicEn" class="text-xs sm:text-sm text-slate-500 italic"></p>
+
+        <!-- Custom Topic Input -->
+        <details class="text-xs">
+          <summary class="cursor-pointer font-semibold text-indigo-600 hover:underline select-none">オリジナルのお題を設定する</summary>
+          <div class="flex gap-2 mt-2">
+            <input id="monoCustomInput" type="text" placeholder="例: リモートワークのメリット・デメリットについて" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <button type="button" id="monoSetCustomBtn" class="px-3 py-2 rounded-xl bg-slate-800 text-white font-bold text-xs whitespace-nowrap">適用</button>
+          </div>
+        </details>
+      </div>
+
+      <!-- Session Stage Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div id="monoTimerCircle" class="w-16 h-16 rounded-2xl bg-slate-900 text-white flex flex-col items-center justify-center flex-shrink-0">
+              <span id="monoPhaseLabel" class="text-[10px] font-bold text-slate-300 uppercase">READY</span>
+              <span id="monoTimerNum" class="text-xl font-black font-mono leading-none mt-0.5">60</span>
+            </div>
+            <div>
+              <p id="monoStatusHeading" class="text-sm font-bold text-slate-900">準備ができたら開始してください</p>
+              <p id="monoStatusSub" class="text-xs text-slate-500 mt-0.5">15秒の構成メモ後に自動で録音が開始されます。</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="monoStartBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+              <i class="ph-bold ph-play"></i> 開始
+            </button>
+            <button type="button" id="monoSkipPrepBtn" class="hidden px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition">
+              今すぐ話し始める
+            </button>
+            <button type="button" id="monoStopBtn" class="hidden px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+              <i class="ph-bold ph-stop"></i> 終了して解析
+            </button>
+            <button type="button" id="monoResetBtn" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-bold transition">
+              リセット
+            </button>
+          </div>
+        </div>
+
+        <!-- Editable Transcript -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <label for="monoTranscriptArea" class="font-bold text-slate-600">スピーキング文字起こし（終了後に誤認識を微修正可）</label>
+            <span id="monoLiveWordCount" class="font-mono text-slate-400">0 words</span>
+          </div>
+          <textarea id="monoTranscriptArea" rows="6" placeholder="ここに発話内容がリアルタイムに表示されます。テキストを直接入力・貼り付けして添削だけ行うこともできます。" class="w-full p-3.5 rounded-xl border border-slate-200 text-sm text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50/50 focus:bg-white"></textarea>
+        </div>
+
+        <!-- Analyze Actions -->
+        <div class="flex flex-wrap items-center justify-end gap-2">
+          <button type="button" id="monoLocalAnalyzeBtn" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold transition">
+            ローカル診断・履歴保存
+          </button>
+          <button type="button" id="monoAiAnalyzeBtn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+            <i class="ph-bold ph-sparkle"></i> AI詳細添削を実行
+          </button>
+        </div>
+      </div>
+
+      <!-- Analysis Result Area -->
+      <div id="monoResultCard" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+            <i class="ph-bold ph-chart-bar text-indigo-600"></i> スピーキング分析レポート
+          </h3>
+          <span id="monoEvalModeBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">ローカル分析</span>
+        </div>
+
+        <!-- Local Metrics -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-[11px] font-semibold text-slate-500">WPM（速度）</p>
+            <p id="monoMetricWpm" class="text-xl font-black text-indigo-600 mt-0.5">0</p>
+            <p class="text-[10px] text-slate-400">目標: 100〜140</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-[11px] font-semibold text-slate-500">総語数</p>
+            <p id="monoMetricWords" class="text-xl font-black text-slate-900 mt-0.5">0</p>
+            <p id="monoMetricDuration" class="text-[10px] text-slate-400">0秒</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-[11px] font-semibold text-slate-500">フィラー語</p>
+            <p id="monoMetricFillers" class="text-xl font-black text-amber-600 mt-0.5">0</p>
+            <p id="monoMetricFillerList" class="text-[10px] text-slate-400 truncate">検出なし</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-[11px] font-semibold text-slate-500">語彙多様性</p>
+            <p id="monoMetricUnique" class="text-xl font-black text-emerald-600 mt-0.5">0%</p>
+            <p class="text-[10px] text-slate-400">ユニーク単語比率</p>
+          </div>
+        </div>
+
+        <div id="monoLocalFeedback" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed"></div>
+
+        <!-- AI Detailed Feedback -->
+        <div id="monoAiSection" class="hidden space-y-4 pt-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50/70 border border-indigo-100 rounded-xl p-4">
+            <div>
+              <p class="text-xs font-bold text-indigo-800">AI総合評価スコア</p>
+              <p id="monoAiSummary" class="text-xs text-slate-700 mt-1 leading-relaxed"></p>
+            </div>
+            <div class="text-right flex-shrink-0">
+              <span id="monoAiScore" class="text-3xl font-black text-indigo-700">--</span>
+              <span class="text-xs font-bold text-indigo-500"> / 100</span>
+            </div>
+          </div>
+
+          <!-- Corrections -->
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold text-slate-600 uppercase tracking-wider">文法・表現の改善ポイント</h4>
+            <div id="monoAiCorrections" class="space-y-2"></div>
+          </div>
+
+          <!-- Upgraded Phrases -->
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold text-slate-600 uppercase tracking-wider">使えるビジネスフレーズ3選</h4>
+            <div id="monoAiPhrases" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <!-- Model Answer -->
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs font-bold text-emerald-900">1分間スピーキング 模範解答</h4>
+              <button type="button" id="monoPlayModelBtn" class="px-3 py-1 rounded-lg bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold flex items-center gap-1 transition">
+                <i class="ph-bold ph-speaker-high"></i> <span id="monoPlayModelLabel">音声再生</span>
+              </button>
+            </div>
+            <p id="monoAiModel" class="text-sm text-slate-800 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: HISTORY & REVIEW ==================== -->
+    <section id="panel-history" class="tab-panel space-y-6">
+      <!-- Weak Oral Phrases -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">口頭英作文・要復習フレーズ</h2>
+            <p class="text-xs text-slate-500 mt-0.5">間違い回数が1以上のフレーズを一覧表示します。</p>
+          </div>
+          <button type="button" id="historyPracticeWeakBtn" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+            苦手のみを練習する
+          </button>
+        </div>
+        <div id="weakPhrasesList" class="space-y-2"></div>
+      </div>
+
+      <!-- Monologue History -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">独り言英会話・履歴ログ</h2>
+            <p class="text-xs text-slate-500 mt-0.5">過去セッションの発話内容・WPM・AI添削結果を確認できます。</p>
+          </div>
+          <span id="historyCountLabel" class="text-xs font-bold text-slate-400">0件</span>
+        </div>
+        <div id="monoHistoryList" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i class="ph-bold ph-gear text-indigo-600"></i> アプリ設定 & データ管理
+        </h3>
+        <button type="button" id="closeSettingsBtn" class="p-1 text-slate-400 hover:text-slate-700">
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label for="settingApiKey" class="block font-bold text-slate-700 mb-1">Gemini APIキー（任意・ブラウザ内保存）</label>
+          <input id="settingApiKey" type="password" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <p class="text-[11px] text-slate-400 mt-1">※ 未設定でも口頭英作文・音声認識・ローカルWPM解析は動作します。ポータルと共通のキー名 <code>shared_gemini_api_key</code> で保存されます。</p>
+        </div>
+
+        <div>
+          <label for="settingModelName" class="block font-bold text-slate-700 mb-1">使用モデル名</label>
+          <input id="settingModelName" type="text" placeholder="gemini-3-flash-preview" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+
+        <div>
+          <label for="settingGasUrl" class="block font-bold text-slate-700 mb-1">Googleスプレッドシート連携 GAS URL（任意）</label>
+          <input id="settingGasUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="settingGoalOral" class="block font-bold text-slate-700 mb-1">1日の目標（口頭英作文）</label>
+            <input id="settingGoalOral" type="number" min="1" max="100" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs">
+          </div>
+          <div>
+            <label for="settingGoalMono" class="block font-bold text-slate-700 mb-1">1日の目標（独り言回数）</label>
+            <input id="settingGoalMono" type="number" min="1" max="20" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs">
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+        <button type="button" id="saveSettingsBtn" class="flex-1 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+          設定を保存
+        </button>
+        <button type="button" id="exportDataBtn" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+          JSON書き出し
+        </button>
+        <label class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
+          JSON読込
+          <input id="importDataInput" type="file" accept="application/json" class="hidden">
+        </label>
+        <button type="button" id="resetDataBtn" class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+          データ初期化
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-3 pointer-events-none max-w-sm">
+    <i id="toastIcon" class="ph-fill ph-check-circle text-emerald-400 text-base"></i>
+    <span id="toastMessage"></span>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ============================================================
+      // 1. CONSTANTS & SEED DATA
+      // ============================================================
+      const STORAGE_KEYS = {
+        DATA: 'speakfull_studio_data_v2',
+        API_KEY: 'shared_gemini_api_key',
+        CONFIG: 'speakfull_studio_config_v2'
+      };
+
+      const PASS_THRESHOLD = 85;
+      const FILLER_WORDS = new Set(['um', 'uh', 'er', 'ah', 'hmm', 'like', 'well']);
+      const FILLER_PHRASES = ['you know', 'i mean', 'sort of', 'kind of'];
+
+      const SEED_SENTENCES = [
+        // Meeting (10)
+        { id: 'm1', category: 'Meeting', ja: '本日はお時間をいただきありがとうございます。', en: 'Thank you all for taking the time to join today.', hint: 'taking the time to ...' },
+        { id: 'm2', category: 'Meeting', ja: '全員揃いましたので、本題に入りましょう。', en: "Now that everyone is here, let's get down to business.", hint: 'Now that ... / get down to business' },
+        { id: 'm3', category: 'Meeting', ja: '本日の主な目的はプロジェクトの工程表を確定させることです。', en: 'Our primary objective today is to finalize the project roadmap.', hint: 'primary objective / finalize' },
+        { id: 'm4', category: 'Meeting', ja: '開発の最新状況を共有していただけますか？', en: 'Could you share the latest development updates with us?', hint: 'latest development updates' },
+        { id: 'm5', category: 'Meeting', ja: '私の見解では、現在のスケジュールは少々タイトすぎます。', en: 'From my perspective, the current timeline is slightly too aggressive.', hint: 'From my perspective / aggressive' },
+        { id: 'm6', category: 'Meeting', ja: '新機能の追加よりも安定性を優先すべきです。', en: 'We should prioritize stability over adding new features.', hint: 'prioritize A over B' },
+        { id: 'm7', category: 'Meeting', ja: 'おっしゃる意味は分かりますが、リソースの制約も考慮する必要があります。', en: 'I see your point, but we need to consider the resource constraints.', hint: 'I see your point / resource constraints' },
+        { id: 'm8', category: 'Meeting', ja: 'スケジュールが少し押していますので、先に進めましょう。', en: "We are running slightly behind schedule, so let's keep moving.", hint: 'running behind schedule' },
+        { id: 'm9', category: 'Meeting', ja: 'この件は一旦保留にして、会議外で個別に詰めましょう。', en: "Let's park this discussion for now and take it offline.", hint: 'park this discussion / take it offline' },
+        { id: 'm10', category: 'Meeting', ja: '午後5時までに議事録とタスク一覧をメール送付します。', en: 'I will send out the meeting minutes and action items by 5 PM.', hint: 'meeting minutes / action items' },
+        // Presentation (10)
+        { id: 'p1', category: 'Presentation', ja: '本日の発表の目的は、第3四半期の実績をご報告することです。', en: "The purpose of today's presentation is to report our Q3 results.", hint: 'The purpose of ... is to' },
+        { id: 'p2', category: 'Presentation', ja: 'まず背景を、次に解決策を、最後に展開計画をお話しします。', en: "First, I will cover the background, then our solution, and finally the rollout plan.", hint: 'cover / rollout plan' },
+        { id: 'p3', category: 'Presentation', ja: 'こちらのグラフを見ると、着実な右肩上がりの推移が分かります。', en: 'If you look at this chart, you will see a steady upward trend.', hint: 'steady upward trend' },
+        { id: 'p4', category: 'Presentation', ja: '売上高は前年同期比で25%増加しました。', en: 'Sales increased by 25 percent year on year.', hint: 'year on year' },
+        { id: 'p5', category: 'Presentation', ja: 'このスライドから読み取っていただきたい最重要ポイントは速度です。', en: 'The key takeaway from this slide is speed.', hint: 'key takeaway' },
+        { id: 'p6', category: 'Presentation', ja: '品質を決して妥協してはならないと強調しておきたいです。', en: "I would like to emphasize that quality must never be compromised.", hint: 'emphasize / compromise' },
+        { id: 'p7', category: 'Presentation', ja: '根本的な問題は、社内コミュニケーションが分断されている点にあります。', en: 'The core problem lies in our fragmented communication channels.', hint: 'lies in / fragmented' },
+        { id: 'p8', category: 'Presentation', ja: '要約すると、3つの確実な成長要因を特定しました。', en: 'To sum up, we have identified three tangible growth drivers.', hint: 'To sum up / tangible growth drivers' },
+        { id: 'p9', category: 'Presentation', ja: '手短に言うと、自動化への投資は即座にリターンをもたらします。', en: 'In short, investing in automation will yield immediate returns.', hint: 'In short / yield immediate returns' },
+        { id: 'p10', category: 'Presentation', ja: '以上で私の発表を終わります。ご質問はありますか？', en: 'That brings me to the end of my presentation. Do you have any questions?', hint: 'brings me to the end' },
+        // Negotiation (10)
+        { id: 'n1', category: 'Negotiation', ja: '双方にとって納得できる着地点を見つけましょう。', en: "Let's find a middle ground that works for both sides.", hint: 'middle ground' },
+        { id: 'n2', category: 'Negotiation', ja: '条件を見直す代わりに、納期を前倒しできますか？', en: 'In exchange for revising the terms, could you move the deadline forward?', hint: 'In exchange for / move forward' },
+        { id: 'n3', category: 'Negotiation', ja: '予算に限りがあるため、段階的な導入を提案したいです。', en: 'Due to budget limitations, we would like to propose a phased rollout.', hint: 'phased rollout' },
+        { id: 'n4', category: 'Negotiation', ja: 'そのご提案は非常に魅力的ですが、承認に少し時間が必要です。', en: 'That proposal is very appealing, but we need some time to get approval.', hint: 'appealing / get approval' },
+        { id: 'n5', category: 'Negotiation', ja: '契約条件を確定する前に、リスクを明確にしておきましょう。', en: 'Before finalizing the contract terms, let us clarify the potential risks.', hint: 'clarify the potential risks' },
+        { id: 'n6', category: 'Negotiation', ja: '長期契約であれば、割引をご提示することが可能です。', en: 'We can offer a discount if you commit to a long-term contract.', hint: 'commit to' },
+        { id: 'n7', category: 'Negotiation', ja: '社内チームと確認の上、今週金曜日までにご回答します。', en: 'I will check with our internal team and get back to you by Friday.', hint: 'get back to you' },
+        { id: 'n8', category: 'Negotiation', ja: 'このアプローチは為替変動リスクを効果的に軽減します。', en: 'This approach effectively mitigates our foreign exchange risk.', hint: 'effectively mitigates' },
+        { id: 'n9', category: 'Negotiation', ja: '共通認識を持つため、合意事項を復唱させてください。', en: 'Just to make sure we are on the same page, let me recap what we agreed on.', hint: 'on the same page / recap' },
+        { id: 'n10', category: 'Negotiation', ja: '柔軟にご対応いただき、心より感謝申し上げます。', en: 'We truly appreciate your flexibility on this matter.', hint: 'appreciate your flexibility' },
+        // Daily (10)
+        { id: 'd1', category: 'Daily', ja: '進捗に遅れが出そうなので、早めに共有しておきます。', en: 'It looks like we might fall behind, so I wanted to flag this early.', hint: 'fall behind / flag this early' },
+        { id: 'd2', category: 'Daily', ja: '資料のレビューをお願いできますか？急ぎではありません。', en: 'Could you review this document whenever you have a moment? There is no rush.', hint: 'There is no rush' },
+        { id: 'd3', category: 'Daily', ja: '現在、優先順位の高い別の案件に対応しています。', en: 'I am currently tied up with another high-priority project.', hint: 'tied up with' },
+        { id: 'd4', category: 'Daily', ja: 'フィードバックありがとうございます。すぐに修正を反映します。', en: 'Thank you for your feedback. I will incorporate the changes right away.', hint: 'incorporate the changes' },
+        { id: 'd5', category: 'Daily', ja: '念のため、添付ファイルが開けるかご確認ください。', en: 'Just to be safe, please check whether you can open the attached file.', hint: 'Just to be safe' },
+        { id: 'd6', category: 'Daily', ja: '認識に食い違いがないよう、詳細をメールで送ります。', en: 'To avoid any misunderstandings, I will send the details by email.', hint: 'avoid any misunderstandings' },
+        { id: 'd7', category: 'Daily', ja: '午後の会議を30分後ろにずらすことは可能でしょうか？', en: 'Would it be possible to push back this afternoon meeting by 30 minutes?', hint: 'push back ... by' },
+        { id: 'd8', category: 'Daily', ja: 'この課題への対処には、自動化ツールが効果的です。', en: 'An automation tool would be effective in tackling this issue.', hint: 'tackling this issue' },
+        { id: 'd9', category: 'Daily', ja: '今日はここまでにして、続きは明日の朝確認しましょう。', en: "Let's wrap up for today and pick this up again tomorrow morning.", hint: 'wrap up / pick this up' },
+        { id: 'd10', category: 'Daily', ja: '何かサポートが必要でしたら、いつでも声をかけてください。', en: 'If you need any support, please feel free to reach out anytime.', hint: 'feel free to reach out' }
+      ];
+
+      const SEED_TOPICS = [
+        { category: '働き方', ja: 'リモートワークと出社勤務のハイブリッド型について、あなたの意見を述べてください。', en: 'What is your opinion on hybrid work combining remote work and office attendance?' },
+        { category: 'テクノロジー', ja: '生成AIはあなたの日常業務をどのように変えましたか？', en: 'How has generative AI changed your daily work?' },
+        { category: 'マネジメント', ja: '良いリーダーに最も必要な資質は何だと思いますか？理由も教えてください。', en: 'What do you think is the most important quality of a good leader, and why?' },
+        { category: 'プロジェクト', ja: '最近仕事で直面した課題と、それをどう解決したか説明してください。', en: 'Describe a recent challenge you faced at work and how you solved it.' },
+        { category: 'キャリア', ja: '今後3年間で仕事上達成したい目標について話してください。', en: 'Talk about a professional goal you want to achieve in the next three years.' },
+        { category: '会議', ja: 'オンライン会議を効率的かつ生産的に進めるための工夫を挙げてください。', en: 'What practices make online meetings more efficient and productive?' },
+        { category: '顧客対応', ja: 'クライアントと意見が対立したとき、どのように合意形成を図りますか？', en: 'How do you build consensus when you disagree with a client?' },
+        { category: '時間管理', ja: 'タスクが多すぎるとき、どのように優先順位をつけていますか？', en: 'How do you prioritize your tasks when you have too much on your plate?' },
+        { category: '市場・社会', ja: '持続可能性（サステナビリティ）への投資は企業価値を高めると思いますか？', en: 'Do you think investing in sustainability increases corporate value?' },
+        { category: '自己紹介', ja: 'あなたの強みと、今の仕事にどう活きているかを1分で説明してください。', en: 'Explain your key strengths and how they help you in your current role.' },
+        { category: '意思決定', ja: 'データ重視の判断と経験に基づく直感、どちらを重視しますか？', en: 'Which do you rely on more when making decisions: data or intuition?' },
+        { category: '学習', ja: '英語学習を継続するために工夫している習慣について話してください。', en: 'Talk about the habits you use to stay consistent with learning English.' }
+      ];
+
+      // ============================================================
+      // 2. HELPERS
+      // ============================================================
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getLocalDateKey(date = new Date()) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function getYesterdayKey() {
+        const d = new Date();
+        d.setDate(d.getDate() - 1);
+        return getLocalDateKey(d);
+      }
+
+      function formatJaDate(date = new Date()) {
+        return date.toLocaleDateString('ja-JP', {
+          year: 'numeric', month: 'long', day: 'numeric', weekday: 'short'
+        });
+      }
+
+      function showToast(message, type = 'success') {
+        const toast = document.getElementById('toast');
+        const icon = document.getElementById('toastIcon');
+        const msg = document.getElementById('toastMessage');
+        msg.textContent = message;
+        if (type === 'error') {
+          icon.className = 'ph-fill ph-warning-circle text-rose-400 text-base';
+        } else if (type === 'info') {
+          icon.className = 'ph-fill ph-info text-sky-400 text-base';
+        } else {
+          icon.className = 'ph-fill ph-check-circle text-emerald-400 text-base';
+        }
+        toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 3200);
+      }
+
+      // ============================================================
+      // 3. STATE & STORAGE
+      // ============================================================
+      function createDefaultData() {
+        return {
+          sentences: SEED_SENTENCES.map(s => ({ ...s, mistakeCount: 0, attemptCount: 0, lastPracticed: '' })),
+          stats: {
+            streak: 0,
+            lastStudyDate: '',
+            todayDate: getLocalDateKey(),
+            todayOral: 0,
+            todayMono: 0,
+            totalOral: 0,
+            totalOralPassed: 0,
+            wpmSamples: []
+          },
+          history: []
+        };
+      }
+
+      function createDefaultConfig() {
+        return {
+          modelName: 'gemini-3-flash-preview',
+          gasUrl: '',
+          goalOral: 10,
+          goalMono: 1
+        };
+      }
+
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.DATA);
+          if (!raw) return createDefaultData();
+          const parsed = JSON.parse(raw);
+          const def = createDefaultData();
+          const mergedSentences = Array.isArray(parsed.sentences) && parsed.sentences.length > 0
+            ? parsed.sentences
+            : def.sentences;
+          const stats = { ...def.stats, ...(parsed.stats || {}) };
+          if (stats.todayDate !== getLocalDateKey()) {
+            stats.todayDate = getLocalDateKey();
+            stats.todayOral = 0;
+            stats.todayMono = 0;
+          }
+          return {
+            sentences: mergedSentences,
+            stats,
+            history: Array.isArray(parsed.history) ? parsed.history : []
+          };
+        } catch {
+          return createDefaultData();
+        }
+      }
+
+      function loadConfig() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.CONFIG);
+          return raw ? { ...createDefaultConfig(), ...JSON.parse(raw) } : createDefaultConfig();
+        } catch {
+          return createDefaultConfig();
+        }
+      }
+
+      const state = {
+        activeTab: 'home',
+        data: loadData(),
+        config: loadConfig(),
+        oral: {
+          current: null,
+          weakOnly: false,
+          category: 'all',
+          transcript: '',
+          interim: '',
+          isRecording: false,
+          lastEval: null,
+          timerId: null
+        },
+        mono: {
+          topic: SEED_TOPICS[0],
+          phase: 'idle', // 'idle' | 'prep' | 'speaking' | 'done'
+          remainingSec: 60,
+          elapsedSpeakSec: 0,
+          speakStartMs: 0,
+          finalText: '',
+          interimText: '',
+          isRecording: false,
+          sessionId: null,
+          lastLocal: null,
+          lastAi: null,
+          timerId: null
+        }
+      };
+
+      function getApiKey() {
+        return (localStorage.getItem(STORAGE_KEYS.API_KEY) || '').trim();
+      }
+
+      function saveData() {
+        localStorage.setItem(STORAGE_KEYS.DATA, JSON.stringify(state.data));
+        updateHeaderAndDot();
+      }
+
+      function saveConfig() {
+        localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(state.config));
+        updateHeaderAndDot();
+      }
+
+      function recordStudyActivity() {
+        const today = getLocalDateKey();
+        const stats = state.data.stats;
+        if (stats.todayDate !== today) {
+          stats.todayDate = today;
+          stats.todayOral = 0;
+          stats.todayMono = 0;
+        }
+        if (stats.lastStudyDate !== today) {
+          stats.streak = stats.lastStudyDate === getYesterdayKey() ? (stats.streak + 1) : 1;
+          stats.lastStudyDate = today;
+        }
+      }
+
+      function updateHeaderAndDot() {
+        const stats = state.data.stats;
+        const effectiveStreak = (stats.lastStudyDate === getLocalDateKey() || stats.lastStudyDate === getYesterdayKey())
+          ? stats.streak : 0;
+        document.getElementById('headerStreak').textContent = `${effectiveStreak}日連続`;
+        document.getElementById('homeStreakText').textContent = `連続 ${effectiveStreak} 日`;
+
+        const dot = document.getElementById('apiDot');
+        if (getApiKey()) {
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+          dot.title = 'Gemini APIキー設定済み';
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-slate-300';
+          dot.title = 'Gemini APIキー未設定（ローカルモード）';
+        }
+      }
+
+      // ============================================================
+      // 4. AUDIO SERVICE (TTS & STT)
+      // ============================================================
+      let cachedVoices = [];
+      function refreshVoices() {
+        if ('speechSynthesis' in window) {
+          cachedVoices = window.speechSynthesis.getVoices();
+        }
+      }
+      if ('speechSynthesis' in window) {
+        refreshVoices();
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      }
+
+      function stopSpeak() {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        document.getElementById('oralPlayLabel').textContent = '音声再生';
+        document.getElementById('monoPlayModelLabel').textContent = '音声再生';
+      }
+
+      function speakText(text, rate = 1.0, onLabelChange = null) {
+        if (!text || !('speechSynthesis' in window)) {
+          showToast('お使いのブラウザは音声合成に対応していません。', 'error');
+          return;
+        }
+        stopSpeak();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = rate;
+        if (cachedVoices.length === 0) refreshVoices();
+        const voice = cachedVoices.find(v =>
+          v.lang.startsWith('en') && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Samantha') || v.name.includes('Ava'))
+        ) || cachedVoices.find(v => v.lang.startsWith('en-US')) || cachedVoices.find(v => v.lang.startsWith('en'));
+        if (voice) utter.voice = voice;
+
+        if (onLabelChange) onLabelChange('再生中...');
+        utter.onend = () => { if (onLabelChange) onLabelChange('音声再生'); };
+        utter.onerror = () => { if (onLabelChange) onLabelChange('音声再生'); };
+        window.speechSynthesis.speak(utter);
+      }
+
+      const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      function createRecognizer({ onResult, onStatus, onFatalError }) {
+        if (!SpeechRecognitionCtor) return null;
+        let rec = null;
+        let keepAlive = false;
+        let restartTimer = null;
+
+        function build() {
+          const instance = new SpeechRecognitionCtor();
+          instance.lang = 'en-US';
+          instance.continuous = true;
+          instance.interimResults = true;
+
+          instance.onresult = (event) => {
+            let finalChunk = '';
+            let interimChunk = '';
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+              const t = event.results[i][0].transcript;
+              if (event.results[i].isFinal) {
+                finalChunk += t + ' ';
+              } else {
+                interimChunk += t;
+              }
+            }
+            onResult(finalChunk, interimChunk);
+          };
+
+          instance.onerror = (event) => {
+            const err = event.error;
+            if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'audio-capture') {
+              keepAlive = false;
+              onFatalError(err === 'audio-capture'
+                ? 'マイクが検出できませんでした。テキスト入力も利用できます。'
+                : 'マイクの使用が許可されていません。ブラウザ設定をご確認ください。');
+            } else if (err === 'network') {
+              keepAlive = false;
+              onFatalError('音声認識のネットワークエラーが発生しました。');
+            }
+          };
+
+          instance.onend = () => {
+            if (keepAlive) {
+              clearTimeout(restartTimer);
+              restartTimer = setTimeout(() => {
+                if (!keepAlive) return;
+                try {
+                  rec = build();
+                  rec.start();
+                } catch {
+                  keepAlive = false;
+                  onStatus(false);
+                }
+              }, 200);
+            } else {
+              onStatus(false);
+            }
+          };
+          return instance;
+        }
+
+        return {
+          start() {
+            stopSpeak();
+            clearTimeout(restartTimer);
+            keepAlive = true;
+            try {
+              rec = build();
+              rec.start();
+              onStatus(true);
+            } catch {
+              keepAlive = false;
+              onStatus(false);
+              onFatalError('音声認識を開始できませんでした。少し待って再試行してください。');
+            }
+          },
+          stop() {
+            keepAlive = false;
+            clearTimeout(restartTimer);
+            if (rec) {
+              try { rec.stop(); } catch { /* ignore */ }
+              rec = null;
+            }
+            onStatus(false);
+          }
+        };
+      }
+
+      // ============================================================
+      // 5. NORMALIZATION, DIFF & LOCAL ANALYZER
+      // ============================================================
+      function tokenizeNormalized(text) {
+        let s = String(text || '').toLowerCase();
+        // Expand common contractions uniformly so speech recognition output matches naturally
+        const rules = [
+          [/[’‘`]/g, "'"],
+          [/\bcan't\b/g, 'cannot'],
+          [/\bwon't\b/g, 'will not'],
+          [/\bshan't\b/g, 'shall not'],
+          [/\blet's\b/g, 'let us'],
+          [/\bi'm\b/g, 'i am'],
+          [/\byou're\b/g, 'you are'],
+          [/\bwe're\b/g, 'we are'],
+          [/\bthey're\b/g, 'they are'],
+          [/\bit's\b/g, 'it is'],
+          [/\bthat's\b/g, 'that is'],
+          [/\bthere's\b/g, 'there is'],
+          [/\bwhat's\b/g, 'what is'],
+          [/\bdoesn't\b/g, 'does not'],
+          [/\bdon't\b/g, 'do not'],
+          [/\bdidn't\b/g, 'did not'],
+          [/\bisn't\b/g, 'is not'],
+          [/\baren't\b/g, 'are not'],
+          [/\bwasn't\b/g, 'was not'],
+          [/\bweren't\b/g, 'were not'],
+          [/\bhaven't\b/g, 'have not'],
+          [/\bhasn't\b/g, 'has not'],
+          [/\bhadn't\b/g, 'had not'],
+          [/\bwouldn't\b/g, 'would not'],
+          [/\bcouldn't\b/g, 'could not'],
+          [/\bshouldn't\b/g, 'should not'],
+          [/\bi'd\b/g, 'i would'],
+          [/\bi'll\b/g, 'i will'],
+          [/\bi've\b/g, 'i have'],
+          [/\bwe'll\b/g, 'we will'],
+          [/\bwe've\b/g, 'we have'],
+          [/\byou'll\b/g, 'you will'],
+          [/\bthey'll\b/g, 'they will'],
+          [/\bpercent\b/g, '%'],
+          [/\byear-on-year\b/g, 'year on year'],
+          [/\blong-term\b/g, 'long term'],
+          [/\bhigh-priority\b/g, 'high priority'],
+          [/[-–—]/g, ' ']
+        ];
+        rules.forEach(([re, rep]) => { s = s.replace(re, rep); });
+        // Keep alphanumeric and % sign
+        s = s.replace(/[^a-z0-9%\s']/g, ' ').replace(/'s\b/g, ' s').replace(/'/g, '');
+        return s.trim().split(/\s+/).filter(Boolean);
+      }
+
+      function computeWordDiff(expectedText, spokenText) {
+        const exp = tokenizeNormalized(expectedText);
+        const spk = tokenizeNormalized(spokenText);
+        const m = exp.length;
+        const n = spk.length;
+
+        if (n === 0) {
+          return {
+            score: 0,
+            passed: false,
+            diff: exp.map(t => ({ type: 'missing', expected: t })),
+            missedTokens: exp.slice()
+          };
+        }
+
+        const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+        for (let i = 0; i <= m; i++) dp[i][0] = i;
+        for (let j = 0; j <= n; j++) dp[0][j] = j;
+
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            if (exp[i - 1] === spk[j - 1]) {
+              dp[i][j] = dp[i - 1][j - 1];
+            } else {
+              dp[i][j] = Math.min(
+                dp[i - 1][j] + 1,
+                dp[i][j - 1] + 1,
+                dp[i - 1][j - 1] + 1
+              );
+            }
+          }
+        }
+
+        const maxLen = Math.max(m, n);
+        const score = maxLen === 0 ? 0 : Math.max(0, Math.round((1 - dp[m][n] / maxLen) * 100));
+        const passed = score >= PASS_THRESHOLD;
+
+        let i = m, j = n;
+        const diff = [];
+        const missedTokens = [];
+
+        while (i > 0 || j > 0) {
+          if (i > 0 && j > 0 && exp[i - 1] === spk[j - 1]) {
+            diff.unshift({ type: 'match', text: exp[i - 1] });
+            i--; j--;
+          } else if (i > 0 && j > 0 && dp[i][j] === dp[i - 1][j - 1] + 1) {
+            diff.unshift({ type: 'sub', expected: exp[i - 1], spoken: spk[j - 1] });
+            missedTokens.unshift(exp[i - 1]);
+            i--; j--;
+          } else if (i > 0 && dp[i][j] === dp[i - 1][j] + 1) {
+            diff.unshift({ type: 'missing', expected: exp[i - 1] });
+            missedTokens.unshift(exp[i - 1]);
+            i--;
+          } else {
+            diff.unshift({ type: 'extra', spoken: spk[j - 1] });
+            j--;
+          }
+        }
+
+        return { score, passed, diff, missedTokens };
+      }
+
+      function analyzeMonologueLocally(transcript, durationSec) {
+        const clean = String(transcript || '').trim();
+        const words = clean ? clean.toLowerCase().replace(/[^a-z0-9'\s-]/g, ' ').split(/\s+/).filter(Boolean) : [];
+        const wordCount = words.length;
+        const safeDuration = Math.max(1, Number(durationSec) || 60);
+        const wpm = Math.round((wordCount / safeDuration) * 60);
+        const uniqueWords = new Set(words).size;
+        const uniqueRate = wordCount > 0 ? Math.round((uniqueWords / wordCount) * 100) : 0;
+
+        const fillerHits = {};
+        words.forEach(w => {
+          if (FILLER_WORDS.has(w)) {
+            fillerHits[w] = (fillerHits[w] || 0) + 1;
+          }
+        });
+        const lowerStr = clean.toLowerCase();
+        FILLER_PHRASES.forEach(p => {
+          const matches = lowerStr.match(new RegExp(`\\b${p}\\b`, 'g'));
+          if (matches && matches.length > 0) fillerHits[p] = matches.length;
+        });
+        const fillerTotal = Object.values(fillerHits).reduce((a, b) => a + b, 0);
+        const fillerSummary = Object.entries(fillerHits).map(([k, v]) => `${k}(${v})`).join(', ');
+
+        const tips = [];
+        if (wpm < 80) tips.push('発話スピードがややゆっくりです。まずは止まらずに短いSVOの文をつなぐ練習を意識しましょう。');
+        else if (wpm <= 145) tips.push('聞き取りやすく実用的なビジネス英語スピード（WPM）です。');
+        else tips.push('発話スピードが速めです。要点の前後で一呼吸（ポーズ）を置くと説得力が増します。');
+
+        if (fillerTotal >= 3) tips.push(`フィラー語（${fillerSummary}）が多めです。代わりに "Let me think for a moment." や無音のポーズを使ってみましょう。`);
+        else if (fillerTotal === 0 && wordCount >= 20) tips.push('フィラー語が検出されず、非常にすっきりした発話です。');
+
+        if (wordCount > 0 && wordCount < 30) tips.push('主張＋理由＋具体例（PREP法）の型を使うと、1分間でも安定して語数を伸ばせます。');
+
+        return {
+          wordCount,
+          durationSec: safeDuration,
+          wpm,
+          uniqueRate,
+          fillerTotal,
+          fillerSummary: fillerSummary || '検出なし',
+          feedback: tips.join(' ')
+        };
+      }
+
+      // ============================================================
+      // 6. GEMINI API & GAS SERVICE
+      // ============================================================
+      function safeParseJson(rawText) {
+        if (!rawText) throw new Error('空のレスポンスです');
+        const cleaned = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+        try {
+          return JSON.parse(cleaned);
+        } catch {
+          const firstBrace = cleaned.indexOf('{');
+          const lastBrace = cleaned.lastIndexOf('}');
+          const firstArr = cleaned.indexOf('[');
+          const lastArr = cleaned.lastIndexOf(']');
+          if (firstArr !== -1 && lastArr > firstArr && (firstBrace === -1 || firstArr < firstBrace)) {
+            return JSON.parse(cleaned.slice(firstArr, lastArr + 1));
+          }
+          if (firstBrace !== -1 && lastBrace > firstBrace) {
+            return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+          }
+          throw new Error('JSONの解析に失敗しました');
+        }
+      }
+
+      async function callGeminiJson(systemPrompt, userPrompt) {
+        const apiKey = getApiKey();
+        if (!apiKey) {
+          throw new Error('NO_API_KEY');
+        }
+        const model = state.config.modelName || 'gemini-3-flash-preview';
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+        const payload = {
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+          generationConfig: { responseMimeType: 'application/json' }
+        };
+
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`APIエラー (${res.status}): ${errText.slice(0, 120)}`);
+        }
+        const data = await res.json();
+        const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        return safeParseJson(text);
+      }
+
+      async function syncToGas(payload) {
+        const url = (state.config.gasUrl || '').trim();
+        if (!url) return;
+        try {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+        } catch {
+          // Silent background sync failure
+        }
+      }
+
+      // ============================================================
+      // 7. TAB & CLEANUP MANAGEMENT
+      // ============================================================
+      const oralRecognizer = createRecognizer({
+        onResult(finalChunk, interimChunk) {
+          if (finalChunk) state.oral.transcript += finalChunk;
+          state.oral.interim = interimChunk;
+          renderOralLiveText();
+        },
+        onStatus(active) {
+          state.oral.isRecording = active;
+          updateOralMicUI();
+        },
+        onFatalError(msg) {
+          state.oral.isRecording = false;
+          updateOralMicUI();
+          showToast(msg, 'error');
+        }
+      });
+
+      const monoRecognizer = createRecognizer({
+        onResult(finalChunk, interimChunk) {
+          if (finalChunk) {
+            state.mono.finalText += finalChunk;
+          }
+          state.mono.interimText = interimChunk;
+          const combined = (state.mono.finalText + state.mono.interimText).trim();
+          const area = document.getElementById('monoTranscriptArea');
+          area.value = combined;
+          updateMonoWordCount();
+        },
+        onStatus(active) {
+          state.mono.isRecording = active;
+        },
+        onFatalError(msg) {
+          state.mono.isRecording = false;
+          showToast(msg, 'error');
+        }
+      });
+
+      function stopAllTimersAndAudio() {
+        clearInterval(state.oral.timerId);
+        state.oral.timerId = null;
+        clearInterval(state.mono.timerId);
+        state.mono.timerId = null;
+        if (oralRecognizer && state.oral.isRecording) oralRecognizer.stop();
+        if (monoRecognizer && state.mono.isRecording) monoRecognizer.stop();
+        stopSpeak();
+      }
+
+      function switchTab(tab) {
+        if (state.activeTab === tab) return;
+        stopAllTimersAndAudio();
+        if (state.mono.phase === 'prep' || state.mono.phase === 'speaking') {
+          state.mono.phase = 'idle';
+          renderMonoControls();
+        }
+        state.activeTab = tab;
+
+        document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+        document.getElementById(`panel-${tab}`).classList.add('active');
+
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const isCurrent = btn.dataset.tab === tab;
+          btn.className = isCurrent
+            ? 'nav-tab px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-indigo-600 text-indigo-700 flex items-center gap-1.5 whitespace-nowrap transition'
+            : 'nav-tab px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-1.5 whitespace-nowrap transition';
+        });
+
+        if (tab === 'home') renderHome();
+        if (tab === 'oral' && !state.oral.current) loadNextOralQuestion();
+        if (tab === 'history') renderHistory();
+      }
+
+      // ============================================================
+      // 8. HOME RENDER
+      // ============================================================
+      function renderHome() {
+        document.getElementById('todayDateLabel').textContent = formatJaDate();
+        const stats = state.data.stats;
+        if (stats.todayDate !== getLocalDateKey()) {
+          stats.todayDate = getLocalDateKey();
+          stats.todayOral = 0;
+          stats.todayMono = 0;
+        }
+        const gOral = Math.max(1, Number(state.config.goalOral) || 10);
+        const gMono = Math.max(1, Number(state.config.goalMono) || 1);
+
+        document.getElementById('goalOralText').textContent = `${stats.todayOral} / ${gOral} 問`;
+        document.getElementById('goalOralBar').style.width = `${Math.min(100, (stats.todayOral / gOral) * 100)}%`;
+
+        document.getElementById('goalMonoText').textContent = `${stats.todayMono} / ${gMono} 回`;
+        document.getElementById('goalMonoBar').style.width = `${Math.min(100, (stats.todayMono / gMono) * 100)}%`;
+
+        document.getElementById('kpiTotalOral').textContent = String(stats.totalOral);
+        const passRate = stats.totalOral > 0 ? Math.round((stats.totalOralPassed / stats.totalOral) * 100) : null;
+        document.getElementById('kpiOralPassRate').textContent = passRate === null ? '--%' : `${passRate}%`;
+
+        const wpmArr = Array.isArray(stats.wpmSamples) ? stats.wpmSamples : [];
+        const avgWpm = wpmArr.length > 0 ? Math.round(wpmArr.reduce((a, b) => a + b, 0) / wpmArr.length) : null;
+        document.getElementById('kpiAvgWpm').textContent = avgWpm === null ? '--' : String(avgWpm);
+
+        const weakCount = state.data.sentences.filter(s => (s.mistakeCount || 0) > 0).length;
+        document.getElementById('kpiWeakCount').textContent = String(weakCount);
+        updateHeaderAndDot();
+      }
+
+      // ============================================================
+      // 9. ORAL COMPOSITION LOGIC
+      // ============================================================
+      function getFilteredOralPool() {
+        let pool = state.data.sentences;
+        if (state.oral.category !== 'all') {
+          pool = pool.filter(s => s.category === state.oral.category);
+        }
+        if (state.oral.weakOnly) {
+          pool = pool.filter(s => (s.mistakeCount || 0) > 0);
+        }
+        return pool;
+      }
+
+      function pickWeightedSentence(pool, excludeId) {
+        if (pool.length === 0) return null;
+        let candidates = pool.length > 1 && excludeId ? pool.filter(s => s.id !== excludeId) : pool;
+        if (candidates.length === 0) candidates = pool;
+        const totalWeight = candidates.reduce((sum, item) => sum + 1 + ((item.mistakeCount || 0) * 3), 0);
+        let r = Math.random() * totalWeight;
+        for (const item of candidates) {
+          r -= (1 + ((item.mistakeCount || 0) * 3));
+          if (r <= 0) return item;
+        }
+        return candidates[0];
+      }
+
+      function startOralCountdown() {
+        clearInterval(state.oral.timerId);
+        const sec = Number(document.getElementById('oralTimerSetting').value);
+        const box = document.getElementById('oralCountdownBox');
+        const txt = document.getElementById('oralCountdownText');
+        if (sec <= 0) {
+          box.classList.add('opacity-40');
+          txt.textContent = '制限なし';
+          return;
+        }
+        box.classList.remove('opacity-40');
+        let rem = sec;
+        txt.textContent = `あと ${rem}秒`;
+        txt.className = 'text-indigo-700';
+        state.oral.timerId = setInterval(() => {
+          rem -= 1;
+          if (rem <= 0) {
+            clearInterval(state.oral.timerId);
+            txt.textContent = '発話スタート！';
+            txt.className = 'text-rose-600';
+          } else {
+            txt.textContent = `あと ${rem}秒`;
+            txt.className = rem <= 2 ? 'text-rose-600' : 'text-indigo-700';
+          }
+        }, 1000);
+      }
+
+      function loadNextOralQuestion() {
+        if (oralRecognizer && state.oral.isRecording) oralRecognizer.stop();
+        stopSpeak();
+        clearInterval(state.oral.timerId);
+
+        const pool = getFilteredOralPool();
+        document.getElementById('oralPoolBadge').textContent = `対象: ${pool.length}問`;
+
+        state.oral.transcript = '';
+        state.oral.interim = '';
+        state.oral.lastEval = null;
+        document.getElementById('oralManualInput').value = '';
+        document.getElementById('oralResultBox').classList.add('hidden');
+        document.getElementById('oralAiBox').classList.add('hidden');
+        document.getElementById('oralHintText').classList.add('hidden');
+        document.getElementById('oralCheckBtn').disabled = true;
+
+        if (pool.length === 0) {
+          state.oral.current = null;
+          document.getElementById('oralJaPrompt').textContent = state.oral.weakOnly
+            ? '要復習のフレーズはありません。通常モードで練習を続けましょう！'
+            : '該当カテゴリの問題がありません。';
+          document.getElementById('oralCatBadge').textContent = '-';
+          document.getElementById('oralMistakeBadge').textContent = '間違い: 0回';
+          document.getElementById('oralCountdownText').textContent = '-';
+          renderOralLiveText();
+          return;
+        }
+
+        const q = pickWeightedSentence(pool, state.oral.current?.id);
+        state.oral.current = q;
+
+        document.getElementById('oralCatBadge').textContent = q.category;
+        document.getElementById('oralMistakeBadge').textContent = `間違い: ${q.mistakeCount || 0}回`;
+        document.getElementById('oralJaPrompt').textContent = q.ja;
+        document.getElementById('oralHintText').textContent = q.hint ? `ヒント表現: ${q.hint}` : 'ヒントはありません';
+        renderOralLiveText();
+        startOralCountdown();
+      }
+
+      function renderOralLiveText() {
+        const el = document.getElementById('oralLiveTranscript');
+        const combined = (state.oral.transcript + state.oral.interim).trim();
+        if (!combined) {
+          el.innerHTML = '<span class="text-slate-400 italic text-xs">マイクボタンを押して話し、言い終わったらもう一度押して判定します。</span>';
+          document.getElementById('oralCheckBtn').disabled = true;
+        } else {
+          el.innerHTML = `<span>${escapeHtml(state.oral.transcript)}</span><span class="text-indigo-500">${escapeHtml(state.oral.interim)}</span>`;
+          document.getElementById('oralCheckBtn').disabled = false;
+        }
+      }
+
+      function updateOralMicUI() {
+        const btn = document.getElementById('oralMicBtn');
+        const icon = document.getElementById('oralMicIcon');
+        const status = document.getElementById('oralRecStatus');
+        if (state.oral.isRecording) {
+          btn.className = 'w-16 h-16 rounded-full bg-rose-600 hover:bg-rose-700 text-white flex items-center justify-center shadow-lg transition focus:outline-none mic-recording';
+          icon.className = 'ph-bold ph-stop text-2xl';
+          status.textContent = '録音中（もう一度押して停止・判定）';
+          status.className = 'font-bold text-rose-600';
+        } else {
+          btn.className = 'w-16 h-16 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow-lg transition focus:outline-none';
+          icon.className = 'ph-bold ph-microphone text-2xl';
+          status.textContent = '待機中';
+          status.className = 'font-semibold text-slate-400';
+        }
+      }
+
+      function renderOralDiff(diffItems) {
+        const box = document.getElementById('oralDiffContainer');
+        box.innerHTML = '';
+        diffItems.forEach(item => {
+          const span = document.createElement('span');
+          if (item.type === 'match') {
+            span.className = 'diff-token bg-emerald-50 text-emerald-800 border border-emerald-200';
+            span.textContent = item.text;
+          } else if (item.type === 'sub') {
+            span.className = 'diff-token bg-rose-50 text-rose-800 border border-rose-300';
+            span.innerHTML = `<span class="line-through text-slate-400 mr-1">${escapeHtml(item.spoken)}</span><strong>${escapeHtml(item.expected)}</strong>`;
+          } else if (item.type === 'missing') {
+            span.className = 'diff-token bg-amber-50 text-amber-900 border border-amber-300 border-dashed font-semibold';
+            span.textContent = `[抜: ${item.expected}]`;
+          } else {
+            span.className = 'diff-token bg-slate-100 text-slate-400 line-through';
+            span.textContent = item.spoken;
+          }
+          box.appendChild(span);
+        });
+      }
+
+      function evaluateOralAnswer(rawInput, { countProgress = true } = {}) {
+        const q = state.oral.current;
+        if (!q) return;
+        clearInterval(state.oral.timerId);
+
+        const spoken = String(rawInput || '').trim();
+        const result = computeWordDiff(q.en, spoken);
+        state.oral.lastEval = { spoken, ...result };
+
+        if (countProgress) {
+          q.attemptCount = (q.attemptCount || 0) + 1;
+          if (result.passed) {
+            q.mistakeCount = Math.max(0, (q.mistakeCount || 0) - 1);
+            state.data.stats.totalOralPassed += 1;
+          } else {
+            q.mistakeCount = (q.mistakeCount || 0) + 1;
+          }
+          q.lastPracticed = new Date().toISOString();
+          state.data.stats.todayOral += 1;
+          state.data.stats.totalOral += 1;
+          recordStudyActivity();
+          saveData();
+          document.getElementById('oralMistakeBadge').textContent = `間違い: ${q.mistakeCount}回`;
+
+          syncToGas({
+            type: 'oral',
+            timestamp: new Date().toLocaleString('ja-JP'),
+            category: q.category,
+            japanese: q.ja,
+            expected: q.en,
+            spoken,
+            score: result.score,
+            passed: result.passed,
+            missedTokens: result.missedTokens
+          });
+        }
+
+        const scoreEl = document.getElementById('oralScoreNum');
+        const badgeEl = document.getElementById('oralVerdictBadge');
+        scoreEl.textContent = `${result.score}%`;
+        if (result.passed) {
+          scoreEl.className = 'text-3xl font-black text-emerald-600';
+          badgeEl.textContent = 'PASS (合格)';
+          badgeEl.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-100 text-emerald-800';
+        } else {
+          scoreEl.className = 'text-3xl font-black text-rose-600';
+          badgeEl.textContent = 'REVIEW (要復習)';
+          badgeEl.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-rose-100 text-rose-800';
+        }
+
+        document.getElementById('oralExpectedText').textContent = q.en;
+        renderOralDiff(result.diff);
+        document.getElementById('oralAiBox').classList.add('hidden');
+        document.getElementById('oralResultBox').classList.remove('hidden');
+      }
+
+      async function handleOralAiJudge() {
+        const q = state.oral.current;
+        const ev = state.oral.lastEval;
+        if (!q || !ev) return;
+        const box = document.getElementById('oralAiBox');
+        if (!getApiKey()) {
+          box.classList.remove('hidden');
+          box.innerHTML = '<strong>AI評価を使うには</strong>、右上の「設定」からGemini APIキーを登録してください。';
+          return;
+        }
+        const btn = document.getElementById('oralAiJudgeBtn');
+        btn.disabled = true;
+        box.classList.remove('hidden');
+        box.textContent = 'AIが言い換えの自然さ・文法精度を評価中...';
+
+        try {
+          const res = await callGeminiJson(
+            'You are a practical business English coach. Evaluate the learner English translation compared to the Japanese prompt and model answer. Return JSON only: {"verdict": "OK"|"ほぼOK"|"要改善", "feedback": "Concise Japanese explanation (2-3 sentences)", "betterExpression": "Natural English alternative"}',
+            `Japanese: ${q.ja}\nModel Answer: ${q.en}\nLearner Answer: ${ev.spoken || '(no answer)'}`
+          );
+          box.innerHTML = `
+            <div class="font-bold text-violet-900">AI評価: ${escapeHtml(res.verdict || '-')}</div>
+            <p>${escapeHtml(res.feedback || '')}</p>
+            ${res.betterExpression ? `<p class="font-semibold text-indigo-900 pt-1">おすすめ表現: ${escapeHtml(res.betterExpression)}</p>` : ''}
+          `;
+        } catch (err) {
+          box.textContent = `AI評価エラー: ${err.message}`;
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      async function handleGenerateOralQuestions() {
+        if (!getApiKey()) {
+          openSettingsModal();
+          showToast('AI問題生成にはGemini APIキーの設定が必要です。', 'info');
+          return;
+        }
+        const btn = document.getElementById('generateOralBtn');
+        const targetCat = state.oral.category === 'all' ? 'Meeting' : state.oral.category;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="ph-bold ph-spinner animate-spin"></i> 生成中...';
+
+        try {
+          const res = await callGeminiJson(
+            'You generate practical business English oral translation drills for Japanese professionals. Return JSON array of exactly 5 objects: [{"category":"Meeting|Presentation|Negotiation|Daily","ja":"自然な日本語1文","en":"Natural concise business English sentence","hint":"key phrase"}]',
+            `Generate 5 NEW practical business English sentences focused on category "${targetCat}". Avoid duplicates of basic greetings.`
+          );
+          const list = Array.isArray(res) ? res : (Array.isArray(res.questions) ? res.questions : []);
+          const existingEn = new Set(state.data.sentences.map(s => s.en.toLowerCase()));
+          let added = 0;
+          list.forEach((item, idx) => {
+            if (item && item.ja && item.en && !existingEn.has(String(item.en).toLowerCase())) {
+              state.data.sentences.push({
+                id: `ai_${Date.now()}_${idx}`,
+                category: ['Meeting', 'Presentation', 'Negotiation', 'Daily'].includes(item.category) ? item.category : targetCat,
+                ja: String(item.ja),
+                en: String(item.en),
+                hint: item.hint ? String(item.hint) : '',
+                mistakeCount: 0,
+                attemptCount: 0,
+                lastPracticed: ''
+              });
+              added += 1;
+            }
+          });
+          saveData();
+          showToast(`${added}問のビジネス例文を追加しました！`);
+          loadNextOralQuestion();
+        } catch (err) {
+          showToast(`問題生成に失敗しました: ${err.message}`, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="ph-bold ph-sparkle"></i> AIで5問追加';
+        }
+      }
+
+      // ============================================================
+      // 10. MONOLOGUE LOGIC
+      // ============================================================
+      function renderMonoTopic() {
+        document.getElementById('monoTopicCat').textContent = state.mono.topic.category;
+        document.getElementById('monoTopicJa').textContent = state.mono.topic.ja;
+        document.getElementById('monoTopicEn').textContent = state.mono.topic.en || '';
+      }
+
+      function shuffleMonoTopic() {
+        const currentJa = state.mono.topic?.ja;
+        const candidates = SEED_TOPICS.filter(t => t.ja !== currentJa);
+        state.mono.topic = candidates[Math.floor(Math.random() * candidates.length)];
+        renderMonoTopic();
+      }
+
+      function updateMonoWordCount() {
+        const text = document.getElementById('monoTranscriptArea').value.trim();
+        const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+        document.getElementById('monoLiveWordCount').textContent = `${words} words`;
+      }
+
+      function renderMonoControls() {
+        const p = state.mono.phase;
+        const startBtn = document.getElementById('monoStartBtn');
+        const skipBtn = document.getElementById('monoSkipPrepBtn');
+        const stopBtn = document.getElementById('monoStopBtn');
+        const circle = document.getElementById('monoTimerCircle');
+        const phaseLbl = document.getElementById('monoPhaseLabel');
+        const timerNum = document.getElementById('monoTimerNum');
+        const heading = document.getElementById('monoStatusHeading');
+        const sub = document.getElementById('monoStatusSub');
+
+        if (p === 'idle') {
+          startBtn.classList.remove('hidden');
+          skipBtn.classList.add('hidden');
+          stopBtn.classList.add('hidden');
+          circle.className = 'w-16 h-16 rounded-2xl bg-slate-900 text-white flex flex-col items-center justify-center flex-shrink-0';
+          phaseLbl.textContent = 'READY';
+          timerNum.textContent = String(document.getElementById('monoDurationSelect').value);
+          heading.textContent = '準備ができたら開始してください';
+          sub.textContent = '構成準備後に自動でマイク録音が始まります。';
+        } else if (p === 'prep') {
+          startBtn.classList.add('hidden');
+          skipBtn.classList.remove('hidden');
+          stopBtn.classList.add('hidden');
+          circle.className = 'w-16 h-16 rounded-2xl bg-amber-500 text-white flex flex-col items-center justify-center flex-shrink-0';
+          phaseLbl.textContent = 'PREP';
+          timerNum.textContent = String(state.mono.remainingSec);
+          heading.textContent = '構成を考えています...';
+          sub.textContent = '結論 → 理由 → 具体例の順で頭に整理しましょう。';
+        } else if (p === 'speaking') {
+          startBtn.classList.add('hidden');
+          skipBtn.classList.add('hidden');
+          stopBtn.classList.remove('hidden');
+          circle.className = 'w-16 h-16 rounded-2xl bg-rose-600 text-white flex flex-col items-center justify-center flex-shrink-0 mic-recording';
+          phaseLbl.textContent = 'SPEAK';
+          timerNum.textContent = String(state.mono.remainingSec);
+          heading.textContent = 'スピーキング中（録音中）';
+          sub.textContent = '止まらずに最後まで話し切りましょう！';
+        } else {
+          startBtn.classList.remove('hidden');
+          skipBtn.classList.add('hidden');
+          stopBtn.classList.add('hidden');
+          circle.className = 'w-16 h-16 rounded-2xl bg-emerald-600 text-white flex flex-col items-center justify-center flex-shrink-0';
+          phaseLbl.textContent = 'DONE';
+          timerNum.textContent = `${state.mono.elapsedSpeakSec}s`;
+          heading.textContent = 'スピーキング完了';
+          sub.textContent = '文字起こしの誤変換があれば修正し、解析・AI添削を実行できます。';
+        }
+      }
+
+      function beginMonoSpeaking() {
+        clearInterval(state.mono.timerId);
+        const duration = Number(document.getElementById('monoDurationSelect').value) || 60;
+        state.mono.phase = 'speaking';
+        state.mono.remainingSec = duration;
+        state.mono.speakStartMs = Date.now();
+        state.mono.elapsedSpeakSec = 0;
+        renderMonoControls();
+
+        if (monoRecognizer) {
+          monoRecognizer.start();
+        } else {
+          showToast('このブラウザは音声認識非対応です。テキスト入力をご利用ください。', 'info');
+        }
+
+        state.mono.timerId = setInterval(() => {
+          state.mono.remainingSec -= 1;
+          state.mono.elapsedSpeakSec = Math.round((Date.now() - state.mono.speakStartMs) / 1000);
+          document.getElementById('monoTimerNum').textContent = String(Math.max(0, state.mono.remainingSec));
+          if (state.mono.remainingSec <= 0) {
+            finishMonoSpeaking();
+          }
+        }, 1000);
+      }
+
+      function startMonoSession() {
+        clearInterval(state.mono.timerId);
+        stopSpeak();
+        state.mono.sessionId = `mono_${Date.now()}`;
+        state.mono.finalText = '';
+        state.mono.interimText = '';
+        state.mono.lastLocal = null;
+        state.mono.lastAi = null;
+        document.getElementById('monoTranscriptArea').value = '';
+        document.getElementById('monoResultCard').classList.add('hidden');
+        document.getElementById('monoAiSection').classList.add('hidden');
+        updateMonoWordCount();
+
+        const prep = Number(document.getElementById('monoPrepSelect').value) || 0;
+        if (prep <= 0) {
+          beginMonoSpeaking();
+          return;
+        }
+        state.mono.phase = 'prep';
+        state.mono.remainingSec = prep;
+        renderMonoControls();
+
+        state.mono.timerId = setInterval(() => {
+          state.mono.remainingSec -= 1;
+          document.getElementById('monoTimerNum').textContent = String(Math.max(0, state.mono.remainingSec));
+          if (state.mono.remainingSec <= 0) {
+            beginMonoSpeaking();
+          }
+        }, 1000);
+      }
+
+      function finishMonoSpeaking() {
+        clearInterval(state.mono.timerId);
+        if (monoRecognizer && state.mono.isRecording) monoRecognizer.stop();
+        if (state.mono.speakStartMs > 0) {
+          state.mono.elapsedSpeakSec = Math.max(1, Math.round((Date.now() - state.mono.speakStartMs) / 1000));
+        }
+        state.mono.phase = 'done';
+        renderMonoControls();
+        updateMonoWordCount();
+
+        const text = document.getElementById('monoTranscriptArea').value.trim();
+        if (text) {
+          runMonoLocalAnalysis(true);
+        }
+      }
+
+      function resetMonoSession() {
+        clearInterval(state.mono.timerId);
+        if (monoRecognizer && state.mono.isRecording) monoRecognizer.stop();
+        stopSpeak();
+        state.mono.phase = 'idle';
+        state.mono.finalText = '';
+        state.mono.interimText = '';
+        state.mono.elapsedSpeakSec = 0;
+        state.mono.speakStartMs = 0;
+        state.mono.sessionId = null;
+        document.getElementById('monoTranscriptArea').value = '';
+        document.getElementById('monoResultCard').classList.add('hidden');
+        updateMonoWordCount();
+        renderMonoControls();
+      }
+
+      function upsertMonoHistory(entry) {
+        const idx = state.data.history.findIndex(h => h.id === entry.id);
+        if (idx >= 0) {
+          state.data.history[idx] = entry;
+        } else {
+          state.data.history.unshift(entry);
+          state.data.stats.todayMono += 1;
+          if (entry.wpm > 0) {
+            state.data.stats.wpmSamples.push(entry.wpm);
+            if (state.data.stats.wpmSamples.length > 50) state.data.stats.wpmSamples.shift();
+          }
+          recordStudyActivity();
+        }
+        state.data.history = state.data.history.slice(0, 100);
+        saveData();
+      }
+
+      function renderMonoResultUI(local, ai) {
+        document.getElementById('monoResultCard').classList.remove('hidden');
+        document.getElementById('monoMetricWpm').textContent = String(local.wpm);
+        document.getElementById('monoMetricWords').textContent = String(local.wordCount);
+        document.getElementById('monoMetricDuration').textContent = `${local.durationSec}秒`;
+        document.getElementById('monoMetricFillers').textContent = String(local.fillerTotal);
+        document.getElementById('monoMetricFillerList').textContent = local.fillerSummary;
+        document.getElementById('monoMetricUnique').textContent = `${local.uniqueRate}%`;
+        document.getElementById('monoLocalFeedback').textContent = local.feedback;
+
+        const badge = document.getElementById('monoEvalModeBadge');
+        const aiSection = document.getElementById('monoAiSection');
+
+        if (!ai) {
+          badge.textContent = 'ローカル分析';
+          badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600';
+          aiSection.classList.add('hidden');
+          return;
+        }
+
+        badge.textContent = 'AI詳細添削済み';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700';
+        aiSection.classList.remove('hidden');
+
+        document.getElementById('monoAiScore').textContent = String(ai.score ?? '--');
+        document.getElementById('monoAiSummary').textContent = ai.summary || '';
+
+        const corrBox = document.getElementById('monoAiCorrections');
+        corrBox.innerHTML = '';
+        const corrections = Array.isArray(ai.corrections) ? ai.corrections : [];
+        if (corrections.length === 0) {
+          corrBox.innerHTML = '<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800">大きな文法エラーは見当たりませんでした。</div>';
+        } else {
+          corrections.forEach(c => {
+            const div = document.createElement('div');
+            div.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1';
+            div.innerHTML = `
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="line-through text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded">${escapeHtml(c.before || '')}</span>
+                <i class="ph-bold ph-arrow-right text-slate-400"></i>
+                <span class="font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">${escapeHtml(c.after || '')}</span>
+              </div>
+              <p class="text-slate-600 leading-relaxed">${escapeHtml(c.reason || '')}</p>
+            `;
+            corrBox.appendChild(div);
+          });
+        }
+
+        const phraseBox = document.getElementById('monoAiPhrases');
+        phraseBox.innerHTML = '';
+        (Array.isArray(ai.phrases) ? ai.phrases : []).forEach(p => {
+          const div = document.createElement('div');
+          div.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1';
+          div.innerHTML = `
+            <p class="font-bold text-indigo-900">${escapeHtml(p.phrase || '')}</p>
+            <p class="text-slate-600">${escapeHtml(p.meaning || '')}</p>
+            ${p.example ? `<p class="text-[11px] text-slate-500 italic pt-1">"${escapeHtml(p.example)}"</p>` : ''}
+          `;
+          phraseBox.appendChild(div);
+        });
+
+        document.getElementById('monoAiModel').textContent = ai.modelAnswer || '';
+      }
+
+      function runMonoLocalAnalysis(silent = false) {
+        const text = document.getElementById('monoTranscriptArea').value.trim();
+        if (!text) {
+          if (!silent) showToast('解析する英文を入力または発話してください。', 'error');
+          return null;
+        }
+        const durationSec = state.mono.elapsedSpeakSec > 0
+          ? state.mono.elapsedSpeakSec
+          : Number(document.getElementById('monoDurationSelect').value) || 60;
+        const local = analyzeMonologueLocally(text, durationSec);
+        state.mono.lastLocal = local;
+        if (!state.mono.sessionId) state.mono.sessionId = `mono_${Date.now()}`;
+
+        const entry = {
+          id: state.mono.sessionId,
+          createdAt: new Date().toISOString(),
+          topicCategory: state.mono.topic.category,
+          topicJa: state.mono.topic.ja,
+          transcript: text,
+          wpm: local.wpm,
+          wordCount: local.wordCount,
+          durationSec: local.durationSec,
+          fillerTotal: local.fillerTotal,
+          local,
+          ai: state.mono.lastAi
+        };
+        upsertMonoHistory(entry);
+        renderMonoResultUI(local, state.mono.lastAi);
+        if (!silent) showToast('ローカル診断を実行し、履歴に保存しました。');
+        return entry;
+      }
+
+      async function runMonoAiAnalysis() {
+        const entry = runMonoLocalAnalysis(true);
+        if (!entry) return;
+
+        if (!getApiKey()) {
+          openSettingsModal();
+          showToast('AI詳細添削を使うにはGemini APIキーを設定してください（ローカル診断のみ完了）。', 'info');
+          return;
+        }
+
+        const btn = document.getElementById('monoAiAnalyzeBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="ph-bold ph-spinner animate-spin"></i> AI添削中...';
+
+        try {
+          const ai = await callGeminiJson(
+            `You are an executive business English speaking coach. Evaluate a 1-minute monologue transcript and return JSON only:
+{
+  "score": 0-100 integer,
+  "summary": "2-3 sentence constructive Japanese feedback on logic, fluency, and tone",
+  "corrections": [{"before": "original phrase", "after": "natural fix", "reason": "short Japanese explanation"}],
+  "phrases": [{"phrase": "useful business expression", "meaning": "Japanese meaning", "example": "short example sentence"}],
+  "modelAnswer": "Natural ~110-130 word business English 1-minute model speech answering the topic"
+}`,
+            `Topic (Japanese): ${state.mono.topic.ja}\nTopic (English): ${state.mono.topic.en || '-'}\nDuration: ${entry.durationSec}s\nWPM: ${entry.wpm}\nTranscript:\n${entry.transcript}`
+          );
+
+          state.mono.lastAi = ai;
+          entry.ai = ai;
+          upsertMonoHistory(entry);
+          renderMonoResultUI(entry.local, ai);
+          syncToGas({
+            type: 'monologue',
+            timestamp: new Date().toLocaleString('ja-JP'),
+            topic: entry.topicJa,
+            transcript: entry.transcript,
+            wpm: entry.wpm,
+            score: ai.score,
+            summary: ai.summary
+          });
+          showToast('AI詳細添削が完了しました！');
+        } catch (err) {
+          showToast(`AI添削エラー: ${err.message}`, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="ph-bold ph-sparkle"></i> AI詳細添削を実行';
+        }
+      }
+
+      // ============================================================
+      // 11. HISTORY RENDER
+      // ============================================================
+      function renderHistory() {
+        const weakList = document.getElementById('weakPhrasesList');
+        const weakItems = state.data.sentences
+          .filter(s => (s.mistakeCount || 0) > 0)
+          .sort((a, b) => (b.mistakeCount || 0) - (a.mistakeCount || 0));
+
+        weakList.innerHTML = '';
+        if (weakItems.length === 0) {
+          weakList.innerHTML = '<p class="text-xs text-slate-500 py-4 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">現在、要復習のフレーズはありません。</p>';
+        } else {
+          weakItems.forEach(item => {
+            const row = document.createElement('div');
+            row.className = 'p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+            row.innerHTML = `
+              <div class="space-y-0.5 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-700">${escapeHtml(item.category)}</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700">間違い ${item.mistakeCount}回</span>
+                </div>
+                <p class="text-xs font-bold text-slate-800">${escapeHtml(item.ja)}</p>
+                <p class="text-xs text-slate-600">${escapeHtml(item.en)}</p>
+              </div>
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <button type="button" data-play-en="${escapeHtml(item.en)}" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 text-indigo-700 text-xs font-bold">
+                  <i class="ph-bold ph-speaker-high"></i>
+                </button>
+                <button type="button" data-clear-weak="${escapeHtml(item.id)}" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-emerald-50 text-emerald-700 text-xs font-bold">
+                  済
+                </button>
+              </div>
+            `;
+            weakList.appendChild(row);
+          });
+        }
+
+        const histBox = document.getElementById('monoHistoryList');
+        const list = state.data.history;
+        document.getElementById('historyCountLabel').textContent = `${list.length}件`;
+        histBox.innerHTML = '';
+
+        if (list.length === 0) {
+          histBox.innerHTML = '<p class="text-xs text-slate-500 py-4 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">まだ独り言英会話の履歴がありません。</p>';
+        } else {
+          list.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'p-4 rounded-xl border border-slate-200 bg-white space-y-2';
+            const dt = new Date(item.createdAt).toLocaleString('ja-JP', {
+              month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+            card.innerHTML = `
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-mono text-slate-400">${escapeHtml(dt)}</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700">${escapeHtml(item.topicCategory || 'お題')}</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-50 text-indigo-700">${item.wpm} WPM</span>
+                  ${item.ai?.score != null ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700">AI ${escapeHtml(item.ai.score)}点</span>` : ''}
+                </div>
+                <button type="button" data-delete-hist="${escapeHtml(item.id)}" class="text-[11px] text-slate-400 hover:text-rose-600 font-semibold">削除</button>
+              </div>
+              <p class="text-xs font-bold text-slate-800">${escapeHtml(item.topicJa)}</p>
+              <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100 leading-relaxed">${escapeHtml(item.transcript)}</p>
+              ${item.ai?.summary ? `<p class="text-xs text-indigo-900 bg-indigo-50/70 p-2.5 rounded-lg leading-relaxed"><strong>AI総評:</strong> ${escapeHtml(item.ai.summary)}</p>` : ''}
+              ${item.ai?.modelAnswer ? `
+                <details class="text-xs">
+                  <summary class="cursor-pointer font-semibold text-emerald-700 hover:underline">模範解答を見る</summary>
+                  <p class="mt-1.5 text-slate-700 bg-emerald-50/60 p-2.5 rounded-lg border border-emerald-100 leading-relaxed">${escapeHtml(item.ai.modelAnswer)}</p>
+                </details>
+              ` : ''}
+            `;
+            histBox.appendChild(card);
+          });
+        }
+      }
+
+      // ============================================================
+      // 12. SETTINGS MODAL & BACKUP
+      // ============================================================
+      function openSettingsModal() {
+        document.getElementById('settingApiKey').value = getApiKey();
+        document.getElementById('settingModelName').value = state.config.modelName || 'gemini-3-flash-preview';
+        document.getElementById('settingGasUrl').value = state.config.gasUrl || '';
+        document.getElementById('settingGoalOral').value = state.config.goalOral || 10;
+        document.getElementById('settingGoalMono').value = state.config.goalMono || 1;
+        const modal = document.getElementById('settingsModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeSettingsModal() {
+        const modal = document.getElementById('settingsModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      // ============================================================
+      // 13. EVENT BINDINGS
+      // ============================================================
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('startOralNormalBtn').addEventListener('click', () => {
+        state.oral.weakOnly = false;
+        document.getElementById('oralWeakToggleBtn').textContent = '苦手のみ: OFF';
+        document.getElementById('oralWeakToggleBtn').className = 'px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition';
+        switchTab('oral');
+        loadNextOralQuestion();
+      });
+
+      document.getElementById('startOralWeakBtn').addEventListener('click', () => {
+        state.oral.weakOnly = true;
+        document.getElementById('oralWeakToggleBtn').textContent = '苦手のみ: ON';
+        document.getElementById('oralWeakToggleBtn').className = 'px-3 py-2 rounded-xl text-xs font-bold border border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100 transition';
+        switchTab('oral');
+        loadNextOralQuestion();
+      });
+
+      document.getElementById('startMonoBtn').addEventListener('click', () => switchTab('monologue'));
+
+      // Oral events
+      document.getElementById('oralCategorySelect').addEventListener('change', (e) => {
+        state.oral.category = e.target.value;
+        loadNextOralQuestion();
+      });
+      document.getElementById('oralTimerSetting').addEventListener('change', () => {
+        if (state.oral.current && document.getElementById('oralResultBox').classList.contains('hidden')) {
+          startOralCountdown();
+        }
+      });
+      document.getElementById('oralWeakToggleBtn').addEventListener('click', (e) => {
+        state.oral.weakOnly = !state.oral.weakOnly;
+        e.currentTarget.textContent = state.oral.weakOnly ? '苦手のみ: ON' : '苦手のみ: OFF';
+        e.currentTarget.className = state.oral.weakOnly
+          ? 'px-3 py-2 rounded-xl text-xs font-bold border border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100 transition'
+          : 'px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition';
+        loadNextOralQuestion();
+      });
+      document.getElementById('generateOralBtn').addEventListener('click', handleGenerateOralQuestions);
+      document.getElementById('oralHintBtn').addEventListener('click', () => {
+        document.getElementById('oralHintText').classList.toggle('hidden');
+      });
+      document.getElementById('oralMicBtn').addEventListener('click', () => {
+        if (!state.oral.current) return;
+        if (!oralRecognizer) {
+          showToast('このブラウザは音声認識非対応です。下のテキスト入力をご利用ください。', 'error');
+          return;
+        }
+        if (state.oral.isRecording) {
+          oralRecognizer.stop();
+          const spoken = (state.oral.transcript + state.oral.interim).trim();
+          state.oral.transcript = spoken;
+          state.oral.interim = '';
+          renderOralLiveText();
+          if (spoken) evaluateOralAnswer(spoken);
+        } else {
+          state.oral.transcript = '';
+          state.oral.interim = '';
+          renderOralLiveText();
+          oralRecognizer.start();
+        }
+      });
+      document.getElementById('oralCheckBtn').addEventListener('click', () => {
+        if (oralRecognizer && state.oral.isRecording) oralRecognizer.stop();
+        const spoken = (state.oral.transcript + state.oral.interim).trim();
+        if (spoken) evaluateOralAnswer(spoken);
+      });
+      document.getElementById('oralManualSubmitBtn').addEventListener('click', () => {
+        const val = document.getElementById('oralManualInput').value.trim();
+        if (!val) {
+          showToast('英文を入力してください。', 'error');
+          return;
+        }
+        state.oral.transcript = val;
+        state.oral.interim = '';
+        renderOralLiveText();
+        evaluateOralAnswer(val);
+      });
+      document.getElementById('oralManualInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          document.getElementById('oralManualSubmitBtn').click();
+        }
+      });
+      document.getElementById('oralShowAnswerBtn').addEventListener('click', () => {
+        if (!state.oral.current) return;
+        evaluateOralAnswer(state.oral.transcript || '', { countProgress: false });
+      });
+      document.getElementById('oralNextBtn').addEventListener('click', loadNextOralQuestion);
+      document.getElementById('oralPlayBtn').addEventListener('click', () => {
+        if (!state.oral.current) return;
+        const rate = Number(document.getElementById('oralRateSelect').value) || 1.0;
+        speakText(state.oral.current.en, rate, (lbl) => {
+          document.getElementById('oralPlayLabel').textContent = lbl;
+        });
+      });
+      document.getElementById('oralAiJudgeBtn').addEventListener('click', handleOralAiJudge);
+
+      // Monologue events
+      document.getElementById('monoShuffleBtn').addEventListener('click', () => {
+        if (state.mono.phase === 'prep' || state.mono.phase === 'speaking') resetMonoSession();
+        shuffleMonoTopic();
+      });
+      document.getElementById('monoSetCustomBtn').addEventListener('click', () => {
+        const val = document.getElementById('monoCustomInput').value.trim();
+        if (!val) return;
+        state.mono.topic = { category: 'オリジナル', ja: val, en: '' };
+        renderMonoTopic();
+        showToast('オリジナルのお題を設定しました。');
+      });
+      document.getElementById('monoDurationSelect').addEventListener('change', () => {
+        if (state.mono.phase === 'idle') renderMonoControls();
+      });
+      document.getElementById('monoStartBtn').addEventListener('click', startMonoSession);
+      document.getElementById('monoSkipPrepBtn').addEventListener('click', beginMonoSpeaking);
+      document.getElementById('monoStopBtn').addEventListener('click', finishMonoSpeaking);
+      document.getElementById('monoResetBtn').addEventListener('click', resetMonoSession);
+      document.getElementById('monoTranscriptArea').addEventListener('input', updateMonoWordCount);
+      document.getElementById('monoLocalAnalyzeBtn').addEventListener('click', () => runMonoLocalAnalysis(false));
+      document.getElementById('monoAiAnalyzeBtn').addEventListener('click', runMonoAiAnalysis);
+      document.getElementById('monoPlayModelBtn').addEventListener('click', () => {
+        const txt = document.getElementById('monoAiModel').textContent.trim();
+        if (txt) {
+          speakText(txt, 0.95, (lbl) => {
+            document.getElementById('monoPlayModelLabel').textContent = lbl;
+          });
+        }
+      });
+
+      // History events (delegated)
+      document.getElementById('historyPracticeWeakBtn').addEventListener('click', () => {
+        document.getElementById('startOralWeakBtn').click();
+      });
+      document.getElementById('weakPhrasesList').addEventListener('click', (e) => {
+        const playBtn = e.target.closest('[data-play-en]');
+        if (playBtn) {
+          speakText(playBtn.dataset.playEn, 1.0);
+          return;
+        }
+        const clearBtn = e.target.closest('[data-clear-weak]');
+        if (clearBtn) {
+          const item = state.data.sentences.find(s => s.id === clearBtn.dataset.clearWeak);
+          if (item) {
+            item.mistakeCount = 0;
+            saveData();
+            renderHistory();
+            showToast('要復習リストから解除しました。');
+          }
+        }
+      });
+      document.getElementById('monoHistoryList').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-delete-hist]');
+        if (!delBtn) return;
+        state.data.history = state.data.history.filter(h => h.id !== delBtn.dataset.deleteHist);
+        saveData();
+        renderHistory();
+        showToast('履歴を削除しました。', 'info');
+      });
+
+      // Settings modal events
+      document.getElementById('openSettingsBtn').addEventListener('click', openSettingsModal);
+      document.getElementById('closeSettingsBtn').addEventListener('click', closeSettingsModal);
+      document.getElementById('settingsModal').addEventListener('click', (e) => {
+        if (e.target.id === 'settingsModal') closeSettingsModal();
+      });
+      document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+        const key = document.getElementById('settingApiKey').value.trim();
+        if (key) localStorage.setItem(STORAGE_KEYS.API_KEY, key);
+        else localStorage.removeItem(STORAGE_KEYS.API_KEY);
+
+        state.config.modelName = document.getElementById('settingModelName').value.trim() || 'gemini-3-flash-preview';
+        state.config.gasUrl = document.getElementById('settingGasUrl').value.trim();
+        state.config.goalOral = Math.max(1, Number(document.getElementById('settingGoalOral').value) || 10);
+        state.config.goalMono = Math.max(1, Number(document.getElementById('settingGoalMono').value) || 1);
+        saveConfig();
+        renderHome();
+        closeSettingsModal();
+        showToast('設定を保存しました。');
+      });
+
+      document.getElementById('exportDataBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `speakfull_backup_${getLocalDateKey()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('学習データをJSONファイルに書き出しました。');
+      });
+
+      document.getElementById('importDataInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!Array.isArray(parsed.sentences) || !parsed.stats) throw new Error('形式が不正です');
+            state.data = {
+              sentences: parsed.sentences,
+              stats: { ...createDefaultData().stats, ...parsed.stats },
+              history: Array.isArray(parsed.history) ? parsed.history : []
+            };
+            saveData();
+            renderHome();
+            renderHistory();
+            closeSettingsModal();
+            showToast('バックアップデータを復元しました。');
+          } catch (err) {
+            showToast(`読み込みに失敗しました: ${err.message}`, 'error');
+          } finally {
+            e.target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('resetDataBtn').addEventListener('click', () => {
+        if (!confirm('学習履歴と間違い回数を初期化しますか？（APIキー設定は維持されます）')) return;
+        state.data = createDefaultData();
+        saveData();
+        renderHome();
+        renderHistory();
+        state.oral.current = null;
+        closeSettingsModal();
+        showToast('学習データを初期化しました。', 'info');
+      });
+
+      // ============================================================
+      // 14. INITIALIZATION
+      // ============================================================
+      if (!SpeechRecognitionCtor) {
+        document.getElementById('browserNotice').classList.remove('hidden');
+        document.getElementById('browserNoticeText').textContent =
+          'お使いのブラウザはWeb Speech APIの音声認識に対応していないため、音声入力は利用できません。Google Chrome / Microsoft Edgeでの利用、または各画面のテキスト入力をご活用ください。';
+      }
+
+      renderHome();
+      renderMonoTopic();
+      renderMonoControls();
+    })();
+  </script>
+</body>
+</html>
