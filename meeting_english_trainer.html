@@ -60,11 +60,6 @@
     gap: 12px;
     flex-wrap: wrap;
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
   .brand-title {
     font-size: 1.15rem;
     font-weight: 700;
@@ -97,9 +92,9 @@
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text-muted);
-    padding: 9px 16px;
+    padding: 9px 15px;
     border-radius: 10px;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -146,9 +141,7 @@
   .stat-value { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
   .stat-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
 
-  .progress-row {
-    margin-bottom: 12px;
-  }
+  .progress-row { margin-bottom: 12px; }
   .progress-head {
     display: flex;
     justify-content: space-between;
@@ -190,15 +183,22 @@
     align-items: center;
     margin-bottom: 16px;
   }
-  select, input[type="text"] {
+  select, input[type="text"], textarea {
     padding: 8px 12px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     background: #fff;
     color: var(--text);
+    font-family: inherit;
   }
   input[type="text"] { flex: 1; min-width: 180px; }
+  textarea {
+    width: 100%;
+    min-height: 76px;
+    resize: vertical;
+    line-height: 1.5;
+  }
 
   .btn {
     border: none;
@@ -225,7 +225,6 @@
   .btn-outline:hover { background: var(--surface-2); }
   .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
 
-  /* Flashcard */
   .flashcard-wrap {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -236,7 +235,6 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    position: relative;
   }
   .fc-top {
     display: flex;
@@ -253,18 +251,17 @@
     font-size: 0.8rem;
     color: var(--text-muted);
     margin-bottom: 8px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
   }
   .fc-main-text {
-    font-size: 1.55rem;
+    font-size: 1.5rem;
     font-weight: 700;
     color: var(--primary);
     margin-bottom: 12px;
     line-height: 1.4;
   }
   .fc-sub-text {
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     color: #334155;
     margin-top: 8px;
   }
@@ -279,7 +276,7 @@
     color: #1e293b;
   }
   .fc-example-label {
-    font-size: 0.74rem;
+    font-size: 0.76rem;
     font-weight: 700;
     color: var(--accent);
     margin-bottom: 4px;
@@ -337,11 +334,75 @@
   .stt-result { margin-top: 6px; color: #334155; }
   .score-pill {
     display: inline-block;
-    padding: 2px 8px;
+    padding: 2px 9px;
     border-radius: 6px;
     font-weight: 700;
     font-size: 0.82rem;
     margin-left: 6px;
+  }
+
+  /* Instant Composition (Example Sentence) */
+  .timer-bar-wrap {
+    margin-bottom: 14px;
+  }
+  .timer-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .timer-track {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .timer-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--accent);
+    transition: width 0.2s linear, background-color 0.2s ease;
+  }
+  .hint-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 12px;
+  }
+  .hint-box {
+    background: #f1f5f9;
+    border-left: 4px solid var(--primary);
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: #1e293b;
+    margin-bottom: 10px;
+  }
+  .diff-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+    line-height: 1.8;
+  }
+  .dw-ok {
+    background: var(--ok-bg);
+    color: #14532d;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .dw-miss {
+    background: var(--bad-bg);
+    color: #991b1b;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: underline wavy #dc2626;
   }
 
   /* Quiz */
@@ -407,7 +468,7 @@
 
   @media (max-width: 640px) {
     .rate-bar { grid-template-columns: repeat(2, 1fr); }
-    .fc-main-text { font-size: 1.3rem; }
+    .fc-main-text { font-size: 1.25rem; }
     .flashcard-wrap { padding: 20px 16px; }
   }
 </style>
@@ -416,11 +477,9 @@
 
 <header>
   <div class="header-inner">
-    <div class="brand">
-      <div>
-        <div class="brand-title">会議英語ドリル（ADM & Bluestem統合版）</div>
-        <div class="brand-sub">重要表現 147フレーズ・間隔反復（SRS）＋音声＋瞬間英作文</div>
-      </div>
+    <div>
+      <div class="brand-title">会議英語ドリル</div>
+      <div class="brand-sub">重要表現 147フレーズ・間隔反復（SRS）＋音声＋例文瞬間英作文</div>
     </div>
     <div class="streak-pill">
       <span>🔥 連続 <strong id="hdr-streak">0</strong> 日</span>
@@ -433,7 +492,8 @@
 <nav class="tabs">
   <button class="tab-btn active" data-tab="dashboard">ダッシュボード</button>
   <button class="tab-btn" data-tab="flashcard">SRSフラッシュカード</button>
-  <button class="tab-btn" data-tab="quiz">瞬間英作文 / 4択クイズ</button>
+  <button class="tab-btn" data-tab="compose">例文・瞬間英作文</button>
+  <button class="tab-btn" data-tab="quiz">4択クイズ</button>
   <button class="tab-btn" data-tab="library">フレーズ一覧 (147)</button>
   <button class="tab-btn" data-tab="settings">データ管理</button>
 </nav>
@@ -482,10 +542,10 @@
 
     <div class="card">
       <h3 style="margin-bottom:10px; font-size:1rem;">クイックスタート</h3>
-      <p class="muted" style="margin-bottom:14px;">まずは重要度A（55表現）の復習・定着から始めるのがおすすめです。スペースキーでカードめくり、数字キー 1〜4 で評価できます。</p>
+      <p class="muted" style="margin-bottom:14px;">まずは重要度A（55表現）の復習や、例文そのままの瞬間英作文トレーニングから始めるのがおすすめです。</p>
       <div style="display:flex; flex-wrap:wrap; gap:10px;">
-        <button class="btn btn-primary" onclick="startQuickSession('due', 'A')">重要度Aを学習する</button>
-        <button class="btn btn-accent" onclick="startQuickSession('due', 'ALL')">今日の復習をスタート</button>
+        <button class="btn btn-primary" onclick="startQuickSession('due', 'A')">重要度Aをカード学習</button>
+        <button class="btn btn-accent" onclick="switchTab('compose')">例文・瞬間英作文を始める</button>
         <button class="btn btn-outline" onclick="startQuickSession('starred', 'ALL')">ブックマークだけ復習</button>
         <button class="btn btn-outline" onclick="switchTab('quiz')">4択クイズに挑戦</button>
       </div>
@@ -514,7 +574,7 @@
         </select>
         <label class="muted">出題:</label>
         <select id="fc-dir">
-          <option value="JA_EN">日 → 英（瞬間英作文）</option>
+          <option value="JA_EN">日 → 英（フレーズ）</option>
           <option value="EN_JA">英 → 日（瞬発理解）</option>
         </select>
         <label class="muted">速度:</label>
@@ -548,6 +608,7 @@
           <div class="fc-example-box">
             <div class="fc-example-label">例文</div>
             <div id="fc-example-text">—</div>
+            <div id="fc-example-ja" class="muted" style="font-size:0.84rem; margin-top:4px;">—</div>
           </div>
           <div class="audio-controls">
             <button class="btn btn-outline btn-sm" onclick="speakText(currentCard.phrase)">🔊 表現を再生</button>
@@ -572,6 +633,100 @@
           <button class="rate-btn rate-easy" onclick="rateCard(4)">定着 (4)<small>7日+</small></button>
         </div>
         <div class="hint-key">ショートカット: Space=表示 / 1〜4=評価 / R=例文再生</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTANT COMPOSITION (EXAMPLE SENTENCES) -->
+  <section id="tab-compose" class="panel">
+    <div class="card" style="padding:14px 18px;">
+      <div class="filter-bar" style="margin-bottom:0;">
+        <label class="muted">重要度:</label>
+        <select id="cp-rank">
+          <option value="ALL">すべて (147)</option>
+          <option value="A">A のみ (55)</option>
+          <option value="B">B のみ (65)</option>
+          <option value="C">C のみ (27)</option>
+        </select>
+        <label class="muted">対象:</label>
+        <select id="cp-filter">
+          <option value="all">すべて</option>
+          <option value="due">復習対象＋未学習</option>
+          <option value="weak">苦手のみ</option>
+          <option value="starred">ブックマーク</option>
+        </select>
+        <label class="muted">制限時間:</label>
+        <select id="cp-timer-sec">
+          <option value="0">なし</option>
+          <option value="5">5秒</option>
+          <option value="10" selected>10秒</option>
+          <option value="15">15秒</option>
+        </select>
+        <button class="btn btn-outline btn-sm" onclick="buildComposeQueue(true)">シャッフル</button>
+      </div>
+    </div>
+
+    <div class="card" id="compose-card">
+      <div class="fc-top" style="margin-bottom:10px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="badge badge-A" id="cp-badge">A</span>
+          <span class="badge status-new" id="cp-status">未学習</span>
+          <span class="muted" id="cp-counter">0 / 0</span>
+        </div>
+        <button class="star-btn" id="cp-star" title="ブックマーク" onclick="toggleComposeStar()">★</button>
+      </div>
+
+      <div class="timer-bar-wrap hidden" id="cp-timer-wrap">
+        <div class="timer-head">
+          <span>制限時間</span>
+          <span id="cp-timer-text">10s</span>
+        </div>
+        <div class="timer-track"><div class="timer-fill" id="cp-timer-fill"></div></div>
+      </div>
+
+      <div class="fc-prompt-label">日本語文（この全文を英語で入力・発話しよう）</div>
+      <div class="fc-main-text" id="cp-meaning" style="font-size:1.35rem;">—</div>
+
+      <div class="hint-chips">
+        <button class="btn btn-outline btn-sm" onclick="showComposeHint('phrase')">💡 キー表現ヒント</button>
+        <button class="btn btn-outline btn-sm" onclick="showComposeHint('first')">🔤 例文の出だし（2語）</button>
+        <button class="btn btn-outline btn-sm" onclick="speakComposeExample()">🔊 音声ヒント（例文）</button>
+      </div>
+
+      <div class="hint-box hidden" id="cp-hint-box"></div>
+
+      <textarea id="cp-input" placeholder="ここに英語の例文を入力してください（例: Why don't we start with...）"></textarea>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; align-items:center;">
+        <button class="btn btn-primary" onclick="checkComposeAnswer()">解答を確認・採点</button>
+        <button class="btn btn-accent" id="cp-btn-mic" onclick="startComposeMic()">🎤 マイクで回答</button>
+        <button class="btn btn-outline" onclick="nextComposeItem()">スキップ →</button>
+        <span class="muted" id="cp-mic-status"></span>
+      </div>
+
+      <div class="fc-example-box hidden" id="cp-result-box" style="margin-top:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+          <span class="fc-example-label" style="margin-bottom:0;">模範の例文とキー表現</span>
+          <span id="cp-score-badge"></span>
+        </div>
+        <div style="font-size:1.05rem; font-weight:700; color:#0f172a; margin-bottom:4px;" id="cp-model-example">—</div>
+        <div class="muted" style="margin-bottom:8px;">キー表現: <strong id="cp-model-phrase">—</strong>（<span id="cp-model-phrase-ja">—</span>）</div>
+
+        <div id="cp-diff-wrap" class="hidden" style="margin-bottom:10px;">
+          <div class="muted" style="font-size:0.78rem;">単語一致チェック（緑: 一致 / 赤: 抜け・違い）</div>
+          <div class="diff-words" id="cp-diff-words"></div>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <button class="btn btn-outline btn-sm" onclick="speakText(composeCurrent.example)">🔊 例文を再生</button>
+          <button class="btn btn-outline btn-sm" onclick="speakText(composeCurrent.phrase)">🔊 キー表現を再生</button>
+        </div>
+
+        <div class="rate-bar" style="grid-template-columns: repeat(3, 1fr); margin-top:6px;">
+          <button class="rate-btn rate-again" onclick="rateCompose(1)">もう一度<small>復習リストへ</small></button>
+          <button class="rate-btn rate-hard" onclick="rateCompose(2)">惜しい<small>1日後</small></button>
+          <button class="rate-btn rate-easy" onclick="rateCompose(4)">言えた！<small>定着へ</small></button>
+        </div>
       </div>
     </div>
   </section>
@@ -684,15 +839,29 @@
 </main>
 
 <script>
-const PHRASES = [{"id": 1, "rank": "A", "phrase": "Why don’t we ...?", "meaning": "～しませんか（柔らかい提案）", "example": "Why don’t we start with the sample specifications?"}, {"id": 2, "rank": "A", "phrase": "The main topic of discussion will be ...", "meaning": "本日の主な議題は～です", "example": "The main topic of discussion will be the sample delivery schedule."}, {"id": 3, "rank": "A", "phrase": "That’s a good place to start.", "meaning": "そこから始めるのがよさそうです", "example": "The impurity profile is a good place to start."}, {"id": 4, "rank": "A", "phrase": "How does that sound?", "meaning": "それでいかがでしょうか", "example": "We could review the data first. How does that sound?"}, {"id": 5, "rank": "A", "phrase": "I’ll turn it over to you.", "meaning": "ここからはあなたに進行をお任せします", "example": "I’ll turn it over to Jesse for the purification update."}, {"id": 6, "rank": "A", "phrase": "If you recall, ...", "meaning": "以前お話ししたとおり", "example": "If you recall, we discussed two purity levels last month."}, {"id": 7, "rank": "A", "phrase": "Given our conversation ...,", "meaning": "以前の議論を踏まえると", "example": "Given our conversation last week, we revised the sample plan."}, {"id": 8, "rank": "A", "phrase": "The question for us would be ...", "meaning": "こちらとして確認したい点は～です", "example": "The question for us would be whether the sample quantity is sufficient."}, {"id": 9, "rank": "A", "phrase": "We anticipate being able to ...", "meaning": "～できると見込んでいます", "example": "We anticipate being able to prepare the samples in March."}, {"id": 10, "rank": "A", "phrase": "We would target ...", "meaning": "～を目標とします", "example": "We would target mid-March for shipment."}, {"id": 11, "rank": "A", "phrase": "One open question is ...", "meaning": "未解決の論点の一つは～です", "example": "One open question is whether extra purification is necessary."}, {"id": 12, "rank": "A", "phrase": "Are there any concerns with ...?", "meaning": "～について懸念はありますか", "example": "Are there any concerns with adding a purification step?"}, {"id": 13, "rank": "A", "phrase": "Maybe I’ll pause for ...", "meaning": "ここで一度～の意見を伺います", "example": "Maybe I’ll pause for your feedback on the proposal."}, {"id": 14, "rank": "A", "phrase": "Is that a fair summary?", "meaning": "このまとめ方で認識は合っていますか", "example": "The main impurities can be reduced. Is that a fair summary?"}, {"id": 15, "rank": "A", "phrase": "Just to level-set, ...", "meaning": "前提・認識をそろえるために", "example": "Just to level-set, the 94% sample uses the baseline process."}, {"id": 16, "rank": "A", "phrase": "If I read this chart correctly, ...", "meaning": "この図の読み取りが正しければ～", "example": "If I read this chart correctly, glycerol is the largest impurity."}, {"id": 17, "rank": "A", "phrase": "At the risk of jumping ahead, ...", "meaning": "少し先の話になりますが", "example": "At the risk of jumping ahead, when could you ship both samples?"}, {"id": 18, "rank": "A", "phrase": "Is it useful for us to ...?", "meaning": "こちらが～することは有用でしょうか", "example": "Is it useful for us to send the lower-purity sample first?"}, {"id": 19, "rank": "A", "phrase": "It depends on ...", "meaning": "～次第です", "example": "It depends on the availability of the purification team."}, {"id": 20, "rank": "A", "phrase": "We’ll review internally and come back to ...", "meaning": "社内で確認し改めて～します", "example": "We’ll review internally and come back to confirm the date."}, {"id": 21, "rank": "A", "phrase": "Before we commit, ...", "meaning": "正式に約束する前に", "example": "Before we commit, we need to check production capacity."}, {"id": 22, "rank": "A", "phrase": "We should be able to ...", "meaning": "～できるはずです", "example": "We should be able to confirm that by Friday."}, {"id": 23, "rank": "A", "phrase": "Just to be clear, ...", "meaning": "念のため明確にすると", "example": "Just to be clear, do you need 200 grams of each sample?"}, {"id": 24, "rank": "A", "phrase": "Just to make sure, ...", "meaning": "念のため確認ですが", "example": "Just to make sure, is the quantity on a wet basis?"}, {"id": 25, "rank": "A", "phrase": "Is that right?", "meaning": "その理解で合っていますか", "example": "The target is 97% purity, is that right?"}, {"id": 26, "rank": "A", "phrase": "We will confirm whether we can ...", "meaning": "～できるか確認して回答します", "example": "We will confirm whether we can deliver by mid-March."}, {"id": 27, "rank": "A", "phrase": "We don’t need an answer today.", "meaning": "今日すぐに回答いただく必要はありません", "example": "We don’t need an answer today on future sample shipments."}, {"id": 28, "rank": "A", "phrase": "Please let us know.", "meaning": "ご連絡ください", "example": "If there are other impurities of interest, please let us know."}, {"id": 29, "rank": "A", "phrase": "Do you have any thoughts on ...?", "meaning": "～についてご意見はありますか", "example": "Do you have any thoughts on accelerating the schedule?"}, {"id": 30, "rank": "A", "phrase": "We have a good path forward.", "meaning": "今後の進め方が見えてきました", "example": "With the two samples agreed, we have a good path forward."}, {"id": 31, "rank": "B", "phrase": "As far as ... is concerned, ...", "meaning": "～については", "example": "As far as sample purity is concerned, 97% is the target."}, {"id": 32, "rank": "B", "phrase": "As is", "meaning": "現状のままで", "example": "We can evaluate the broth as is before extra purification."}, {"id": 33, "rank": "B", "phrase": "In terms of ...", "meaning": "～の観点では", "example": "In terms of timing, the lower-purity sample is easier."}, {"id": 34, "rank": "B", "phrase": "Based on where we are with ...", "meaning": "～の現在の状況から判断すると", "example": "Based on where we are with strain development, more work is needed."}, {"id": 35, "rank": "B", "phrase": "We are unlikely to ...", "meaning": "～する可能性は低いです", "example": "We are unlikely to reach 97% with the baseline process."}, {"id": 36, "rank": "B", "phrase": "We would need to ...", "meaning": "～する必要があります", "example": "We would need to validate the additional purification step."}, {"id": 37, "rank": "B", "phrase": "We could produce that earlier.", "meaning": "それなら前倒しで製造できます", "example": "With the standard process, we could produce that earlier."}, {"id": 38, "rank": "B", "phrase": "A conservative assumption", "meaning": "控えめ・安全側の仮定", "example": "This impurity estimate is a conservative assumption."}, {"id": 39, "rank": "B", "phrase": "We’ll know more once ...", "meaning": "～が済めばさらに分かります", "example": "We’ll know more once the fermentation tests are complete."}, {"id": 40, "rank": "B", "phrase": "We need to test it, but ...", "meaning": "検証は必要ですが～", "example": "We need to test it, but the initial results are encouraging."}, {"id": 41, "rank": "B", "phrase": "There’s no evidence that ...", "meaning": "～を示す証拠はありません", "example": "There’s no evidence that the organism cannot consume the sugar."}, {"id": 42, "rank": "B", "phrase": "We can certainly try to ...", "meaning": "～できるよう試みます", "example": "We can certainly try to accelerate the sample preparation."}, {"id": 43, "rank": "B", "phrase": "That’s doable.", "meaning": "それは実行可能です", "example": "Producing 200 grams of each sample is doable."}, {"id": 44, "rank": "B", "phrase": "I don’t want to speak on behalf of ...", "meaning": "～を代表して断言はできませんが", "example": "I don’t want to speak on behalf of the DSP team."}, {"id": 45, "rank": "B", "phrase": "I don’t want to speak for ...", "meaning": "～に代わって回答するのは控えます", "example": "I don’t want to speak for the process owners."}, {"id": 46, "rank": "B", "phrase": "Would ... be sufficient for ...?", "meaning": "～には…で十分でしょうか", "example": "Would 200 grams be sufficient for your lab tests?"}, {"id": 47, "rank": "B", "phrase": "What would be a reasonable interval ...?", "meaning": "適切な間隔はどの程度でしょうか", "example": "What would be a reasonable interval between sample shipments?"}, {"id": 48, "rank": "B", "phrase": "Provide meaningful feedback", "meaning": "有意義なフィードバックを返す", "example": "We need time to analyze the samples and provide meaningful feedback."}, {"id": 49, "rank": "B", "phrase": "Going forward", "meaning": "今後は", "example": "Going forward, we could ship samples more regularly."}, {"id": 50, "rank": "B", "phrase": "At a regular cadence", "meaning": "定期的な頻度で", "example": "We could provide samples at a regular cadence."}, {"id": 51, "rank": "B", "phrase": "Carve out a workstream", "meaning": "独立した開発テーマとして切り出す", "example": "We may need to carve out a workstream for sugar reduction."}, {"id": 52, "rank": "B", "phrase": "Run in parallel", "meaning": "並行して進める", "example": "Sample production can run in parallel with strain development."}, {"id": 53, "rank": "B", "phrase": "For the sole purpose of ...", "meaning": "～だけを目的として", "example": "We would run this fermentation for the sole purpose of generating test material."}, {"id": 54, "rank": "B", "phrase": "We’re considering ...", "meaning": "～を検討しています", "example": "We’re considering liquid-liquid extraction as an additional step."}, {"id": 55, "rank": "B", "phrase": "On our list as a potential option", "meaning": "候補の一つとして挙げています", "example": "Distillation is on our list as a potential option."}, {"id": 56, "rank": "B", "phrase": "Low on the priority list", "meaning": "優先順位が低い", "example": "That approach is low on the priority list."}, {"id": 57, "rank": "C", "phrase": "The data are starting to roll in.", "meaning": "データが集まり始めています", "example": "The data are starting to roll in from the new strains."}, {"id": 58, "rank": "C", "phrase": "Shine some light on ...", "meaning": "～について詳しく説明する", "example": "I’d like to shine some light on the impurity results."}, {"id": 59, "rank": "C", "phrase": "Below the limit of detection", "meaning": "検出限界未満", "example": "Pyruvic acid was below the limit of detection."}, {"id": 60, "rank": "C", "phrase": "Get in touch with ...", "meaning": "～に連絡を取る", "example": "I got in touch with our fermentation team."}, {"id": 61, "rank": "C", "phrase": "Repurpose ... for ...", "meaning": "～を…向けに転用する", "example": "We can repurpose the fermenters for sample production."}, {"id": 62, "rank": "C", "phrase": "Scale up", "meaning": "スケールアップする", "example": "We plan to scale up the fermentation process."}, {"id": 63, "rank": "C", "phrase": "On a wet basis / on a dry basis", "meaning": "湿量基準／乾量基準で", "example": "Is the requested mass on a wet basis or a dry basis?"}, {"id": 64, "rank": "C", "phrase": "Meet the specifications", "meaning": "規格を満たす", "example": "Additional purification may be required to meet the specifications."}, {"id": 65, "rank": "C", "phrase": "Compensate for ... by ...", "meaning": "～を…によって補う", "example": "We can compensate for the lower broth purity by adding a polishing step."}, {"id": 66, "rank": "C", "phrase": "Keep track of ...", "meaning": "～を継続的に追跡する", "example": "We will keep track of the impurity levels in each batch."}, {"id": 67, "rank": "C", "phrase": "Action items and a plan going forward", "meaning": "今後のアクション項目と進行計画", "example": "Let’s confirm the action items and a plan going forward."}, {"id": 68, "rank": "A", "phrase": "What are your thoughts on ...?", "meaning": "～についてどうお考えですか", "example": "What are your thoughts on the proposed supply agreement?"}, {"id": 69, "rank": "A", "phrase": "We understand your position.", "meaning": "貴社のお立場は理解しています", "example": "We understand your position on technology ownership."}, {"id": 70, "rank": "A", "phrase": "From my perspective, ...", "meaning": "私の見方では～", "example": "From my perspective, the schedule is the main risk."}, {"id": 71, "rank": "A", "phrase": "I would not look at it that way.", "meaning": "私はそのようには捉えていません", "example": "I would not look at it that way; the two processes may be complementary."}, {"id": 72, "rank": "A", "phrase": "We respectfully disagree with ...", "meaning": "恐縮ですが～には同意しかねます", "example": "We respectfully disagree with the conclusion on total cost."}, {"id": 73, "rank": "A", "phrase": "That’s where we disagree.", "meaning": "そこが私たちの見解の相違点です", "example": "That’s where we disagree on the scope of collaboration."}, {"id": 74, "rank": "A", "phrase": "What do you mean by ...?", "meaning": "～とはどういう意味でしょうか", "example": "What do you mean by changing the project scope?"}, {"id": 75, "rank": "A", "phrase": "There may have been a point to clarify.", "meaning": "明確にすべき点があったかもしれません", "example": "There may have been a point to clarify regarding IP ownership."}, {"id": 76, "rank": "A", "phrase": "Let me share one other thought.", "meaning": "もう一点、考えを共有させてください", "example": "Let me share one other thought on the commercialization plan."}, {"id": 77, "rank": "A", "phrase": "I would like to add one thing before we move on.", "meaning": "次に進む前に一点付け加えたいです", "example": "I would like to add one thing before we move on to pricing."}, {"id": 78, "rank": "A", "phrase": "Did that answer your question?", "meaning": "ご質問への回答になりましたか", "example": "Did that answer your question about our funding plan?"}, {"id": 79, "rank": "A", "phrase": "From what I understand, ...", "meaning": "私の理解では～", "example": "From what I understand, you need the samples in Q1."}, {"id": 80, "rank": "A", "phrase": "Does that make sense?", "meaning": "その説明でご理解いただけますか", "example": "We will test both grades separately. Does that make sense?"}, {"id": 81, "rank": "A", "phrase": "We would really appreciate it if you could ...", "meaning": "～していただけると大変ありがたいです", "example": "We would really appreciate it if you could share the cost breakdown."}, {"id": 82, "rank": "A", "phrase": "Let’s have some internal discussions on that.", "meaning": "その点は社内で検討しましょう", "example": "Let’s have some internal discussions on the IP terms."}, {"id": 83, "rank": "A", "phrase": "We’ll have to review ... and determine whether ...", "meaning": "～を検討し、…か判断する必要があります", "example": "We’ll have to review the draft and determine whether we can agree."}, {"id": 84, "rank": "A", "phrase": "We can revisit ...", "meaning": "～を改めて検討できます", "example": "We can revisit the pricing model after the pilot test."}, {"id": 85, "rank": "A", "phrase": "I guess we should review the action items.", "meaning": "アクション項目を確認しましょう", "example": "I guess we should review the action items before closing."}, {"id": 86, "rank": "A", "phrase": "We need to align on ...", "meaning": "～について認識を合わせる必要があります", "example": "We need to align on the required product specifications."}, {"id": 87, "rank": "A", "phrase": "Is that in line with your expectations?", "meaning": "それはご想定と一致していますか", "example": "Is the delivery schedule in line with your expectations?"}, {"id": 88, "rank": "A", "phrase": "Could you give me a better sense of ...?", "meaning": "～についてもう少し具体的に教えていただけますか", "example": "Could you give me a better sense of your pilot requirements?"}, {"id": 89, "rank": "A", "phrase": "May I just make sure I understand?", "meaning": "理解が正しいか確認させてください", "example": "May I just make sure I understand the minimum quantity?"}, {"id": 90, "rank": "A", "phrase": "What is it that you’re ultimately interested in understanding?", "meaning": "最終的に何を確認されたいのでしょうか", "example": "What is it that you’re ultimately interested in understanding about our costs?"}, {"id": 91, "rank": "A", "phrase": "We need to make the best use of everyone’s time.", "meaning": "皆さんの時間を最大限有効に使う必要があります", "example": "Let’s focus on decisions to make the best use of everyone’s time."}, {"id": 92, "rank": "A", "phrase": "If there’s anything we need to discuss, please let me know.", "meaning": "議論すべき点があればお知らせください", "example": "If there’s anything we need to discuss, please let me know."}, {"id": 93, "rank": "B", "phrase": "Maintain flexibility and optionality", "meaning": "柔軟性と選択肢を維持する", "example": "We want to maintain flexibility and optionality in process selection."}, {"id": 94, "rank": "B", "phrase": "In pursuit of ...", "meaning": "～を追求して", "example": "We are testing multiple routes in pursuit of lower cost."}, {"id": 95, "rank": "B", "phrase": "There is room for improvement.", "meaning": "改善の余地があります", "example": "There is room for improvement in recovery yield."}, {"id": 96, "rank": "B", "phrase": "At this point, ...", "meaning": "現時点では～", "example": "At this point, we prefer a supply agreement."}, {"id": 97, "rank": "B", "phrase": "We’re not ready to ...", "meaning": "まだ～する段階にはありません", "example": "We’re not ready to commit to a commercial-scale process."}, {"id": 98, "rank": "B", "phrase": "We should not allow this to jeopardize ...", "meaning": "これによって～を危うくすべきではありません", "example": "We should not allow this disagreement to jeopardize the joint trial."}, {"id": 99, "rank": "B", "phrase": "Move forward in good faith", "meaning": "誠意をもって前進する", "example": "Both parties should move forward in good faith."}, {"id": 100, "rank": "B", "phrase": "Have an agreement in place", "meaning": "合意・契約を成立させておく", "example": "We need to have an agreement in place before exchanging data."}, {"id": 101, "rank": "B", "phrase": "Subject to ...", "meaning": "～を条件として／～次第で", "example": "Shipment is possible in March, subject to final approval."}, {"id": 102, "rank": "B", "phrase": "It may or may not ...", "meaning": "～かもしれないし、そうでないかもしれません", "example": "The new process may or may not improve the economics."}, {"id": 103, "rank": "B", "phrase": "We cannot say anything for sure.", "meaning": "確かなことはまだ言えません", "example": "Without the impurity data, we cannot say anything for sure."}, {"id": 104, "rank": "B", "phrase": "That would be a good working start.", "meaning": "それは検討を始める良い出発点です", "example": "Comparing the two cost models would be a good working start."}, {"id": 105, "rank": "B", "phrase": "At a high level", "meaning": "概略レベルで／大まかに", "example": "Could you explain the cost impact at a high level?"}, {"id": 106, "rank": "B", "phrase": "Regardless of whether ...", "meaning": "～かどうかにかかわらず", "example": "The payment is due regardless of whether the test succeeds."}, {"id": 107, "rank": "B", "phrase": "We can consider this matter resolved.", "meaning": "この件は解決済みとして扱えます", "example": "Once the terms are documented, we can consider this matter resolved."}, {"id": 108, "rank": "B", "phrase": "Put it in writing", "meaning": "書面にする", "example": "Could you put the agreed conditions in writing?"}, {"id": 109, "rank": "B", "phrase": "Pros and cons", "meaning": "メリットとデメリット", "example": "Let’s review the pros and cons of both options."}, {"id": 110, "rank": "B", "phrase": "From the standpoint of ...", "meaning": "～の観点から", "example": "From the standpoint of safety, additional testing is necessary."}, {"id": 111, "rank": "B", "phrase": "Before we move on, ...", "meaning": "次の議題に移る前に", "example": "Before we move on, could we confirm the schedule?"}, {"id": 112, "rank": "B", "phrase": "Prior to ...", "meaning": "～に先立って", "example": "We will share the impurity profile prior to shipment."}, {"id": 113, "rank": "B", "phrase": "How is ... coming along?", "meaning": "～の進捗はいかがですか", "example": "How is the pilot construction coming along?"}, {"id": 114, "rank": "B", "phrase": "Long-lead-time items", "meaning": "調達に長期間を要する品目", "example": "Have you ordered the long-lead-time items?"}, {"id": 115, "rank": "B", "phrase": "We can include ... in the agreement.", "meaning": "～を契約書に盛り込めます", "example": "We can include the analytical data requirement in the agreement."}, {"id": 116, "rank": "B", "phrase": "We can skip ... if ...", "meaning": "～なら…を省略できます", "example": "We can skip bench testing if the demo sample meets the specification."}, {"id": 117, "rank": "B", "phrase": "That’s not representative of ...", "meaning": "それは～を代表する条件ではありません", "example": "Those conditions are not representative of commercial operation."}, {"id": 118, "rank": "B", "phrase": "Under the assumption that ...", "meaning": "～という前提の下では", "example": "Under the assumption that yield remains stable, the cost should fall."}, {"id": 119, "rank": "B", "phrase": "We’d like to see some backup for these numbers.", "meaning": "これらの数値の裏付け資料を確認したいです", "example": "We’d like to see some backup for these CAPEX numbers."}, {"id": 120, "rank": "B", "phrase": "We can make any necessary modifications.", "meaning": "必要な修正を行えます", "example": "Please review the draft so we can make any necessary modifications."}, {"id": 121, "rank": "B", "phrase": "We can make that happen.", "meaning": "それは実現できます", "example": "If the flash-point test is required, we can make that happen."}, {"id": 122, "rank": "B", "phrase": "I apologize for the delay.", "meaning": "遅くなり申し訳ありません", "example": "I apologize for the delay in sending the approval."}, {"id": 123, "rank": "B", "phrase": "Ahead of schedule / under budget", "meaning": "予定より前倒しで／予算内で", "example": "The demonstration facility is ahead of schedule and under budget."}, {"id": 124, "rank": "B", "phrase": "It is important to underscore that ...", "meaning": "～を強調しておくことが重要です", "example": "It is important to underscore that these are preliminary results."}, {"id": 125, "rank": "B", "phrase": "It is important to reiterate ...", "meaning": "～を改めて強調することが重要です", "example": "It is important to reiterate our commitment to collaboration."}, {"id": 126, "rank": "B", "phrase": "We remain interested in ...", "meaning": "引き続き～に関心があります", "example": "We remain interested in exploring future joint activities."}, {"id": 127, "rank": "B", "phrase": "We have taken your feedback seriously.", "meaning": "ご意見を真摯に受け止めています", "example": "We have taken your feedback seriously and revised the plan."}, {"id": 128, "rank": "B", "phrase": "You have my word that ...", "meaning": "～することをお約束します", "example": "You have my word that we will support the pilot program."}, {"id": 129, "rank": "B", "phrase": "I need some time to review ...", "meaning": "～を検討する時間が必要です", "example": "I need some time to review the proposal with our board."}, {"id": 130, "rank": "B", "phrase": "Let me just double-click on ...", "meaning": "～をもう少し掘り下げて説明します", "example": "Let me just double-click on the cost assumptions."}, {"id": 131, "rank": "B", "phrase": "Sooner rather than later", "meaning": "できるだけ早く", "example": "We should finalize the testing plan sooner rather than later."}, {"id": 132, "rank": "C", "phrase": "A starting point for discussion", "meaning": "議論の出発点", "example": "This draft is a starting point for discussion."}, {"id": 133, "rank": "C", "phrase": "A preliminary result", "meaning": "予備的な結果", "example": "As a preliminary result, polymerization performance improved."}, {"id": 134, "rank": "C", "phrase": "As we move forward, ...", "meaning": "今後進めるにあたり", "example": "As we move forward, we need to define the quality targets."}, {"id": 135, "rank": "C", "phrase": "On the same page", "meaning": "認識が一致している", "example": "Let’s make sure we are on the same page about the scope."}, {"id": 136, "rank": "C", "phrase": "Bring ... to market", "meaning": "～を市場投入する", "example": "Our goal is to bring bio-based acrylic acid to market."}, {"id": 137, "rank": "C", "phrase": "A multi-phase plan", "meaning": "段階的な計画", "example": "We need a multi-phase plan for sample qualification."}, {"id": 138, "rank": "C", "phrase": "To meet the requirements", "meaning": "要件を満たすために", "example": "We will adjust the purification process to meet the requirements."}, {"id": 139, "rank": "C", "phrase": "That’s a fair point.", "meaning": "もっともなご指摘です", "example": "That’s a fair point about the cost of purification."}, {"id": 140, "rank": "C", "phrase": "Please pull up the slide.", "meaning": "そのスライドを表示してください", "example": "Could you please pull up the impurity profile slide?"}, {"id": 141, "rank": "C", "phrase": "Let’s go back to the agenda.", "meaning": "議題に戻りましょう", "example": "Let’s go back to the agenda and discuss the timeline."}, {"id": 142, "rank": "C", "phrase": "That’s a separate discussion.", "meaning": "それは別途議論すべき事項です", "example": "IP ownership is a separate discussion from sample quality."}, {"id": 143, "rank": "C", "phrase": "We will follow up on ...", "meaning": "～について追って確認・連絡します", "example": "We will follow up on the test schedule next week."}, {"id": 144, "rank": "C", "phrase": "We can provide an update on ...", "meaning": "～の最新状況を報告できます", "example": "We can provide an update on equipment procurement."}, {"id": 145, "rank": "C", "phrase": "To have some visibility on ...", "meaning": "～の状況を把握できるように", "example": "We need to have some visibility on the construction progress."}, {"id": 146, "rank": "C", "phrase": "Strike out the completed items", "meaning": "完了項目をリストから消す", "example": "Let’s strike out the completed items and focus on the rest."}, {"id": 147, "rank": "C", "phrase": "We’ll get back to you on ...", "meaning": "～について改めて回答します", "example": "We’ll get back to you on the proposed pricing."}];
-const STORAGE_KEY = 'meeting_eng_adm_bluestem_v1';
-const DAILY_GOAL = 15;
+const PHRASES = [{"id": 1, "rank": "A", "phrase": "Why don’t we ...?", "meaning": "～しませんか（柔らかい提案）", "example": "Why don’t we start with the sample specifications?", "exampleJa": "サンプルの仕様から始めてみませんか？"}, {"id": 2, "rank": "A", "phrase": "The main topic of discussion will be ...", "meaning": "本日の主な議題は～です", "example": "The main topic of discussion will be the sample delivery schedule.", "exampleJa": "本日の主な議題は、サンプルの納入スケジュールです。"}, {"id": 3, "rank": "A", "phrase": "That’s a good place to start.", "meaning": "そこから始めるのがよさそうです", "example": "The impurity profile is a good place to start.", "exampleJa": "不純物プロファイルから始めるのがよさそうです。"}, {"id": 4, "rank": "A", "phrase": "How does that sound?", "meaning": "それでいかがでしょうか", "example": "We could review the data first. How does that sound?", "exampleJa": "まずデータを確認することもできますが、それでいかがでしょうか？"}, {"id": 5, "rank": "A", "phrase": "I’ll turn it over to you.", "meaning": "ここからはあなたに進行をお任せします", "example": "I’ll turn it over to Jesse for the purification update.", "exampleJa": "精製の進捗報告については、ここからはジェシーに進行をお任せします。"}, {"id": 6, "rank": "A", "phrase": "If you recall, ...", "meaning": "以前お話ししたとおり", "example": "If you recall, we discussed two purity levels last month.", "exampleJa": "以前お話ししたとおり、先月、2つの純度レベルについて議論しました。"}, {"id": 7, "rank": "A", "phrase": "Given our conversation ...,", "meaning": "以前の議論を踏まえると", "example": "Given our conversation last week, we revised the sample plan.", "exampleJa": "先週の議論を踏まえて、サンプル計画を修正しました。"}, {"id": 8, "rank": "A", "phrase": "The question for us would be ...", "meaning": "こちらとして確認したい点は～です", "example": "The question for us would be whether the sample quantity is sufficient.", "exampleJa": "こちらとして確認したい点は、サンプルの量が十分かどうかです。"}, {"id": 9, "rank": "A", "phrase": "We anticipate being able to ...", "meaning": "～できると見込んでいます", "example": "We anticipate being able to prepare the samples in March.", "exampleJa": "3月にはサンプルを準備できると見込んでいます。"}, {"id": 10, "rank": "A", "phrase": "We would target ...", "meaning": "～を目標とします", "example": "We would target mid-March for shipment.", "exampleJa": "出荷については3月中旬を目標とします。"}, {"id": 11, "rank": "A", "phrase": "One open question is ...", "meaning": "未解決の論点の一つは～です", "example": "One open question is whether extra purification is necessary.", "exampleJa": "未解決の論点の一つは、追加の精製が必要かどうかです。"}, {"id": 12, "rank": "A", "phrase": "Are there any concerns with ...?", "meaning": "～について懸念はありますか", "example": "Are there any concerns with adding a purification step?", "exampleJa": "精製工程を追加することについて、何か懸念はありますか？"}, {"id": 13, "rank": "A", "phrase": "Maybe I’ll pause for ...", "meaning": "ここで一度～の意見を伺います", "example": "Maybe I’ll pause for your feedback on the proposal.", "exampleJa": "ここで一度、この提案に対するご意見を伺います。"}, {"id": 14, "rank": "A", "phrase": "Is that a fair summary?", "meaning": "このまとめ方で認識は合っていますか", "example": "The main impurities can be reduced. Is that a fair summary?", "exampleJa": "主な不純物は低減できる、というまとめ方で認識は合っていますか？"}, {"id": 15, "rank": "A", "phrase": "Just to level-set, ...", "meaning": "前提・認識をそろえるために", "example": "Just to level-set, the 94% sample uses the baseline process.", "exampleJa": "前提をそろえておくと、94%のサンプルはベースラインプロセスを使用しています。"}, {"id": 16, "rank": "A", "phrase": "If I read this chart correctly, ...", "meaning": "この図の読み取りが正しければ～", "example": "If I read this chart correctly, glycerol is the largest impurity.", "exampleJa": "この図の読み取りが正しければ、グリセロールが最大の不純物です。"}, {"id": 17, "rank": "A", "phrase": "At the risk of jumping ahead, ...", "meaning": "少し先の話になりますが", "example": "At the risk of jumping ahead, when could you ship both samples?", "exampleJa": "少し先の話になりますが、両方のサンプルはいつ頃出荷できそうですか？"}, {"id": 18, "rank": "A", "phrase": "Is it useful for us to ...?", "meaning": "こちらが～することは有用でしょうか", "example": "Is it useful for us to send the lower-purity sample first?", "exampleJa": "こちらから先に低純度のサンプルをお送りすることは有用でしょうか？"}, {"id": 19, "rank": "A", "phrase": "It depends on ...", "meaning": "～次第です", "example": "It depends on the availability of the purification team.", "exampleJa": "それは精製チームの対応状況次第です。"}, {"id": 20, "rank": "A", "phrase": "We’ll review internally and come back to ...", "meaning": "社内で確認し改めて～します", "example": "We’ll review internally and come back to confirm the date.", "exampleJa": "社内で確認したうえで、改めて日程を確定させます。"}, {"id": 21, "rank": "A", "phrase": "Before we commit, ...", "meaning": "正式に約束する前に", "example": "Before we commit, we need to check production capacity.", "exampleJa": "正式に約束する前に、生産能力を確認する必要があります。"}, {"id": 22, "rank": "A", "phrase": "We should be able to ...", "meaning": "～できるはずです", "example": "We should be able to confirm that by Friday.", "exampleJa": "金曜日までにはそれを確認できるはずです。"}, {"id": 23, "rank": "A", "phrase": "Just to be clear, ...", "meaning": "念のため明確にすると", "example": "Just to be clear, do you need 200 grams of each sample?", "exampleJa": "念のため明確にすると、各サンプル200グラムが必要ということでしょうか？"}, {"id": 24, "rank": "A", "phrase": "Just to make sure, ...", "meaning": "念のため確認ですが", "example": "Just to make sure, is the quantity on a wet basis?", "exampleJa": "念のため確認ですが、その量は湿量基準でしょうか？"}, {"id": 25, "rank": "A", "phrase": "Is that right?", "meaning": "その理解で合っていますか", "example": "The target is 97% purity, is that right?", "exampleJa": "目標は純度97%ですが、その理解で合っていますか？"}, {"id": 26, "rank": "A", "phrase": "We will confirm whether we can ...", "meaning": "～できるか確認して回答します", "example": "We will confirm whether we can deliver by mid-March.", "exampleJa": "3月中旬までに納入できるかどうか、確認して回答します。"}, {"id": 27, "rank": "A", "phrase": "We don’t need an answer today.", "meaning": "今日すぐに回答いただく必要はありません", "example": "We don’t need an answer today on future sample shipments.", "exampleJa": "今後のサンプル出荷については、今日すぐに回答いただく必要はありません。"}, {"id": 28, "rank": "A", "phrase": "Please let us know.", "meaning": "ご連絡ください", "example": "If there are other impurities of interest, please let us know.", "exampleJa": "他に気になる不純物があれば、ご連絡ください。"}, {"id": 29, "rank": "A", "phrase": "Do you have any thoughts on ...?", "meaning": "～についてご意見はありますか", "example": "Do you have any thoughts on accelerating the schedule?", "exampleJa": "スケジュールを前倒しすることについて、何かご意見はありますか？"}, {"id": 30, "rank": "A", "phrase": "We have a good path forward.", "meaning": "今後の進め方が見えてきました", "example": "With the two samples agreed, we have a good path forward.", "exampleJa": "2つのサンプルで合意できたので、今後の進め方が見えてきました。"}, {"id": 31, "rank": "B", "phrase": "As far as ... is concerned, ...", "meaning": "～については", "example": "As far as sample purity is concerned, 97% is the target.", "exampleJa": "サンプルの純度については、97%が目標です。"}, {"id": 32, "rank": "B", "phrase": "As is", "meaning": "現状のままで", "example": "We can evaluate the broth as is before extra purification.", "exampleJa": "追加の精製を行う前に、培養液を現状のままで評価できます。"}, {"id": 33, "rank": "B", "phrase": "In terms of ...", "meaning": "～の観点では", "example": "In terms of timing, the lower-purity sample is easier.", "exampleJa": "時期の観点では、低純度のサンプルの方が対応しやすいです。"}, {"id": 34, "rank": "B", "phrase": "Based on where we are with ...", "meaning": "～の現在の状況から判断すると", "example": "Based on where we are with strain development, more work is needed.", "exampleJa": "菌株開発の現在の状況から判断すると、さらなる作業が必要です。"}, {"id": 35, "rank": "B", "phrase": "We are unlikely to ...", "meaning": "～する可能性は低いです", "example": "We are unlikely to reach 97% with the baseline process.", "exampleJa": "ベースラインプロセスでは、97%に到達する可能性は低いです。"}, {"id": 36, "rank": "B", "phrase": "We would need to ...", "meaning": "～する必要があります", "example": "We would need to validate the additional purification step.", "exampleJa": "追加の精製工程を検証する必要があります。"}, {"id": 37, "rank": "B", "phrase": "We could produce that earlier.", "meaning": "それなら前倒しで製造できます", "example": "With the standard process, we could produce that earlier.", "exampleJa": "標準プロセスであれば、それよりも前倒しで製造できます。"}, {"id": 38, "rank": "B", "phrase": "A conservative assumption", "meaning": "控えめ・安全側の仮定", "example": "This impurity estimate is a conservative assumption.", "exampleJa": "この不純物の見積もりは、控えめ・安全側の仮定です。"}, {"id": 39, "rank": "B", "phrase": "We’ll know more once ...", "meaning": "～が済めばさらに分かります", "example": "We’ll know more once the fermentation tests are complete.", "exampleJa": "発酵試験が完了すれば、さらに詳細が分かります。"}, {"id": 40, "rank": "B", "phrase": "We need to test it, but ...", "meaning": "検証は必要ですが～", "example": "We need to test it, but the initial results are encouraging.", "exampleJa": "検証は必要ですが、初期の結果は有望です。"}, {"id": 41, "rank": "B", "phrase": "There’s no evidence that ...", "meaning": "～を示す証拠はありません", "example": "There’s no evidence that the organism cannot consume the sugar.", "exampleJa": "その微生物がその糖を消費できないことを示す証拠はありません。"}, {"id": 42, "rank": "B", "phrase": "We can certainly try to ...", "meaning": "～できるよう試みます", "example": "We can certainly try to accelerate the sample preparation.", "exampleJa": "サンプル準備を前倒しできるよう、確かに試みてみます。"}, {"id": 43, "rank": "B", "phrase": "That’s doable.", "meaning": "それは実行可能です", "example": "Producing 200 grams of each sample is doable.", "exampleJa": "各サンプル200グラムを製造することは実行可能です。"}, {"id": 44, "rank": "B", "phrase": "I don’t want to speak on behalf of ...", "meaning": "～を代表して断言はできませんが", "example": "I don’t want to speak on behalf of the DSP team.", "exampleJa": "DSPチームを代表して断言することは控えますが。"}, {"id": 45, "rank": "B", "phrase": "I don’t want to speak for ...", "meaning": "～に代わって回答するのは控えます", "example": "I don’t want to speak for the process owners.", "exampleJa": "プロセス責任者に代わって回答するのは控えます。"}, {"id": 46, "rank": "B", "phrase": "Would ... be sufficient for ...?", "meaning": "～には…で十分でしょうか", "example": "Would 200 grams be sufficient for your lab tests?", "exampleJa": "ラボでの試験には200グラムで十分でしょうか？"}, {"id": 47, "rank": "B", "phrase": "What would be a reasonable interval ...?", "meaning": "適切な間隔はどの程度でしょうか", "example": "What would be a reasonable interval between sample shipments?", "exampleJa": "サンプル出荷の間隔として、どの程度が適切でしょうか？"}, {"id": 48, "rank": "B", "phrase": "Provide meaningful feedback", "meaning": "有意義なフィードバックを返す", "example": "We need time to analyze the samples and provide meaningful feedback.", "exampleJa": "サンプルを分析して、有意義なフィードバックを返すための時間が必要です。"}, {"id": 49, "rank": "B", "phrase": "Going forward", "meaning": "今後は", "example": "Going forward, we could ship samples more regularly.", "exampleJa": "今後は、より定期的にサンプルを出荷できる可能性があります。"}, {"id": 50, "rank": "B", "phrase": "At a regular cadence", "meaning": "定期的な頻度で", "example": "We could provide samples at a regular cadence.", "exampleJa": "定期的な頻度でサンプルを提供できそうです。"}, {"id": 51, "rank": "B", "phrase": "Carve out a workstream", "meaning": "独立した開発テーマとして切り出す", "example": "We may need to carve out a workstream for sugar reduction.", "exampleJa": "糖の低減に向けて、独立した開発テーマとして切り出す必要があるかもしれません。"}, {"id": 52, "rank": "B", "phrase": "Run in parallel", "meaning": "並行して進める", "example": "Sample production can run in parallel with strain development.", "exampleJa": "サンプル製造は、菌株開発と並行して進めることができます。"}, {"id": 53, "rank": "B", "phrase": "For the sole purpose of ...", "meaning": "～だけを目的として", "example": "We would run this fermentation for the sole purpose of generating test material.", "exampleJa": "試験用サンプルを作成することだけを目的として、この発酵を実施します。"}, {"id": 54, "rank": "B", "phrase": "We’re considering ...", "meaning": "～を検討しています", "example": "We’re considering liquid-liquid extraction as an additional step.", "exampleJa": "追加工程として、液液抽出を検討しています。"}, {"id": 55, "rank": "B", "phrase": "On our list as a potential option", "meaning": "候補の一つとして挙げています", "example": "Distillation is on our list as a potential option.", "exampleJa": "蒸留は、候補の一つとしてリストに挙げています。"}, {"id": 56, "rank": "B", "phrase": "Low on the priority list", "meaning": "優先順位が低い", "example": "That approach is low on the priority list.", "exampleJa": "そのアプローチは、優先順位が低い項目です。"}, {"id": 57, "rank": "C", "phrase": "The data are starting to roll in.", "meaning": "データが集まり始めています", "example": "The data are starting to roll in from the new strains.", "exampleJa": "新しい菌株からのデータが集まり始めています。"}, {"id": 58, "rank": "C", "phrase": "Shine some light on ...", "meaning": "～について詳しく説明する", "example": "I’d like to shine some light on the impurity results.", "exampleJa": "不純物の結果について、もう少し詳しく説明したいと思います。"}, {"id": 59, "rank": "C", "phrase": "Below the limit of detection", "meaning": "検出限界未満", "example": "Pyruvic acid was below the limit of detection.", "exampleJa": "ピルビン酸は検出限界未満でした。"}, {"id": 60, "rank": "C", "phrase": "Get in touch with ...", "meaning": "～に連絡を取る", "example": "I got in touch with our fermentation team.", "exampleJa": "当社の発酵チームに連絡を取りました。"}, {"id": 61, "rank": "C", "phrase": "Repurpose ... for ...", "meaning": "～を…向けに転用する", "example": "We can repurpose the fermenters for sample production.", "exampleJa": "発酵槽をサンプル製造向けに転用することができます。"}, {"id": 62, "rank": "C", "phrase": "Scale up", "meaning": "スケールアップする", "example": "We plan to scale up the fermentation process.", "exampleJa": "発酵プロセスをスケールアップする予定です。"}, {"id": 63, "rank": "C", "phrase": "On a wet basis / on a dry basis", "meaning": "湿量基準／乾量基準で", "example": "Is the requested mass on a wet basis or a dry basis?", "exampleJa": "依頼された質量は、湿量基準でしょうか、それとも乾量基準でしょうか？"}, {"id": 64, "rank": "C", "phrase": "Meet the specifications", "meaning": "規格を満たす", "example": "Additional purification may be required to meet the specifications.", "exampleJa": "規格を満たすためには、追加の精製が必要になる可能性があります。"}, {"id": 65, "rank": "C", "phrase": "Compensate for ... by ...", "meaning": "～を…によって補う", "example": "We can compensate for the lower broth purity by adding a polishing step.", "exampleJa": "仕上げ工程を追加することで、培養液の純度の低さを補うことができます。"}, {"id": 66, "rank": "C", "phrase": "Keep track of ...", "meaning": "～を継続的に追跡する", "example": "We will keep track of the impurity levels in each batch.", "exampleJa": "各バッチの不純物レベルを継続的に追跡していきます。"}, {"id": 67, "rank": "C", "phrase": "Action items and a plan going forward", "meaning": "今後のアクション項目と進行計画", "example": "Let’s confirm the action items and a plan going forward.", "exampleJa": "今後のアクション項目と進行計画を確認しましょう。"}, {"id": 68, "rank": "A", "phrase": "What are your thoughts on ...?", "meaning": "～についてどうお考えですか", "example": "What are your thoughts on the proposed supply agreement?", "exampleJa": "提案された供給契約について、どうお考えですか？"}, {"id": 69, "rank": "A", "phrase": "We understand your position.", "meaning": "貴社のお立場は理解しています", "example": "We understand your position on technology ownership.", "exampleJa": "技術の所有権に関する貴社のお立場は理解しています。"}, {"id": 70, "rank": "A", "phrase": "From my perspective, ...", "meaning": "私の見方では～", "example": "From my perspective, the schedule is the main risk.", "exampleJa": "私の見方では、スケジュールが主なリスクです。"}, {"id": 71, "rank": "A", "phrase": "I would not look at it that way.", "meaning": "私はそのようには捉えていません", "example": "I would not look at it that way; the two processes may be complementary.", "exampleJa": "私はそのようには捉えていません。これら2つのプロセスは補完的である可能性があります。"}, {"id": 72, "rank": "A", "phrase": "We respectfully disagree with ...", "meaning": "恐縮ですが～には同意しかねます", "example": "We respectfully disagree with the conclusion on total cost.", "exampleJa": "恐縮ですが、総コストに関する結論には同意しかねます。"}, {"id": 73, "rank": "A", "phrase": "That’s where we disagree.", "meaning": "そこが私たちの見解の相違点です", "example": "That’s where we disagree on the scope of collaboration.", "exampleJa": "協業の範囲について、そこが私たちの見解の相違点です。"}, {"id": 74, "rank": "A", "phrase": "What do you mean by ...?", "meaning": "～とはどういう意味でしょうか", "example": "What do you mean by changing the project scope?", "exampleJa": "プロジェクトの範囲を変更するとは、どういう意味でしょうか？"}, {"id": 75, "rank": "A", "phrase": "There may have been a point to clarify.", "meaning": "明確にすべき点があったかもしれません", "example": "There may have been a point to clarify regarding IP ownership.", "exampleJa": "知財の所有権に関して、明確にすべき点があったかもしれません。"}, {"id": 76, "rank": "A", "phrase": "Let me share one other thought.", "meaning": "もう一点、考えを共有させてください", "example": "Let me share one other thought on the commercialization plan.", "exampleJa": "事業化計画について、もう一点考えを共有させてください。"}, {"id": 77, "rank": "A", "phrase": "I would like to add one thing before we move on.", "meaning": "次に進む前に一点付け加えたいです", "example": "I would like to add one thing before we move on to pricing.", "exampleJa": "価格の話に移る前に、一点付け加えたいことがあります。"}, {"id": 78, "rank": "A", "phrase": "Did that answer your question?", "meaning": "ご質問への回答になりましたか", "example": "Did that answer your question about our funding plan?", "exampleJa": "資金調達計画についてのご質問への回答になりましたでしょうか？"}, {"id": 79, "rank": "A", "phrase": "From what I understand, ...", "meaning": "私の理解では～", "example": "From what I understand, you need the samples in Q1.", "exampleJa": "私の理解では、貴社は第1四半期にサンプルを必要としています。"}, {"id": 80, "rank": "A", "phrase": "Does that make sense?", "meaning": "その説明でご理解いただけますか", "example": "We will test both grades separately. Does that make sense?", "exampleJa": "両グレードを個別に試験します。その説明でご理解いただけますか？"}, {"id": 81, "rank": "A", "phrase": "We would really appreciate it if you could ...", "meaning": "～していただけると大変ありがたいです", "example": "We would really appreciate it if you could share the cost breakdown.", "exampleJa": "コストの内訳を共有していただけると、大変ありがたいです。"}, {"id": 82, "rank": "A", "phrase": "Let’s have some internal discussions on that.", "meaning": "その点は社内で検討しましょう", "example": "Let’s have some internal discussions on the IP terms.", "exampleJa": "知財の条件については、社内で検討を行いましょう。"}, {"id": 83, "rank": "A", "phrase": "We’ll have to review ... and determine whether ...", "meaning": "～を検討し、…か判断する必要があります", "example": "We’ll have to review the draft and determine whether we can agree.", "exampleJa": "ドラフトを確認し、合意できるかどうか判断する必要があります。"}, {"id": 84, "rank": "A", "phrase": "We can revisit ...", "meaning": "～を改めて検討できます", "example": "We can revisit the pricing model after the pilot test.", "exampleJa": "パイロット試験の後に、価格モデルを改めて検討できます。"}, {"id": 85, "rank": "A", "phrase": "I guess we should review the action items.", "meaning": "アクション項目を確認しましょう", "example": "I guess we should review the action items before closing.", "exampleJa": "終了する前に、アクション項目を確認すべきだと思います。"}, {"id": 86, "rank": "A", "phrase": "We need to align on ...", "meaning": "～について認識を合わせる必要があります", "example": "We need to align on the required product specifications.", "exampleJa": "必要な製品仕様について、認識を合わせる必要があります。"}, {"id": 87, "rank": "A", "phrase": "Is that in line with your expectations?", "meaning": "それはご想定と一致していますか", "example": "Is the delivery schedule in line with your expectations?", "exampleJa": "納入スケジュールは、ご想定と一致していますか？"}, {"id": 88, "rank": "A", "phrase": "Could you give me a better sense of ...?", "meaning": "～についてもう少し具体的に教えていただけますか", "example": "Could you give me a better sense of your pilot requirements?", "exampleJa": "パイロットの要件について、もう少し具体的に教えていただけますか？"}, {"id": 89, "rank": "A", "phrase": "May I just make sure I understand?", "meaning": "理解が正しいか確認させてください", "example": "May I just make sure I understand the minimum quantity?", "exampleJa": "最小数量について、私の理解が正しいか確認させてください。"}, {"id": 90, "rank": "A", "phrase": "What is it that you’re ultimately interested in understanding?", "meaning": "最終的に何を確認されたいのでしょうか", "example": "What is it that you’re ultimately interested in understanding about our costs?", "exampleJa": "当社のコストについて、最終的に何を確認されたいのでしょうか？"}, {"id": 91, "rank": "A", "phrase": "We need to make the best use of everyone’s time.", "meaning": "皆さんの時間を最大限有効に使う必要があります", "example": "Let’s focus on decisions to make the best use of everyone’s time.", "exampleJa": "皆さんの時間を最大限有効に使うために、意思決定事項に集中しましょう。"}, {"id": 92, "rank": "A", "phrase": "If there’s anything we need to discuss, please let me know.", "meaning": "議論すべき点があればお知らせください", "example": "If there’s anything we need to discuss, please let me know.", "exampleJa": "他に議論すべき点があれば、お知らせください。"}, {"id": 93, "rank": "B", "phrase": "Maintain flexibility and optionality", "meaning": "柔軟性と選択肢を維持する", "example": "We want to maintain flexibility and optionality in process selection.", "exampleJa": "プロセスの選定において、柔軟性と選択肢を維持したいと考えています。"}, {"id": 94, "rank": "B", "phrase": "In pursuit of ...", "meaning": "～を追求して", "example": "We are testing multiple routes in pursuit of lower cost.", "exampleJa": "コスト低減を追求して、複数のルートを試験しています。"}, {"id": 95, "rank": "B", "phrase": "There is room for improvement.", "meaning": "改善の余地があります", "example": "There is room for improvement in recovery yield.", "exampleJa": "回収収率にはまだ改善の余地があります。"}, {"id": 96, "rank": "B", "phrase": "At this point, ...", "meaning": "現時点では～", "example": "At this point, we prefer a supply agreement.", "exampleJa": "現時点では、供給契約の方が望ましいと考えています。"}, {"id": 97, "rank": "B", "phrase": "We’re not ready to ...", "meaning": "まだ～する段階にはありません", "example": "We’re not ready to commit to a commercial-scale process.", "exampleJa": "まだ商業スケールでのプロセスにコミットする段階にはありません。"}, {"id": 98, "rank": "B", "phrase": "We should not allow this to jeopardize ...", "meaning": "これによって～を危うくすべきではありません", "example": "We should not allow this disagreement to jeopardize the joint trial.", "exampleJa": "この意見の相違によって、共同試験を危うくすべきではありません。"}, {"id": 99, "rank": "B", "phrase": "Move forward in good faith", "meaning": "誠意をもって前進する", "example": "Both parties should move forward in good faith.", "exampleJa": "両社とも誠意をもって前進すべきです。"}, {"id": 100, "rank": "B", "phrase": "Have an agreement in place", "meaning": "合意・契約を成立させておく", "example": "We need to have an agreement in place before exchanging data.", "exampleJa": "データを交換する前に、合意・契約を成立させておく必要があります。"}, {"id": 101, "rank": "B", "phrase": "Subject to ...", "meaning": "～を条件として／～次第で", "example": "Shipment is possible in March, subject to final approval.", "exampleJa": "最終承認を条件として、3月に出荷可能です。"}, {"id": 102, "rank": "B", "phrase": "It may or may not ...", "meaning": "～かもしれないし、そうでないかもしれません", "example": "The new process may or may not improve the economics.", "exampleJa": "新プロセスによって経済性が改善されるかもしれないし、されないかもしれません。"}, {"id": 103, "rank": "B", "phrase": "We cannot say anything for sure.", "meaning": "確かなことはまだ言えません", "example": "Without the impurity data, we cannot say anything for sure.", "exampleJa": "不純物のデータがなければ、確かなことはまだ言えません。"}, {"id": 104, "rank": "B", "phrase": "That would be a good working start.", "meaning": "それは検討を始める良い出発点です", "example": "Comparing the two cost models would be a good working start.", "exampleJa": "2つのコストモデルを比較することは、検討を始める良い出発点になるでしょう。"}, {"id": 105, "rank": "B", "phrase": "At a high level", "meaning": "概略レベルで／大まかに", "example": "Could you explain the cost impact at a high level?", "exampleJa": "コストへの影響を、概略レベル（大まか）でご説明いただけますか？"}, {"id": 106, "rank": "B", "phrase": "Regardless of whether ...", "meaning": "～かどうかにかかわらず", "example": "The payment is due regardless of whether the test succeeds.", "exampleJa": "試験が成功するかどうかにかかわらず、支払期限は到来します。"}, {"id": 107, "rank": "B", "phrase": "We can consider this matter resolved.", "meaning": "この件は解決済みとして扱えます", "example": "Once the terms are documented, we can consider this matter resolved.", "exampleJa": "条件が文書化されれば、この件は解決済みとして扱えます。"}, {"id": 108, "rank": "B", "phrase": "Put it in writing", "meaning": "書面にする", "example": "Could you put the agreed conditions in writing?", "exampleJa": "合意した条件を書面にしていただけますか？"}, {"id": 109, "rank": "B", "phrase": "Pros and cons", "meaning": "メリットとデメリット", "example": "Let’s review the pros and cons of both options.", "exampleJa": "両方の選択肢のメリットとデメリットを確認しましょう。"}, {"id": 110, "rank": "B", "phrase": "From the standpoint of ...", "meaning": "～の観点から", "example": "From the standpoint of safety, additional testing is necessary.", "exampleJa": "安全性の観点から、追加試験が必要です。"}, {"id": 111, "rank": "B", "phrase": "Before we move on, ...", "meaning": "次の議題に移る前に", "example": "Before we move on, could we confirm the schedule?", "exampleJa": "次の議題に移る前に、スケジュールを確認させていただけますか？"}, {"id": 112, "rank": "B", "phrase": "Prior to ...", "meaning": "～に先立って", "example": "We will share the impurity profile prior to shipment.", "exampleJa": "出荷に先立って、不純物プロファイルを共有します。"}, {"id": 113, "rank": "B", "phrase": "How is ... coming along?", "meaning": "～の進捗はいかがですか", "example": "How is the pilot construction coming along?", "exampleJa": "パイロット設備の建設の進捗はいかがですか？"}, {"id": 114, "rank": "B", "phrase": "Long-lead-time items", "meaning": "調達に長期間を要する品目", "example": "Have you ordered the long-lead-time items?", "exampleJa": "調達に長期間を要する品目（長納期品）は発注済みですか？"}, {"id": 115, "rank": "B", "phrase": "We can include ... in the agreement.", "meaning": "～を契約書に盛り込めます", "example": "We can include the analytical data requirement in the agreement.", "exampleJa": "分析データの提出要件を契約書に盛り込むことができます。"}, {"id": 116, "rank": "B", "phrase": "We can skip ... if ...", "meaning": "～なら…を省略できます", "example": "We can skip bench testing if the demo sample meets the specification.", "exampleJa": "デモサンプルが規格を満たせば、ベンチ試験を省略できます。"}, {"id": 117, "rank": "B", "phrase": "That’s not representative of ...", "meaning": "それは～を代表する条件ではありません", "example": "Those conditions are not representative of commercial operation.", "exampleJa": "それらの条件は、商業運転を代表するものではありません。"}, {"id": 118, "rank": "B", "phrase": "Under the assumption that ...", "meaning": "～という前提の下では", "example": "Under the assumption that yield remains stable, the cost should fall.", "exampleJa": "収率が安定しているという前提の下では、コストは下がるはずです。"}, {"id": 119, "rank": "B", "phrase": "We’d like to see some backup for these numbers.", "meaning": "これらの数値の裏付け資料を確認したいです", "example": "We’d like to see some backup for these CAPEX numbers.", "exampleJa": "これらの設備投資額（CAPEX）の数値について、裏付け資料を確認したいです。"}, {"id": 120, "rank": "B", "phrase": "We can make any necessary modifications.", "meaning": "必要な修正を行えます", "example": "Please review the draft so we can make any necessary modifications.", "exampleJa": "必要な修正を行えるよう、ドラフトをご確認ください。"}, {"id": 121, "rank": "B", "phrase": "We can make that happen.", "meaning": "それは実現できます", "example": "If the flash-point test is required, we can make that happen.", "exampleJa": "引火点試験が必要な場合は、対応可能です。"}, {"id": 122, "rank": "B", "phrase": "I apologize for the delay.", "meaning": "遅くなり申し訳ありません", "example": "I apologize for the delay in sending the approval.", "exampleJa": "承認の送付が遅くなり、申し訳ありません。"}, {"id": 123, "rank": "B", "phrase": "Ahead of schedule / under budget", "meaning": "予定より前倒しで／予算内で", "example": "The demonstration facility is ahead of schedule and under budget.", "exampleJa": "実証設備は予定より前倒しで、かつ予算内で進んでいます。"}, {"id": 124, "rank": "B", "phrase": "It is important to underscore that ...", "meaning": "～を強調しておくことが重要です", "example": "It is important to underscore that these are preliminary results.", "exampleJa": "これらは予備的な結果であることを強調しておくことが重要です。"}, {"id": 125, "rank": "B", "phrase": "It is important to reiterate ...", "meaning": "～を改めて強調することが重要です", "example": "It is important to reiterate our commitment to collaboration.", "exampleJa": "協業に対する当社のコミットメントを、改めて強調することが重要です。"}, {"id": 126, "rank": "B", "phrase": "We remain interested in ...", "meaning": "引き続き～に関心があります", "example": "We remain interested in exploring future joint activities.", "exampleJa": "引き続き、今後の共同活動を探ることに強い関心があります。"}, {"id": 127, "rank": "B", "phrase": "We have taken your feedback seriously.", "meaning": "ご意見を真摯に受け止めています", "example": "We have taken your feedback seriously and revised the plan.", "exampleJa": "ご意見を真摯に受け止め、計画を修正しました。"}, {"id": 128, "rank": "B", "phrase": "You have my word that ...", "meaning": "～することをお約束します", "example": "You have my word that we will support the pilot program.", "exampleJa": "パイロットプログラムを支援することをお約束します。"}, {"id": 129, "rank": "B", "phrase": "I need some time to review ...", "meaning": "～を検討する時間が必要です", "example": "I need some time to review the proposal with our board.", "exampleJa": "取締役会とこの提案を検討する時間が必要です。"}, {"id": 130, "rank": "B", "phrase": "Let me just double-click on ...", "meaning": "～をもう少し掘り下げて説明します", "example": "Let me just double-click on the cost assumptions.", "exampleJa": "コストの前提条件について、もう少し掘り下げて説明させてください。"}, {"id": 131, "rank": "B", "phrase": "Sooner rather than later", "meaning": "できるだけ早く", "example": "We should finalize the testing plan sooner rather than later.", "exampleJa": "試験計画は、できるだけ早く確定させるべきです。"}, {"id": 132, "rank": "C", "phrase": "A starting point for discussion", "meaning": "議論の出発点", "example": "This draft is a starting point for discussion.", "exampleJa": "このドラフトは、議論の出発点です。"}, {"id": 133, "rank": "C", "phrase": "A preliminary result", "meaning": "予備的な結果", "example": "As a preliminary result, polymerization performance improved.", "exampleJa": "予備的な結果として、重合性能が向上しました。"}, {"id": 134, "rank": "C", "phrase": "As we move forward, ...", "meaning": "今後進めるにあたり", "example": "As we move forward, we need to define the quality targets.", "exampleJa": "今後進めるにあたり、品質目標を定義する必要があります。"}, {"id": 135, "rank": "C", "phrase": "On the same page", "meaning": "認識が一致している", "example": "Let’s make sure we are on the same page about the scope.", "exampleJa": "スコープ（範囲）について、認識が一致していることを確認しましょう。"}, {"id": 136, "rank": "C", "phrase": "Bring ... to market", "meaning": "～を市場投入する", "example": "Our goal is to bring bio-based acrylic acid to market.", "exampleJa": "私たちの目標は、バイオベースのアクリル酸を市場投入することです。"}, {"id": 137, "rank": "C", "phrase": "A multi-phase plan", "meaning": "段階的な計画", "example": "We need a multi-phase plan for sample qualification.", "exampleJa": "サンプルの認定に向けて、段階的な計画が必要です。"}, {"id": 138, "rank": "C", "phrase": "To meet the requirements", "meaning": "要件を満たすために", "example": "We will adjust the purification process to meet the requirements.", "exampleJa": "要件を満たすために、精製プロセスを調整します。"}, {"id": 139, "rank": "C", "phrase": "That’s a fair point.", "meaning": "もっともなご指摘です", "example": "That’s a fair point about the cost of purification.", "exampleJa": "精製コストについては、もっともなご指摘です。"}, {"id": 140, "rank": "C", "phrase": "Please pull up the slide.", "meaning": "そのスライドを表示してください", "example": "Could you please pull up the impurity profile slide?", "exampleJa": "不純物プロファイルのスライドを表示していただけますか？"}, {"id": 141, "rank": "C", "phrase": "Let’s go back to the agenda.", "meaning": "議題に戻りましょう", "example": "Let’s go back to the agenda and discuss the timeline.", "exampleJa": "議題に戻って、スケジュールについて議論しましょう。"}, {"id": 142, "rank": "C", "phrase": "That’s a separate discussion.", "meaning": "それは別途議論すべき事項です", "example": "IP ownership is a separate discussion from sample quality.", "exampleJa": "知財の所有権は、サンプル品質とは別途議論すべき事項です。"}, {"id": 143, "rank": "C", "phrase": "We will follow up on ...", "meaning": "～について追って確認・連絡します", "example": "We will follow up on the test schedule next week.", "exampleJa": "試験スケジュールについては、来週追って確認・連絡します。"}, {"id": 144, "rank": "C", "phrase": "We can provide an update on ...", "meaning": "～の最新状況を報告できます", "example": "We can provide an update on equipment procurement.", "exampleJa": "設備調達の最新状況を報告できます。"}, {"id": 145, "rank": "C", "phrase": "To have some visibility on ...", "meaning": "～の状況を把握できるように", "example": "We need to have some visibility on the construction progress.", "exampleJa": "建設の進捗状況を把握できるようにしておく必要があります。"}, {"id": 146, "rank": "C", "phrase": "Strike out the completed items", "meaning": "完了項目をリストから消す", "example": "Let’s strike out the completed items and focus on the rest.", "exampleJa": "完了した項目をリストから消して、残りに集中しましょう。"}, {"id": 147, "rank": "C", "phrase": "We’ll get back to you on ...", "meaning": "～について改めて回答します", "example": "We’ll get back to you on the proposed pricing.", "exampleJa": "提案された価格については、改めて回答します。"}];
+const STORAGE_KEY = 'meeting_english_trainer_v1';
+
+// Safe storage wrapper (handles restricted file:// / private browsing cleanly)
+const memoryStore = {};
+function safeGetItem(k) {
+  try { return window.localStorage.getItem(k); } catch (e) { return memoryStore[k] || null; }
+}
+function safeSetItem(k, v) {
+  try { window.localStorage.setItem(k, v); } catch (e) { memoryStore[k] = v; }
+}
 
 let state = loadState();
 let fcQueue = [];
 let fcIndex = 0;
 let currentCard = null;
 let answerRevealed = false;
+
+let cpQueue = [];
+let cpIndex = 0;
+let composeCurrent = null;
+let cpTimerId = null;
+let cpTimeLeft = 0;
 
 let quizQueue = [];
 let quizIdx = 0;
@@ -702,7 +871,7 @@ let quizAnswered = false;
 
 function defaultState() {
   return {
-    progress: {}, // id: { reps, interval, ease, due, status, lapses, starred }
+    progress: {},
     stats: { streak: 0, lastDate: '', todayDate: todayStr(), todayCount: 0 }
   };
 }
@@ -714,7 +883,7 @@ function todayStr() {
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = safeGetItem(STORAGE_KEY);
     if (!raw) return defaultState();
     const parsed = JSON.parse(raw);
     if (!parsed.progress) parsed.progress = {};
@@ -730,7 +899,7 @@ function loadState() {
 }
 
 function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  safeSetItem(STORAGE_KEY, JSON.stringify(state));
 }
 
 function getProg(id) {
@@ -799,10 +968,12 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 });
 
 function switchTab(name) {
+  stopComposeTimer();
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
   if (name === 'dashboard') updateDashboard();
   if (name === 'flashcard' && fcQueue.length === 0) buildFcQueue(false);
+  if (name === 'compose' && cpQueue.length === 0) buildComposeQueue(true);
   if (name === 'quiz' && quizQueue.length === 0) startQuiz();
   if (name === 'library') renderLibrary();
 }
@@ -820,15 +991,19 @@ function speakText(text) {
     alert('このブラウザは音声読み上げに対応していません。');
     return;
   }
-  window.speechSynthesis.cancel();
-  const cleaned = text.replace(/\.\.\./g, ' ').trim();
-  const utter = new SpeechSynthesisUtterance(cleaned);
-  utter.lang = 'en-US';
-  utter.rate = parseFloat(document.getElementById('tts-rate').value || '1.0');
-  window.speechSynthesis.speak(utter);
+  try {
+    window.speechSynthesis.cancel();
+    const cleaned = String(text || '').replace(/\.\.\./g, ' ').trim();
+    const utter = new SpeechSynthesisUtterance(cleaned);
+    utter.lang = 'en-US';
+    const rateEl = document.getElementById('tts-rate');
+    utter.rate = rateEl ? parseFloat(rateEl.value || '1.0') : 1.0;
+    window.speechSynthesis.speak(utter);
+  } catch (e) {
+    alert('音声再生に失敗しました。');
+  }
 }
 
-// Flashcard Logic
 function shuffle(arr) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -838,6 +1013,29 @@ function shuffle(arr) {
   return a;
 }
 
+function statusLabel(st) {
+  if (st === 'mastered') return { text: '定着済み', cls: 'status-mastered' };
+  if (st === 'learning') return { text: '学習中', cls: 'status-learning' };
+  return { text: '未学習', cls: 'status-new' };
+}
+
+function normalizeWord(w) {
+  return w.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9']/g, '');
+}
+function normalizeText(s) {
+  return String(s || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9\s']/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function wordOverlapScore(target, spoken) {
+  const tWords = normalizeText(target).split(' ').filter(Boolean);
+  const sWords = normalizeText(spoken).split(' ').filter(Boolean);
+  if (!tWords.length) return 0;
+  const sSet = new Set(sWords);
+  let hits = 0;
+  tWords.forEach(w => { if (sSet.has(w)) hits++; });
+  return Math.round((hits / tWords.length) * 100);
+}
+
+// ---------- FLASHCARD ----------
 function buildFcQueue(doShuffle) {
   const rank = document.getElementById('fc-rank').value;
   const filter = document.getElementById('fc-filter').value;
@@ -864,19 +1062,11 @@ function buildFcQueue(doShuffle) {
   document.getElementById(id).addEventListener('change', () => buildFcQueue(false));
 });
 
-function statusLabel(st) {
-  if (st === 'mastered') return { text: '定着済み', cls: 'status-mastered' };
-  if (st === 'learning') return { text: '学習中', cls: 'status-learning' };
-  return { text: '未学習', cls: 'status-new' };
-}
-
 function renderFlashcard() {
-  const content = document.getElementById('fc-content');
   const ans = document.getElementById('fc-answer');
   const revealWrap = document.getElementById('fc-reveal-wrap');
   const rateBar = document.getElementById('fc-rate-bar');
-  const sttBox = document.getElementById('stt-box');
-  sttBox.classList.add('hidden');
+  document.getElementById('stt-box').classList.add('hidden');
   answerRevealed = false;
   ans.classList.remove('visible');
   revealWrap.classList.remove('hidden');
@@ -886,7 +1076,7 @@ function renderFlashcard() {
     currentCard = null;
     document.getElementById('fc-counter').textContent = '0 / 0';
     document.getElementById('fc-prompt-label').textContent = '完了';
-    document.getElementById('fc-question').textContent = '対象のフレーズはありません 🎉';
+    document.getElementById('fc-question').textContent = '対象のフレーズはありません';
     document.getElementById('fc-hint').textContent = 'フィルターを「すべて」または別の重要度に変更して続けられます。';
     document.getElementById('fc-hint').classList.remove('hidden');
     revealWrap.classList.add('hidden');
@@ -922,6 +1112,7 @@ function renderFlashcard() {
     document.getElementById('fc-answer-text').textContent = currentCard.meaning;
   }
   document.getElementById('fc-example-text').textContent = currentCard.example;
+  document.getElementById('fc-example-ja').textContent = currentCard.exampleJa;
 }
 
 function revealAnswer() {
@@ -935,43 +1126,42 @@ function revealAnswer() {
   }
 }
 
-function rateCard(rating) {
-  if (!currentCard) return;
-  const pr = getProg(currentCard.id);
+function applySrsRating(item, rating) {
+  const pr = getProg(item.id);
   const now = Date.now();
   const DAY = 86400000;
-
   if (rating === 1) {
-    // Again
     pr.reps = 0;
     pr.interval = 0;
     pr.lapses = (pr.lapses || 0) + 1;
     pr.status = 'learning';
     pr.due = now + 60 * 1000;
-    // Re-insert 2 cards later
-    const insertPos = Math.min(fcIndex + 3, fcQueue.length);
-    fcQueue.splice(insertPos, 0, currentCard);
   } else if (rating === 2) {
-    // Hard
     pr.reps = Math.max(1, pr.reps);
     pr.interval = 1;
     pr.status = 'learning';
     pr.due = now + DAY * 1;
   } else if (rating === 3) {
-    // Good
     pr.reps += 1;
     pr.interval = pr.interval < 3 ? 3 : Math.round(pr.interval * 1.8);
     pr.status = pr.interval >= 7 ? 'mastered' : 'learning';
     pr.due = now + DAY * pr.interval;
   } else if (rating === 4) {
-    // Easy
     pr.reps += 1;
     pr.interval = pr.interval < 7 ? 7 : Math.round(pr.interval * 2.5);
     pr.status = 'mastered';
     pr.due = now + DAY * pr.interval;
   }
-
   recordActivity();
+}
+
+function rateCard(rating) {
+  if (!currentCard) return;
+  applySrsRating(currentCard, rating);
+  if (rating === 1) {
+    const insertPos = Math.min(fcIndex + 3, fcQueue.length);
+    fcQueue.splice(insertPos, 0, currentCard);
+  }
   fcIndex += 1;
   renderFlashcard();
 }
@@ -984,19 +1174,6 @@ function toggleCurrentStar() {
   document.getElementById('fc-star').classList.toggle('active', pr.starred);
 }
 
-// Speech Recognition Check
-function normalizeText(s) {
-  return s.toLowerCase().replace(/[^a-z0-9\s']/g, '').replace(/\s+/g, ' ').trim();
-}
-function wordOverlapScore(target, spoken) {
-  const tWords = normalizeText(target).split(' ').filter(Boolean);
-  const sWords = normalizeText(spoken).split(' ').filter(Boolean);
-  if (!tWords.length) return 0;
-  let hits = 0;
-  const sSet = new Set(sWords);
-  tWords.forEach(w => { if (sSet.has(w)) hits++; });
-  return Math.round((hits / tWords.length) * 100);
-}
 function startSpeechCheck() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const box = document.getElementById('stt-box');
@@ -1004,7 +1181,7 @@ function startSpeechCheck() {
   const res = document.getElementById('stt-result');
   box.classList.remove('hidden');
   if (!SR) {
-    st.textContent = 'このブラウザは音声認識（Web Speech API）に対応していません。Chrome/Edge/Safariでお試しください。';
+    st.textContent = 'このブラウザは音声認識に対応していません。Chrome/Edge/Safariでお試しください。';
     res.textContent = '';
     return;
   }
@@ -1026,7 +1203,212 @@ function startSpeechCheck() {
   rec.start();
 }
 
-// Quiz Logic
+// ---------- INSTANT COMPOSITION (EXAMPLE SENTENCES) ----------
+['cp-rank', 'cp-filter', 'cp-timer-sec'].forEach(id => {
+  document.getElementById(id).addEventListener('change', () => buildComposeQueue(false));
+});
+
+function stopComposeTimer() {
+  if (cpTimerId) {
+    clearInterval(cpTimerId);
+    cpTimerId = null;
+  }
+}
+
+function startComposeTimer() {
+  stopComposeTimer();
+  const limit = parseInt(document.getElementById('cp-timer-sec').value, 10);
+  const wrap = document.getElementById('cp-timer-wrap');
+  const fill = document.getElementById('cp-timer-fill');
+  const text = document.getElementById('cp-timer-text');
+  if (!limit || !composeCurrent) {
+    wrap.classList.add('hidden');
+    return;
+  }
+  wrap.classList.remove('hidden');
+  cpTimeLeft = limit;
+  fill.style.width = '100%';
+  fill.style.backgroundColor = '#0d9488';
+  text.textContent = `${cpTimeLeft}s`;
+
+  cpTimerId = setInterval(() => {
+    cpTimeLeft = Math.max(0, +(cpTimeLeft - 0.2).toFixed(1));
+    const pct = (cpTimeLeft / limit) * 100;
+    fill.style.width = pct + '%';
+    text.textContent = `${Math.ceil(cpTimeLeft)}s`;
+    if (pct < 30) fill.style.backgroundColor = '#dc2626';
+    else if (pct < 60) fill.style.backgroundColor = '#d97706';
+    if (cpTimeLeft <= 0) {
+      stopComposeTimer();
+      text.textContent = '時間切れ！';
+    }
+  }, 200);
+}
+
+function buildComposeQueue(doShuffle) {
+  const rank = document.getElementById('cp-rank').value;
+  const filter = document.getElementById('cp-filter').value;
+  const now = Date.now();
+  let list = PHRASES.filter(p => {
+    if (rank !== 'ALL' && p.rank !== rank) return false;
+    const pr = getProg(p.id);
+    if (filter === 'due') return pr.due <= now;
+    if (filter === 'weak') return pr.lapses > 0;
+    if (filter === 'starred') return pr.starred;
+    return true;
+  });
+  if (doShuffle) list = shuffle(list);
+  cpQueue = list;
+  cpIndex = 0;
+  renderComposeItem();
+}
+
+function renderComposeItem() {
+  stopComposeTimer();
+  document.getElementById('cp-hint-box').classList.add('hidden');
+  document.getElementById('cp-result-box').classList.add('hidden');
+  document.getElementById('cp-diff-wrap').classList.add('hidden');
+  document.getElementById('cp-input').value = '';
+  document.getElementById('cp-mic-status').textContent = '';
+
+  if (cpQueue.length === 0 || cpIndex >= cpQueue.length) {
+    composeCurrent = null;
+    document.getElementById('cp-counter').textContent = '0 / 0';
+    document.getElementById('cp-meaning').textContent = '対象の例文がありません';
+    document.getElementById('cp-timer-wrap').classList.add('hidden');
+    return;
+  }
+
+  composeCurrent = cpQueue[cpIndex];
+  const pr = getProg(composeCurrent.id);
+  const badge = document.getElementById('cp-badge');
+  badge.textContent = composeCurrent.rank;
+  badge.className = 'badge badge-' + composeCurrent.rank;
+
+  const stInfo = statusLabel(pr.status);
+  const stEl = document.getElementById('cp-status');
+  stEl.textContent = stInfo.text;
+  stEl.className = 'badge ' + stInfo.cls;
+
+  document.getElementById('cp-counter').textContent = `${cpIndex + 1} / ${cpQueue.length}`;
+  document.getElementById('cp-star').classList.toggle('active', !!pr.starred);
+  document.getElementById('cp-meaning').textContent = composeCurrent.exampleJa;
+
+  startComposeTimer();
+}
+
+function showComposeHint(type) {
+  if (!composeCurrent) return;
+  const box = document.getElementById('cp-hint-box');
+  box.classList.remove('hidden');
+  if (type === 'phrase') {
+    box.textContent = `キー表現: ${composeCurrent.phrase}`;
+  } else {
+    const words = composeCurrent.example.split(/\s+/);
+    box.textContent = `例文の出だし: ${words.slice(0, 2).join(' ')} ...`;
+  }
+}
+
+function speakComposeExample() {
+  if (!composeCurrent) return;
+  speakText(composeCurrent.example);
+}
+
+function toggleComposeStar() {
+  if (!composeCurrent) return;
+  const pr = getProg(composeCurrent.id);
+  pr.starred = !pr.starred;
+  saveState();
+  document.getElementById('cp-star').classList.toggle('active', pr.starred);
+}
+
+function startComposeMic() {
+  if (!composeCurrent) return;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const statusEl = document.getElementById('cp-mic-status');
+  if (!SR) {
+    statusEl.textContent = '音声認識非対応ブラウザです。';
+    return;
+  }
+  const rec = new SR();
+  rec.lang = 'en-US';
+  rec.interimResults = false;
+  statusEl.textContent = '聞き取り中... 例文を話してください';
+  rec.onresult = (e) => {
+    const transcript = e.results[0][0].transcript;
+    document.getElementById('cp-input').value = transcript;
+    statusEl.textContent = '音声入力完了';
+    checkComposeAnswer();
+  };
+  rec.onerror = () => {
+    statusEl.textContent = '音声を認識できませんでした。';
+  };
+  rec.start();
+}
+
+function checkComposeAnswer() {
+  if (!composeCurrent) return;
+  stopComposeTimer();
+  const userText = document.getElementById('cp-input').value.trim();
+  const modelEx = composeCurrent.example;
+
+  document.getElementById('cp-model-example').textContent = modelEx;
+  document.getElementById('cp-model-phrase').textContent = composeCurrent.phrase;
+  document.getElementById('cp-model-phrase-ja').textContent = composeCurrent.meaning;
+  document.getElementById('cp-result-box').classList.remove('hidden');
+
+  const scoreBadge = document.getElementById('cp-score-badge');
+  const diffWrap = document.getElementById('cp-diff-wrap');
+  const diffWords = document.getElementById('cp-diff-words');
+
+  if (userText) {
+    const userSet = new Set(normalizeText(userText).split(' ').filter(Boolean));
+    const tokens = modelEx.split(/\s+/);
+    let hits = 0;
+    let total = 0;
+    diffWords.innerHTML = '';
+    tokens.forEach(tok => {
+      const nw = normalizeWord(tok);
+      const span = document.createElement('span');
+      if (nw) {
+        total++;
+        if (userSet.has(nw)) {
+          hits++;
+          span.className = 'dw-ok';
+        } else {
+          span.className = 'dw-miss';
+        }
+      }
+      span.textContent = tok;
+      diffWords.appendChild(span);
+    });
+    const pct = total ? Math.round((hits / total) * 100) : 0;
+    const color = pct >= 80 ? '#16a34a' : (pct >= 50 ? '#d97706' : '#dc2626');
+    scoreBadge.innerHTML = `<span class="score-pill" style="background:${color}22; color:${color};">単語一致率 ${pct}%</span>`;
+    diffWrap.classList.remove('hidden');
+  } else {
+    scoreBadge.innerHTML = '<span class="muted">（解答確認モード）</span>';
+    diffWrap.classList.add('hidden');
+  }
+}
+
+function rateCompose(rating) {
+  if (!composeCurrent) return;
+  applySrsRating(composeCurrent, rating);
+  if (rating === 1) {
+    const insertPos = Math.min(cpIndex + 3, cpQueue.length);
+    cpQueue.splice(insertPos, 0, composeCurrent);
+  }
+  cpIndex += 1;
+  renderComposeItem();
+}
+
+function nextComposeItem() {
+  cpIndex += 1;
+  renderComposeItem();
+}
+
+// ---------- QUIZ ----------
 function startQuiz() {
   const rank = document.getElementById('qz-rank').value;
   const len = parseInt(document.getElementById('qz-len').value, 10);
@@ -1111,7 +1493,7 @@ function nextQuizQuestion() {
   renderQuizQuestion();
 }
 
-// Library
+// ---------- LIBRARY ----------
 ['lib-search', 'lib-rank', 'lib-status'].forEach(id => {
   document.getElementById(id).addEventListener('input', renderLibrary);
   document.getElementById(id).addEventListener('change', renderLibrary);
@@ -1175,7 +1557,7 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-// Keyboard Shortcuts
+// Keyboard Shortcuts (Flashcard)
 document.addEventListener('keydown', (e) => {
   if (!document.getElementById('tab-flashcard').classList.contains('active')) return;
   if (['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)) return;
@@ -1220,6 +1602,7 @@ function resetAllData() {
   state = defaultState();
   saveState();
   fcQueue = [];
+  cpQueue = [];
   updateDashboard();
   alert('初期化しました。');
 }
