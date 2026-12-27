@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>会議英語ドリル｜ADM & Bluestem 重要表現147</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --primary: #1e3a5f;
+    --primary-hover: #152b47;
+    --accent: #0d9488;
+    --accent-soft: #ccfbf1;
+    --rank-a: #dc2626;
+    --rank-a-bg: #fee2e2;
+    --rank-b: #d97706;
+    --rank-b-bg: #fef3c7;
+    --rank-c: #2563eb;
+    --rank-c-bg: #dbeafe;
+    --ok: #16a34a;
+    --ok-bg: #dcfce7;
+    --warn: #ca8a04;
+    --warn-bg: #fef9c3;
+    --bad: #dc2626;
+    --bad-bg: #fee2e2;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 16px 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .brand-sub {
+    font-size: 0.78rem;
+    opacity: 0.82;
+  }
+  .streak-pill {
+    background: rgba(255,255,255,0.14);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  nav.tabs {
+    max-width: 980px;
+    margin: 16px auto 0;
+    padding: 0 16px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--primary); border-color: #cbd5e1; }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  main {
+    max-width: 980px;
+    margin: 18px auto 0;
+    padding: 0 16px;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
+  .stat-value { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
+  .stat-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+  .progress-row {
+    margin-bottom: 12px;
+  }
+  .progress-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.86rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .progress-track {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .badge-A { background: var(--rank-a-bg); color: var(--rank-a); }
+  .badge-B { background: var(--rank-b-bg); color: var(--rank-b); }
+  .badge-C { background: var(--rank-c-bg); color: var(--rank-c); }
+  .status-new { background: #f1f5f9; color: #475569; }
+  .status-learning { background: var(--warn-bg); color: var(--warn); }
+  .status-mastered { background: var(--ok-bg); color: var(--ok); }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  select, input[type="text"] {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    background: #fff;
+    color: var(--text);
+  }
+  input[type="text"] { flex: 1; min-width: 180px; }
+
+  .btn {
+    border: none;
+    padding: 9px 15px;
+    border-radius: 9px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: #0f766e; }
+  .btn-outline {
+    background: #fff;
+    color: var(--text);
+    border: 1px solid #cbd5e1;
+  }
+  .btn-outline:hover { background: var(--surface-2); }
+  .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+
+  /* Flashcard */
+  .flashcard-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .fc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .fc-body {
+    text-align: center;
+    padding: 12px 0 20px;
+  }
+  .fc-prompt-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .fc-main-text {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+  .fc-sub-text {
+    font-size: 1.05rem;
+    color: #334155;
+    margin-top: 8px;
+  }
+  .fc-example-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 14px;
+    text-align: left;
+    font-size: 0.96rem;
+    color: #1e293b;
+  }
+  .fc-example-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .fc-answer {
+    display: none;
+    border-top: 1px dashed #cbd5e1;
+    margin-top: 18px;
+    padding-top: 18px;
+  }
+  .fc-answer.visible { display: block; }
+
+  .audio-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .rate-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .rate-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 10px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: all 0.15s ease;
+  }
+  .rate-btn small { font-weight: 400; font-size: 0.73rem; color: var(--text-muted); }
+  .rate-again:hover { background: var(--bad-bg); border-color: #fca5a5; color: var(--bad); }
+  .rate-hard:hover { background: var(--warn-bg); border-color: #fde047; color: var(--warn); }
+  .rate-good:hover { background: var(--accent-soft); border-color: #5eead4; color: #0f766e; }
+  .rate-easy:hover { background: var(--ok-bg); border-color: #86efac; color: var(--ok); }
+
+  .stt-box {
+    margin-top: 14px;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-align: left;
+    font-size: 0.88rem;
+  }
+  .stt-result { margin-top: 6px; color: #334155; }
+  .score-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    margin-left: 6px;
+  }
+
+  /* Quiz */
+  .quiz-options {
+    display: grid;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .quiz-opt {
+    text-align: left;
+    padding: 14px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--text);
+    transition: all 0.15s ease;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--primary); background: #f8fafc; }
+  .quiz-opt.correct { background: var(--ok-bg); border-color: var(--ok); color: #14532d; font-weight: 700; }
+  .quiz-opt.wrong { background: var(--bad-bg); border-color: var(--bad); color: #7f1d1d; }
+
+  /* List Table */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  th, td {
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-2);
+    font-weight: 700;
+    color: #334155;
+    white-space: nowrap;
+  }
+  tr:hover td { background: #f8fafc; }
+  .star-btn {
+    background: none;
+    border: none;
+    font-size: 1.15rem;
+    cursor: pointer;
+    color: #cbd5e1;
+    line-height: 1;
+  }
+  .star-btn.active { color: #f59e0b; }
+
+  .muted { color: var(--text-muted); font-size: 0.86rem; }
+  .hint-key {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 10px;
+  }
+  .hidden { display: none !important; }
+
+  @media (max-width: 640px) {
+    .rate-bar { grid-template-columns: repeat(2, 1fr); }
+    .fc-main-text { font-size: 1.3rem; }
+    .flashcard-wrap { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div>
+        <div class="brand-title">会議英語ドリル（ADM & Bluestem統合版）</div>
+        <div class="brand-sub">重要表現 147フレーズ・間隔反復（SRS）＋音声＋瞬間英作文</div>
+      </div>
+    </div>
+    <div class="streak-pill">
+      <span>🔥 連続 <strong id="hdr-streak">0</strong> 日</span>
+      <span>｜</span>
+      <span>本日 <strong id="hdr-today">0</strong>/15 問</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="dashboard">ダッシュボード</button>
+  <button class="tab-btn" data-tab="flashcard">SRSフラッシュカード</button>
+  <button class="tab-btn" data-tab="quiz">瞬間英作文 / 4択クイズ</button>
+  <button class="tab-btn" data-tab="library">フレーズ一覧 (147)</button>
+  <button class="tab-btn" data-tab="settings">データ管理</button>
+</nav>
+
+<main>
+  <!-- DASHBOARD -->
+  <section id="tab-dashboard" class="panel active">
+    <div class="grid-4">
+      <div class="stat-box">
+        <div class="stat-label">定着済み</div>
+        <div class="stat-value" id="stat-mastered">0</div>
+        <div class="stat-sub">/ 147 フレーズ (<span id="stat-mastered-pct">0</span>%)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">本日の復習対象</div>
+        <div class="stat-value" id="stat-due">0</div>
+        <div class="stat-sub">期限到来＋未学習を含む</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">学習中</div>
+        <div class="stat-value" id="stat-learning">0</div>
+        <div class="stat-sub">定着まであと少し</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">ブックマーク</div>
+        <div class="stat-value" id="stat-starred">0</div>
+        <div class="stat-sub">重点確認フレーズ</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:14px; font-size:1rem;">重要度（A〜C）別 定着進捗</h3>
+      <div class="progress-row">
+        <div class="progress-head"><span><span class="badge badge-A">A</span> 最重要（すぐ使う核心表現）</span><span id="prog-a-text">0 / 55</span></div>
+        <div class="progress-track"><div class="progress-fill" id="prog-a-bar" style="width:0%; background:#dc2626;"></div></div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-head"><span><span class="badge badge-B">B</span> 重要（議論を深める表現）</span><span id="prog-b-text">0 / 65</span></div>
+        <div class="progress-track"><div class="progress-fill" id="prog-b-bar" style="width:0%; background:#d97706;"></div></div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-head"><span><span class="badge badge-C">C</span> 応用（ニュアンス・交渉表現）</span><span id="prog-c-text">0 / 27</span></div>
+        <div class="progress-track"><div class="progress-fill" id="prog-c-bar" style="width:0%; background:#2563eb;"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:10px; font-size:1rem;">クイックスタート</h3>
+      <p class="muted" style="margin-bottom:14px;">まずは重要度A（55表現）の復習・定着から始めるのがおすすめです。スペースキーでカードめくり、数字キー 1〜4 で評価できます。</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button class="btn btn-primary" onclick="startQuickSession('due', 'A')">重要度Aを学習する</button>
+        <button class="btn btn-accent" onclick="startQuickSession('due', 'ALL')">今日の復習をスタート</button>
+        <button class="btn btn-outline" onclick="startQuickSession('starred', 'ALL')">ブックマークだけ復習</button>
+        <button class="btn btn-outline" onclick="switchTab('quiz')">4択クイズに挑戦</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLASHCARD -->
+  <section id="tab-flashcard" class="panel">
+    <div class="card" style="padding:14px 18px;">
+      <div class="filter-bar" style="margin-bottom:0;">
+        <label class="muted">重要度:</label>
+        <select id="fc-rank">
+          <option value="ALL">すべて (147)</option>
+          <option value="A">A のみ (55)</option>
+          <option value="B">B のみ (65)</option>
+          <option value="C">C のみ (27)</option>
+        </select>
+        <label class="muted">対象:</label>
+        <select id="fc-filter">
+          <option value="due">復習対象＋未学習</option>
+          <option value="all">すべて</option>
+          <option value="new">未学習のみ</option>
+          <option value="learning">学習中のみ</option>
+          <option value="weak">苦手（間違いあり）</option>
+          <option value="starred">ブックマーク</option>
+        </select>
+        <label class="muted">出題:</label>
+        <select id="fc-dir">
+          <option value="JA_EN">日 → 英（瞬間英作文）</option>
+          <option value="EN_JA">英 → 日（瞬発理解）</option>
+        </select>
+        <label class="muted">速度:</label>
+        <select id="tts-rate">
+          <option value="0.8">0.8x</option>
+          <option value="1.0" selected>1.0x</option>
+          <option value="1.2">1.2x</option>
+        </select>
+        <button class="btn btn-outline btn-sm" onclick="buildFcQueue(true)">シャッフル</button>
+      </div>
+    </div>
+
+    <div class="flashcard-wrap" id="fc-card">
+      <div class="fc-top">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="badge badge-A" id="fc-badge">A</span>
+          <span class="badge status-new" id="fc-status">未学習</span>
+          <span class="muted" id="fc-counter">0 / 0</span>
+        </div>
+        <button class="star-btn" id="fc-star" title="ブックマーク" onclick="toggleCurrentStar()">★</button>
+      </div>
+
+      <div class="fc-body" id="fc-content">
+        <div class="fc-prompt-label" id="fc-prompt-label">日本語の意味</div>
+        <div class="fc-main-text" id="fc-question">—</div>
+        <div class="fc-sub-text hidden" id="fc-hint"></div>
+
+        <div class="fc-answer" id="fc-answer">
+          <div class="fc-prompt-label" id="fc-answer-label">英語表現</div>
+          <div class="fc-main-text" id="fc-answer-text" style="color:var(--accent);">—</div>
+          <div class="fc-example-box">
+            <div class="fc-example-label">例文</div>
+            <div id="fc-example-text">—</div>
+          </div>
+          <div class="audio-controls">
+            <button class="btn btn-outline btn-sm" onclick="speakText(currentCard.phrase)">🔊 表現を再生</button>
+            <button class="btn btn-outline btn-sm" onclick="speakText(currentCard.example)">🔊 例文を再生</button>
+            <button class="btn btn-outline btn-sm" id="btn-stt" onclick="startSpeechCheck()">🎤 発話チェック</button>
+          </div>
+          <div class="stt-box hidden" id="stt-box">
+            <div class="muted" id="stt-status">マイクに向かって英語表現を発話してください...</div>
+            <div class="stt-result" id="stt-result"></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="text-align:center;" id="fc-reveal-wrap">
+          <button class="btn btn-primary" style="padding:11px 28px; font-size:0.96rem;" onclick="revealAnswer()">答えを表示（Space）</button>
+        </div>
+        <div class="rate-bar hidden" id="fc-rate-bar">
+          <button class="rate-btn rate-again" onclick="rateCard(1)">もう一度 (1)<small>すぐ再出題</small></button>
+          <button class="rate-btn rate-hard" onclick="rateCard(2)">難しい (2)<small>1日後</small></button>
+          <button class="rate-btn rate-good" onclick="rateCard(3)">普通 (3)<small>3日後</small></button>
+          <button class="rate-btn rate-easy" onclick="rateCard(4)">定着 (4)<small>7日+</small></button>
+        </div>
+        <div class="hint-key">ショートカット: Space=表示 / 1〜4=評価 / R=例文再生</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="tab-quiz" class="panel">
+    <div class="card" style="padding:14px 18px;">
+      <div class="filter-bar" style="margin-bottom:0;">
+        <label class="muted">重要度:</label>
+        <select id="qz-rank">
+          <option value="ALL">すべて</option>
+          <option value="A">A のみ</option>
+          <option value="B">B のみ</option>
+          <option value="C">C のみ</option>
+        </select>
+        <label class="muted">問題数:</label>
+        <select id="qz-len">
+          <option value="10">10問</option>
+          <option value="20">20問</option>
+          <option value="30">30問</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="startQuiz()">新しいクイズを開始</button>
+      </div>
+    </div>
+
+    <div class="card" id="quiz-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div><span class="badge badge-A" id="qz-badge">A</span> <span class="muted" id="qz-counter">第 1 / 10 問</span></div>
+        <div class="muted">正解: <strong id="qz-score">0</strong></div>
+      </div>
+      <div class="fc-prompt-label">この意味に合う会議英語は？</div>
+      <div class="fc-main-text" id="qz-question" style="font-size:1.35rem;">—</div>
+      <div class="quiz-options" id="qz-options"></div>
+      <div class="fc-example-box hidden" id="qz-feedback">
+        <div class="fc-example-label" id="qz-fb-label">解説・例文</div>
+        <div id="qz-fb-example" style="margin-bottom:8px;"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="speakText(quizCurrent.phrase)">🔊 表現を再生</button>
+          <button class="btn btn-outline btn-sm" onclick="speakText(quizCurrent.example)">🔊 例文を再生</button>
+          <button class="btn btn-primary btn-sm" onclick="nextQuizQuestion()">次の問題へ →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="quiz-done" style="text-align:center; padding:32px 20px;">
+      <h2 style="color:var(--primary); margin-bottom:8px;">クイズ完了！</h2>
+      <p style="font-size:1.25rem; font-weight:700; margin-bottom:8px;" id="qz-final-score">0 / 10 正解</p>
+      <p class="muted" style="margin-bottom:18px;">間違えた表現は自動的に「苦手・学習中」に登録されました。</p>
+      <button class="btn btn-primary" onclick="startQuiz()">もう一度挑戦する</button>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section id="tab-library" class="panel">
+    <div class="card">
+      <div class="filter-bar">
+        <input type="text" id="lib-search" placeholder="英語・日本語・例文で検索...">
+        <select id="lib-rank">
+          <option value="ALL">全重要度</option>
+          <option value="A">A (55)</option>
+          <option value="B">B (65)</option>
+          <option value="C">C (27)</option>
+        </select>
+        <select id="lib-status">
+          <option value="ALL">全ステータス</option>
+          <option value="new">未学習</option>
+          <option value="learning">学習中</option>
+          <option value="mastered">定着済み</option>
+          <option value="starred">ブックマーク</option>
+        </select>
+      </div>
+      <div class="muted" style="margin-bottom:10px;">表示件数: <span id="lib-count">147</span> 件</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>★</th>
+              <th>重要度</th>
+              <th>英語表現</th>
+              <th>意味</th>
+              <th>例文</th>
+              <th>状態</th>
+              <th>音声</th>
+            </tr>
+          </thead>
+          <tbody id="lib-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="tab-settings" class="panel">
+    <div class="card">
+      <h3 style="margin-bottom:10px;">学習データの保存・バックアップ</h3>
+      <p class="muted" style="margin-bottom:14px;">学習履歴はこのブラウザの localStorage に自動保存されます。PC・iPhone・iPad間で引き継ぐ場合はJSONファイルで書き出し／読み込みできます。</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
+        <button class="btn btn-primary" onclick="exportData()">JSONバックアップを保存</button>
+        <label class="btn btn-outline" style="cursor:pointer;">
+          JSONを読み込む
+          <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importData(event)">
+        </label>
+      </div>
+      <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;">
+      <h4 style="margin-bottom:8px; color:var(--bad);">学習履歴のリセット</h4>
+      <p class="muted" style="margin-bottom:10px;">すべての定着記録・連続日数・ブックマークを初期状態に戻します。</p>
+      <button class="btn btn-outline" style="color:var(--bad); border-color:#fca5a5;" onclick="resetAllData()">データを初期化する</button>
+    </div>
+  </section>
+</main>
+
+<script>
+const PHRASES = [{"id": 1, "rank": "A", "phrase": "Why don’t we ...?", "meaning": "～しませんか（柔らかい提案）", "example": "Why don’t we start with the sample specifications?"}, {"id": 2, "rank": "A", "phrase": "The main topic of discussion will be ...", "meaning": "本日の主な議題は～です", "example": "The main topic of discussion will be the sample delivery schedule."}, {"id": 3, "rank": "A", "phrase": "That’s a good place to start.", "meaning": "そこから始めるのがよさそうです", "example": "The impurity profile is a good place to start."}, {"id": 4, "rank": "A", "phrase": "How does that sound?", "meaning": "それでいかがでしょうか", "example": "We could review the data first. How does that sound?"}, {"id": 5, "rank": "A", "phrase": "I’ll turn it over to you.", "meaning": "ここからはあなたに進行をお任せします", "example": "I’ll turn it over to Jesse for the purification update."}, {"id": 6, "rank": "A", "phrase": "If you recall, ...", "meaning": "以前お話ししたとおり", "example": "If you recall, we discussed two purity levels last month."}, {"id": 7, "rank": "A", "phrase": "Given our conversation ...,", "meaning": "以前の議論を踏まえると", "example": "Given our conversation last week, we revised the sample plan."}, {"id": 8, "rank": "A", "phrase": "The question for us would be ...", "meaning": "こちらとして確認したい点は～です", "example": "The question for us would be whether the sample quantity is sufficient."}, {"id": 9, "rank": "A", "phrase": "We anticipate being able to ...", "meaning": "～できると見込んでいます", "example": "We anticipate being able to prepare the samples in March."}, {"id": 10, "rank": "A", "phrase": "We would target ...", "meaning": "～を目標とします", "example": "We would target mid-March for shipment."}, {"id": 11, "rank": "A", "phrase": "One open question is ...", "meaning": "未解決の論点の一つは～です", "example": "One open question is whether extra purification is necessary."}, {"id": 12, "rank": "A", "phrase": "Are there any concerns with ...?", "meaning": "～について懸念はありますか", "example": "Are there any concerns with adding a purification step?"}, {"id": 13, "rank": "A", "phrase": "Maybe I’ll pause for ...", "meaning": "ここで一度～の意見を伺います", "example": "Maybe I’ll pause for your feedback on the proposal."}, {"id": 14, "rank": "A", "phrase": "Is that a fair summary?", "meaning": "このまとめ方で認識は合っていますか", "example": "The main impurities can be reduced. Is that a fair summary?"}, {"id": 15, "rank": "A", "phrase": "Just to level-set, ...", "meaning": "前提・認識をそろえるために", "example": "Just to level-set, the 94% sample uses the baseline process."}, {"id": 16, "rank": "A", "phrase": "If I read this chart correctly, ...", "meaning": "この図の読み取りが正しければ～", "example": "If I read this chart correctly, glycerol is the largest impurity."}, {"id": 17, "rank": "A", "phrase": "At the risk of jumping ahead, ...", "meaning": "少し先の話になりますが", "example": "At the risk of jumping ahead, when could you ship both samples?"}, {"id": 18, "rank": "A", "phrase": "Is it useful for us to ...?", "meaning": "こちらが～することは有用でしょうか", "example": "Is it useful for us to send the lower-purity sample first?"}, {"id": 19, "rank": "A", "phrase": "It depends on ...", "meaning": "～次第です", "example": "It depends on the availability of the purification team."}, {"id": 20, "rank": "A", "phrase": "We’ll review internally and come back to ...", "meaning": "社内で確認し改めて～します", "example": "We’ll review internally and come back to confirm the date."}, {"id": 21, "rank": "A", "phrase": "Before we commit, ...", "meaning": "正式に約束する前に", "example": "Before we commit, we need to check production capacity."}, {"id": 22, "rank": "A", "phrase": "We should be able to ...", "meaning": "～できるはずです", "example": "We should be able to confirm that by Friday."}, {"id": 23, "rank": "A", "phrase": "Just to be clear, ...", "meaning": "念のため明確にすると", "example": "Just to be clear, do you need 200 grams of each sample?"}, {"id": 24, "rank": "A", "phrase": "Just to make sure, ...", "meaning": "念のため確認ですが", "example": "Just to make sure, is the quantity on a wet basis?"}, {"id": 25, "rank": "A", "phrase": "Is that right?", "meaning": "その理解で合っていますか", "example": "The target is 97% purity, is that right?"}, {"id": 26, "rank": "A", "phrase": "We will confirm whether we can ...", "meaning": "～できるか確認して回答します", "example": "We will confirm whether we can deliver by mid-March."}, {"id": 27, "rank": "A", "phrase": "We don’t need an answer today.", "meaning": "今日すぐに回答いただく必要はありません", "example": "We don’t need an answer today on future sample shipments."}, {"id": 28, "rank": "A", "phrase": "Please let us know.", "meaning": "ご連絡ください", "example": "If there are other impurities of interest, please let us know."}, {"id": 29, "rank": "A", "phrase": "Do you have any thoughts on ...?", "meaning": "～についてご意見はありますか", "example": "Do you have any thoughts on accelerating the schedule?"}, {"id": 30, "rank": "A", "phrase": "We have a good path forward.", "meaning": "今後の進め方が見えてきました", "example": "With the two samples agreed, we have a good path forward."}, {"id": 31, "rank": "B", "phrase": "As far as ... is concerned, ...", "meaning": "～については", "example": "As far as sample purity is concerned, 97% is the target."}, {"id": 32, "rank": "B", "phrase": "As is", "meaning": "現状のままで", "example": "We can evaluate the broth as is before extra purification."}, {"id": 33, "rank": "B", "phrase": "In terms of ...", "meaning": "～の観点では", "example": "In terms of timing, the lower-purity sample is easier."}, {"id": 34, "rank": "B", "phrase": "Based on where we are with ...", "meaning": "～の現在の状況から判断すると", "example": "Based on where we are with strain development, more work is needed."}, {"id": 35, "rank": "B", "phrase": "We are unlikely to ...", "meaning": "～する可能性は低いです", "example": "We are unlikely to reach 97% with the baseline process."}, {"id": 36, "rank": "B", "phrase": "We would need to ...", "meaning": "～する必要があります", "example": "We would need to validate the additional purification step."}, {"id": 37, "rank": "B", "phrase": "We could produce that earlier.", "meaning": "それなら前倒しで製造できます", "example": "With the standard process, we could produce that earlier."}, {"id": 38, "rank": "B", "phrase": "A conservative assumption", "meaning": "控えめ・安全側の仮定", "example": "This impurity estimate is a conservative assumption."}, {"id": 39, "rank": "B", "phrase": "We’ll know more once ...", "meaning": "～が済めばさらに分かります", "example": "We’ll know more once the fermentation tests are complete."}, {"id": 40, "rank": "B", "phrase": "We need to test it, but ...", "meaning": "検証は必要ですが～", "example": "We need to test it, but the initial results are encouraging."}, {"id": 41, "rank": "B", "phrase": "There’s no evidence that ...", "meaning": "～を示す証拠はありません", "example": "There’s no evidence that the organism cannot consume the sugar."}, {"id": 42, "rank": "B", "phrase": "We can certainly try to ...", "meaning": "～できるよう試みます", "example": "We can certainly try to accelerate the sample preparation."}, {"id": 43, "rank": "B", "phrase": "That’s doable.", "meaning": "それは実行可能です", "example": "Producing 200 grams of each sample is doable."}, {"id": 44, "rank": "B", "phrase": "I don’t want to speak on behalf of ...", "meaning": "～を代表して断言はできませんが", "example": "I don’t want to speak on behalf of the DSP team."}, {"id": 45, "rank": "B", "phrase": "I don’t want to speak for ...", "meaning": "～に代わって回答するのは控えます", "example": "I don’t want to speak for the process owners."}, {"id": 46, "rank": "B", "phrase": "Would ... be sufficient for ...?", "meaning": "～には…で十分でしょうか", "example": "Would 200 grams be sufficient for your lab tests?"}, {"id": 47, "rank": "B", "phrase": "What would be a reasonable interval ...?", "meaning": "適切な間隔はどの程度でしょうか", "example": "What would be a reasonable interval between sample shipments?"}, {"id": 48, "rank": "B", "phrase": "Provide meaningful feedback", "meaning": "有意義なフィードバックを返す", "example": "We need time to analyze the samples and provide meaningful feedback."}, {"id": 49, "rank": "B", "phrase": "Going forward", "meaning": "今後は", "example": "Going forward, we could ship samples more regularly."}, {"id": 50, "rank": "B", "phrase": "At a regular cadence", "meaning": "定期的な頻度で", "example": "We could provide samples at a regular cadence."}, {"id": 51, "rank": "B", "phrase": "Carve out a workstream", "meaning": "独立した開発テーマとして切り出す", "example": "We may need to carve out a workstream for sugar reduction."}, {"id": 52, "rank": "B", "phrase": "Run in parallel", "meaning": "並行して進める", "example": "Sample production can run in parallel with strain development."}, {"id": 53, "rank": "B", "phrase": "For the sole purpose of ...", "meaning": "～だけを目的として", "example": "We would run this fermentation for the sole purpose of generating test material."}, {"id": 54, "rank": "B", "phrase": "We’re considering ...", "meaning": "～を検討しています", "example": "We’re considering liquid-liquid extraction as an additional step."}, {"id": 55, "rank": "B", "phrase": "On our list as a potential option", "meaning": "候補の一つとして挙げています", "example": "Distillation is on our list as a potential option."}, {"id": 56, "rank": "B", "phrase": "Low on the priority list", "meaning": "優先順位が低い", "example": "That approach is low on the priority list."}, {"id": 57, "rank": "C", "phrase": "The data are starting to roll in.", "meaning": "データが集まり始めています", "example": "The data are starting to roll in from the new strains."}, {"id": 58, "rank": "C", "phrase": "Shine some light on ...", "meaning": "～について詳しく説明する", "example": "I’d like to shine some light on the impurity results."}, {"id": 59, "rank": "C", "phrase": "Below the limit of detection", "meaning": "検出限界未満", "example": "Pyruvic acid was below the limit of detection."}, {"id": 60, "rank": "C", "phrase": "Get in touch with ...", "meaning": "～に連絡を取る", "example": "I got in touch with our fermentation team."}, {"id": 61, "rank": "C", "phrase": "Repurpose ... for ...", "meaning": "～を…向けに転用する", "example": "We can repurpose the fermenters for sample production."}, {"id": 62, "rank": "C", "phrase": "Scale up", "meaning": "スケールアップする", "example": "We plan to scale up the fermentation process."}, {"id": 63, "rank": "C", "phrase": "On a wet basis / on a dry basis", "meaning": "湿量基準／乾量基準で", "example": "Is the requested mass on a wet basis or a dry basis?"}, {"id": 64, "rank": "C", "phrase": "Meet the specifications", "meaning": "規格を満たす", "example": "Additional purification may be required to meet the specifications."}, {"id": 65, "rank": "C", "phrase": "Compensate for ... by ...", "meaning": "～を…によって補う", "example": "We can compensate for the lower broth purity by adding a polishing step."}, {"id": 66, "rank": "C", "phrase": "Keep track of ...", "meaning": "～を継続的に追跡する", "example": "We will keep track of the impurity levels in each batch."}, {"id": 67, "rank": "C", "phrase": "Action items and a plan going forward", "meaning": "今後のアクション項目と進行計画", "example": "Let’s confirm the action items and a plan going forward."}, {"id": 68, "rank": "A", "phrase": "What are your thoughts on ...?", "meaning": "～についてどうお考えですか", "example": "What are your thoughts on the proposed supply agreement?"}, {"id": 69, "rank": "A", "phrase": "We understand your position.", "meaning": "貴社のお立場は理解しています", "example": "We understand your position on technology ownership."}, {"id": 70, "rank": "A", "phrase": "From my perspective, ...", "meaning": "私の見方では～", "example": "From my perspective, the schedule is the main risk."}, {"id": 71, "rank": "A", "phrase": "I would not look at it that way.", "meaning": "私はそのようには捉えていません", "example": "I would not look at it that way; the two processes may be complementary."}, {"id": 72, "rank": "A", "phrase": "We respectfully disagree with ...", "meaning": "恐縮ですが～には同意しかねます", "example": "We respectfully disagree with the conclusion on total cost."}, {"id": 73, "rank": "A", "phrase": "That’s where we disagree.", "meaning": "そこが私たちの見解の相違点です", "example": "That’s where we disagree on the scope of collaboration."}, {"id": 74, "rank": "A", "phrase": "What do you mean by ...?", "meaning": "～とはどういう意味でしょうか", "example": "What do you mean by changing the project scope?"}, {"id": 75, "rank": "A", "phrase": "There may have been a point to clarify.", "meaning": "明確にすべき点があったかもしれません", "example": "There may have been a point to clarify regarding IP ownership."}, {"id": 76, "rank": "A", "phrase": "Let me share one other thought.", "meaning": "もう一点、考えを共有させてください", "example": "Let me share one other thought on the commercialization plan."}, {"id": 77, "rank": "A", "phrase": "I would like to add one thing before we move on.", "meaning": "次に進む前に一点付け加えたいです", "example": "I would like to add one thing before we move on to pricing."}, {"id": 78, "rank": "A", "phrase": "Did that answer your question?", "meaning": "ご質問への回答になりましたか", "example": "Did that answer your question about our funding plan?"}, {"id": 79, "rank": "A", "phrase": "From what I understand, ...", "meaning": "私の理解では～", "example": "From what I understand, you need the samples in Q1."}, {"id": 80, "rank": "A", "phrase": "Does that make sense?", "meaning": "その説明でご理解いただけますか", "example": "We will test both grades separately. Does that make sense?"}, {"id": 81, "rank": "A", "phrase": "We would really appreciate it if you could ...", "meaning": "～していただけると大変ありがたいです", "example": "We would really appreciate it if you could share the cost breakdown."}, {"id": 82, "rank": "A", "phrase": "Let’s have some internal discussions on that.", "meaning": "その点は社内で検討しましょう", "example": "Let’s have some internal discussions on the IP terms."}, {"id": 83, "rank": "A", "phrase": "We’ll have to review ... and determine whether ...", "meaning": "～を検討し、…か判断する必要があります", "example": "We’ll have to review the draft and determine whether we can agree."}, {"id": 84, "rank": "A", "phrase": "We can revisit ...", "meaning": "～を改めて検討できます", "example": "We can revisit the pricing model after the pilot test."}, {"id": 85, "rank": "A", "phrase": "I guess we should review the action items.", "meaning": "アクション項目を確認しましょう", "example": "I guess we should review the action items before closing."}, {"id": 86, "rank": "A", "phrase": "We need to align on ...", "meaning": "～について認識を合わせる必要があります", "example": "We need to align on the required product specifications."}, {"id": 87, "rank": "A", "phrase": "Is that in line with your expectations?", "meaning": "それはご想定と一致していますか", "example": "Is the delivery schedule in line with your expectations?"}, {"id": 88, "rank": "A", "phrase": "Could you give me a better sense of ...?", "meaning": "～についてもう少し具体的に教えていただけますか", "example": "Could you give me a better sense of your pilot requirements?"}, {"id": 89, "rank": "A", "phrase": "May I just make sure I understand?", "meaning": "理解が正しいか確認させてください", "example": "May I just make sure I understand the minimum quantity?"}, {"id": 90, "rank": "A", "phrase": "What is it that you’re ultimately interested in understanding?", "meaning": "最終的に何を確認されたいのでしょうか", "example": "What is it that you’re ultimately interested in understanding about our costs?"}, {"id": 91, "rank": "A", "phrase": "We need to make the best use of everyone’s time.", "meaning": "皆さんの時間を最大限有効に使う必要があります", "example": "Let’s focus on decisions to make the best use of everyone’s time."}, {"id": 92, "rank": "A", "phrase": "If there’s anything we need to discuss, please let me know.", "meaning": "議論すべき点があればお知らせください", "example": "If there’s anything we need to discuss, please let me know."}, {"id": 93, "rank": "B", "phrase": "Maintain flexibility and optionality", "meaning": "柔軟性と選択肢を維持する", "example": "We want to maintain flexibility and optionality in process selection."}, {"id": 94, "rank": "B", "phrase": "In pursuit of ...", "meaning": "～を追求して", "example": "We are testing multiple routes in pursuit of lower cost."}, {"id": 95, "rank": "B", "phrase": "There is room for improvement.", "meaning": "改善の余地があります", "example": "There is room for improvement in recovery yield."}, {"id": 96, "rank": "B", "phrase": "At this point, ...", "meaning": "現時点では～", "example": "At this point, we prefer a supply agreement."}, {"id": 97, "rank": "B", "phrase": "We’re not ready to ...", "meaning": "まだ～する段階にはありません", "example": "We’re not ready to commit to a commercial-scale process."}, {"id": 98, "rank": "B", "phrase": "We should not allow this to jeopardize ...", "meaning": "これによって～を危うくすべきではありません", "example": "We should not allow this disagreement to jeopardize the joint trial."}, {"id": 99, "rank": "B", "phrase": "Move forward in good faith", "meaning": "誠意をもって前進する", "example": "Both parties should move forward in good faith."}, {"id": 100, "rank": "B", "phrase": "Have an agreement in place", "meaning": "合意・契約を成立させておく", "example": "We need to have an agreement in place before exchanging data."}, {"id": 101, "rank": "B", "phrase": "Subject to ...", "meaning": "～を条件として／～次第で", "example": "Shipment is possible in March, subject to final approval."}, {"id": 102, "rank": "B", "phrase": "It may or may not ...", "meaning": "～かもしれないし、そうでないかもしれません", "example": "The new process may or may not improve the economics."}, {"id": 103, "rank": "B", "phrase": "We cannot say anything for sure.", "meaning": "確かなことはまだ言えません", "example": "Without the impurity data, we cannot say anything for sure."}, {"id": 104, "rank": "B", "phrase": "That would be a good working start.", "meaning": "それは検討を始める良い出発点です", "example": "Comparing the two cost models would be a good working start."}, {"id": 105, "rank": "B", "phrase": "At a high level", "meaning": "概略レベルで／大まかに", "example": "Could you explain the cost impact at a high level?"}, {"id": 106, "rank": "B", "phrase": "Regardless of whether ...", "meaning": "～かどうかにかかわらず", "example": "The payment is due regardless of whether the test succeeds."}, {"id": 107, "rank": "B", "phrase": "We can consider this matter resolved.", "meaning": "この件は解決済みとして扱えます", "example": "Once the terms are documented, we can consider this matter resolved."}, {"id": 108, "rank": "B", "phrase": "Put it in writing", "meaning": "書面にする", "example": "Could you put the agreed conditions in writing?"}, {"id": 109, "rank": "B", "phrase": "Pros and cons", "meaning": "メリットとデメリット", "example": "Let’s review the pros and cons of both options."}, {"id": 110, "rank": "B", "phrase": "From the standpoint of ...", "meaning": "～の観点から", "example": "From the standpoint of safety, additional testing is necessary."}, {"id": 111, "rank": "B", "phrase": "Before we move on, ...", "meaning": "次の議題に移る前に", "example": "Before we move on, could we confirm the schedule?"}, {"id": 112, "rank": "B", "phrase": "Prior to ...", "meaning": "～に先立って", "example": "We will share the impurity profile prior to shipment."}, {"id": 113, "rank": "B", "phrase": "How is ... coming along?", "meaning": "～の進捗はいかがですか", "example": "How is the pilot construction coming along?"}, {"id": 114, "rank": "B", "phrase": "Long-lead-time items", "meaning": "調達に長期間を要する品目", "example": "Have you ordered the long-lead-time items?"}, {"id": 115, "rank": "B", "phrase": "We can include ... in the agreement.", "meaning": "～を契約書に盛り込めます", "example": "We can include the analytical data requirement in the agreement."}, {"id": 116, "rank": "B", "phrase": "We can skip ... if ...", "meaning": "～なら…を省略できます", "example": "We can skip bench testing if the demo sample meets the specification."}, {"id": 117, "rank": "B", "phrase": "That’s not representative of ...", "meaning": "それは～を代表する条件ではありません", "example": "Those conditions are not representative of commercial operation."}, {"id": 118, "rank": "B", "phrase": "Under the assumption that ...", "meaning": "～という前提の下では", "example": "Under the assumption that yield remains stable, the cost should fall."}, {"id": 119, "rank": "B", "phrase": "We’d like to see some backup for these numbers.", "meaning": "これらの数値の裏付け資料を確認したいです", "example": "We’d like to see some backup for these CAPEX numbers."}, {"id": 120, "rank": "B", "phrase": "We can make any necessary modifications.", "meaning": "必要な修正を行えます", "example": "Please review the draft so we can make any necessary modifications."}, {"id": 121, "rank": "B", "phrase": "We can make that happen.", "meaning": "それは実現できます", "example": "If the flash-point test is required, we can make that happen."}, {"id": 122, "rank": "B", "phrase": "I apologize for the delay.", "meaning": "遅くなり申し訳ありません", "example": "I apologize for the delay in sending the approval."}, {"id": 123, "rank": "B", "phrase": "Ahead of schedule / under budget", "meaning": "予定より前倒しで／予算内で", "example": "The demonstration facility is ahead of schedule and under budget."}, {"id": 124, "rank": "B", "phrase": "It is important to underscore that ...", "meaning": "～を強調しておくことが重要です", "example": "It is important to underscore that these are preliminary results."}, {"id": 125, "rank": "B", "phrase": "It is important to reiterate ...", "meaning": "～を改めて強調することが重要です", "example": "It is important to reiterate our commitment to collaboration."}, {"id": 126, "rank": "B", "phrase": "We remain interested in ...", "meaning": "引き続き～に関心があります", "example": "We remain interested in exploring future joint activities."}, {"id": 127, "rank": "B", "phrase": "We have taken your feedback seriously.", "meaning": "ご意見を真摯に受け止めています", "example": "We have taken your feedback seriously and revised the plan."}, {"id": 128, "rank": "B", "phrase": "You have my word that ...", "meaning": "～することをお約束します", "example": "You have my word that we will support the pilot program."}, {"id": 129, "rank": "B", "phrase": "I need some time to review ...", "meaning": "～を検討する時間が必要です", "example": "I need some time to review the proposal with our board."}, {"id": 130, "rank": "B", "phrase": "Let me just double-click on ...", "meaning": "～をもう少し掘り下げて説明します", "example": "Let me just double-click on the cost assumptions."}, {"id": 131, "rank": "B", "phrase": "Sooner rather than later", "meaning": "できるだけ早く", "example": "We should finalize the testing plan sooner rather than later."}, {"id": 132, "rank": "C", "phrase": "A starting point for discussion", "meaning": "議論の出発点", "example": "This draft is a starting point for discussion."}, {"id": 133, "rank": "C", "phrase": "A preliminary result", "meaning": "予備的な結果", "example": "As a preliminary result, polymerization performance improved."}, {"id": 134, "rank": "C", "phrase": "As we move forward, ...", "meaning": "今後進めるにあたり", "example": "As we move forward, we need to define the quality targets."}, {"id": 135, "rank": "C", "phrase": "On the same page", "meaning": "認識が一致している", "example": "Let’s make sure we are on the same page about the scope."}, {"id": 136, "rank": "C", "phrase": "Bring ... to market", "meaning": "～を市場投入する", "example": "Our goal is to bring bio-based acrylic acid to market."}, {"id": 137, "rank": "C", "phrase": "A multi-phase plan", "meaning": "段階的な計画", "example": "We need a multi-phase plan for sample qualification."}, {"id": 138, "rank": "C", "phrase": "To meet the requirements", "meaning": "要件を満たすために", "example": "We will adjust the purification process to meet the requirements."}, {"id": 139, "rank": "C", "phrase": "That’s a fair point.", "meaning": "もっともなご指摘です", "example": "That’s a fair point about the cost of purification."}, {"id": 140, "rank": "C", "phrase": "Please pull up the slide.", "meaning": "そのスライドを表示してください", "example": "Could you please pull up the impurity profile slide?"}, {"id": 141, "rank": "C", "phrase": "Let’s go back to the agenda.", "meaning": "議題に戻りましょう", "example": "Let’s go back to the agenda and discuss the timeline."}, {"id": 142, "rank": "C", "phrase": "That’s a separate discussion.", "meaning": "それは別途議論すべき事項です", "example": "IP ownership is a separate discussion from sample quality."}, {"id": 143, "rank": "C", "phrase": "We will follow up on ...", "meaning": "～について追って確認・連絡します", "example": "We will follow up on the test schedule next week."}, {"id": 144, "rank": "C", "phrase": "We can provide an update on ...", "meaning": "～の最新状況を報告できます", "example": "We can provide an update on equipment procurement."}, {"id": 145, "rank": "C", "phrase": "To have some visibility on ...", "meaning": "～の状況を把握できるように", "example": "We need to have some visibility on the construction progress."}, {"id": 146, "rank": "C", "phrase": "Strike out the completed items", "meaning": "完了項目をリストから消す", "example": "Let’s strike out the completed items and focus on the rest."}, {"id": 147, "rank": "C", "phrase": "We’ll get back to you on ...", "meaning": "～について改めて回答します", "example": "We’ll get back to you on the proposed pricing."}];
+const STORAGE_KEY = 'meeting_eng_adm_bluestem_v1';
+const DAILY_GOAL = 15;
+
+let state = loadState();
+let fcQueue = [];
+let fcIndex = 0;
+let currentCard = null;
+let answerRevealed = false;
+
+let quizQueue = [];
+let quizIdx = 0;
+let quizScore = 0;
+let quizCurrent = null;
+let quizAnswered = false;
+
+function defaultState() {
+  return {
+    progress: {}, // id: { reps, interval, ease, due, status, lapses, starred }
+    stats: { streak: 0, lastDate: '', todayDate: todayStr(), todayCount: 0 }
+  };
+}
+
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    if (!parsed.progress) parsed.progress = {};
+    if (!parsed.stats) parsed.stats = defaultState().stats;
+    if (parsed.stats.todayDate !== todayStr()) {
+      parsed.stats.todayDate = todayStr();
+      parsed.stats.todayCount = 0;
+    }
+    return parsed;
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function getProg(id) {
+  if (!state.progress[id]) {
+    state.progress[id] = { reps: 0, interval: 0, ease: 2.5, due: 0, status: 'new', lapses: 0, starred: false };
+  }
+  return state.progress[id];
+}
+
+function recordActivity() {
+  const today = todayStr();
+  if (state.stats.todayDate !== today) {
+    state.stats.todayDate = today;
+    state.stats.todayCount = 0;
+  }
+  state.stats.todayCount += 1;
+  if (state.stats.lastDate !== today) {
+    const y = new Date();
+    y.setDate(y.getDate() - 1);
+    const yStr = y.getFullYear() + '-' + String(y.getMonth()+1).padStart(2,'0') + '-' + String(y.getDate()).padStart(2,'0');
+    state.stats.streak = (state.stats.lastDate === yStr) ? (state.stats.streak + 1) : 1;
+    state.stats.lastDate = today;
+  }
+  saveState();
+  updateHeader();
+}
+
+function updateHeader() {
+  document.getElementById('hdr-streak').textContent = state.stats.streak || 0;
+  document.getElementById('hdr-today').textContent = state.stats.todayCount || 0;
+}
+
+function updateDashboard() {
+  updateHeader();
+  const now = Date.now();
+  let mastered = 0, learning = 0, due = 0, starred = 0;
+  const rankTotal = { A: 0, B: 0, C: 0 };
+  const rankMast = { A: 0, B: 0, C: 0 };
+
+  PHRASES.forEach(p => {
+    const pr = getProg(p.id);
+    rankTotal[p.rank]++;
+    if (pr.status === 'mastered') { mastered++; rankMast[p.rank]++; }
+    else if (pr.status === 'learning') learning++;
+    if (pr.due <= now) due++;
+    if (pr.starred) starred++;
+  });
+
+  document.getElementById('stat-mastered').textContent = mastered;
+  document.getElementById('stat-mastered-pct').textContent = Math.round((mastered / PHRASES.length) * 100);
+  document.getElementById('stat-learning').textContent = learning;
+  document.getElementById('stat-due').textContent = due;
+  document.getElementById('stat-starred').textContent = starred;
+
+  ['A','B','C'].forEach(r => {
+    const k = r.toLowerCase();
+    document.getElementById(`prog-${k}-text`).textContent = `${rankMast[r]} / ${rankTotal[r]}`;
+    const pct = rankTotal[r] ? Math.round((rankMast[r] / rankTotal[r]) * 100) : 0;
+    document.getElementById(`prog-${k}-bar`).style.width = pct + '%';
+  });
+}
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+  if (name === 'dashboard') updateDashboard();
+  if (name === 'flashcard' && fcQueue.length === 0) buildFcQueue(false);
+  if (name === 'quiz' && quizQueue.length === 0) startQuiz();
+  if (name === 'library') renderLibrary();
+}
+
+function startQuickSession(filter, rank) {
+  document.getElementById('fc-filter').value = filter;
+  document.getElementById('fc-rank').value = rank;
+  buildFcQueue(true);
+  switchTab('flashcard');
+}
+
+// TTS
+function speakText(text) {
+  if (!('speechSynthesis' in window)) {
+    alert('このブラウザは音声読み上げに対応していません。');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const cleaned = text.replace(/\.\.\./g, ' ').trim();
+  const utter = new SpeechSynthesisUtterance(cleaned);
+  utter.lang = 'en-US';
+  utter.rate = parseFloat(document.getElementById('tts-rate').value || '1.0');
+  window.speechSynthesis.speak(utter);
+}
+
+// Flashcard Logic
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildFcQueue(doShuffle) {
+  const rank = document.getElementById('fc-rank').value;
+  const filter = document.getElementById('fc-filter').value;
+  const now = Date.now();
+
+  let list = PHRASES.filter(p => {
+    if (rank !== 'ALL' && p.rank !== rank) return false;
+    const pr = getProg(p.id);
+    if (filter === 'due') return pr.due <= now;
+    if (filter === 'new') return pr.status === 'new';
+    if (filter === 'learning') return pr.status === 'learning';
+    if (filter === 'weak') return pr.lapses > 0;
+    if (filter === 'starred') return pr.starred;
+    return true;
+  });
+
+  if (doShuffle) list = shuffle(list);
+  fcQueue = list;
+  fcIndex = 0;
+  renderFlashcard();
+}
+
+['fc-rank', 'fc-filter', 'fc-dir'].forEach(id => {
+  document.getElementById(id).addEventListener('change', () => buildFcQueue(false));
+});
+
+function statusLabel(st) {
+  if (st === 'mastered') return { text: '定着済み', cls: 'status-mastered' };
+  if (st === 'learning') return { text: '学習中', cls: 'status-learning' };
+  return { text: '未学習', cls: 'status-new' };
+}
+
+function renderFlashcard() {
+  const content = document.getElementById('fc-content');
+  const ans = document.getElementById('fc-answer');
+  const revealWrap = document.getElementById('fc-reveal-wrap');
+  const rateBar = document.getElementById('fc-rate-bar');
+  const sttBox = document.getElementById('stt-box');
+  sttBox.classList.add('hidden');
+  answerRevealed = false;
+  ans.classList.remove('visible');
+  revealWrap.classList.remove('hidden');
+  rateBar.classList.add('hidden');
+
+  if (fcQueue.length === 0 || fcIndex >= fcQueue.length) {
+    currentCard = null;
+    document.getElementById('fc-counter').textContent = '0 / 0';
+    document.getElementById('fc-prompt-label').textContent = '完了';
+    document.getElementById('fc-question').textContent = '対象のフレーズはありません 🎉';
+    document.getElementById('fc-hint').textContent = 'フィルターを「すべて」または別の重要度に変更して続けられます。';
+    document.getElementById('fc-hint').classList.remove('hidden');
+    revealWrap.classList.add('hidden');
+    return;
+  }
+
+  currentCard = fcQueue[fcIndex];
+  const pr = getProg(currentCard.id);
+  const dir = document.getElementById('fc-dir').value;
+
+  const badge = document.getElementById('fc-badge');
+  badge.textContent = currentCard.rank;
+  badge.className = 'badge badge-' + currentCard.rank;
+
+  const stInfo = statusLabel(pr.status);
+  const stEl = document.getElementById('fc-status');
+  stEl.textContent = stInfo.text;
+  stEl.className = 'badge ' + stInfo.cls;
+
+  document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${fcQueue.length}`;
+  document.getElementById('fc-star').classList.toggle('active', !!pr.starred);
+  document.getElementById('fc-hint').classList.add('hidden');
+
+  if (dir === 'JA_EN') {
+    document.getElementById('fc-prompt-label').textContent = '日本語の意味（英語で言ってみよう）';
+    document.getElementById('fc-question').textContent = currentCard.meaning;
+    document.getElementById('fc-answer-label').textContent = '英語表現';
+    document.getElementById('fc-answer-text').textContent = currentCard.phrase;
+  } else {
+    document.getElementById('fc-prompt-label').textContent = '英語表現（意味を瞬時に思い出そう）';
+    document.getElementById('fc-question').textContent = currentCard.phrase;
+    document.getElementById('fc-answer-label').textContent = '日本語の意味';
+    document.getElementById('fc-answer-text').textContent = currentCard.meaning;
+  }
+  document.getElementById('fc-example-text').textContent = currentCard.example;
+}
+
+function revealAnswer() {
+  if (!currentCard) return;
+  answerRevealed = true;
+  document.getElementById('fc-answer').classList.add('visible');
+  document.getElementById('fc-reveal-wrap').classList.add('hidden');
+  document.getElementById('fc-rate-bar').classList.remove('hidden');
+  if (document.getElementById('fc-dir').value === 'EN_JA') {
+    speakText(currentCard.phrase);
+  }
+}
+
+function rateCard(rating) {
+  if (!currentCard) return;
+  const pr = getProg(currentCard.id);
+  const now = Date.now();
+  const DAY = 86400000;
+
+  if (rating === 1) {
+    // Again
+    pr.reps = 0;
+    pr.interval = 0;
+    pr.lapses = (pr.lapses || 0) + 1;
+    pr.status = 'learning';
+    pr.due = now + 60 * 1000;
+    // Re-insert 2 cards later
+    const insertPos = Math.min(fcIndex + 3, fcQueue.length);
+    fcQueue.splice(insertPos, 0, currentCard);
+  } else if (rating === 2) {
+    // Hard
+    pr.reps = Math.max(1, pr.reps);
+    pr.interval = 1;
+    pr.status = 'learning';
+    pr.due = now + DAY * 1;
+  } else if (rating === 3) {
+    // Good
+    pr.reps += 1;
+    pr.interval = pr.interval < 3 ? 3 : Math.round(pr.interval * 1.8);
+    pr.status = pr.interval >= 7 ? 'mastered' : 'learning';
+    pr.due = now + DAY * pr.interval;
+  } else if (rating === 4) {
+    // Easy
+    pr.reps += 1;
+    pr.interval = pr.interval < 7 ? 7 : Math.round(pr.interval * 2.5);
+    pr.status = 'mastered';
+    pr.due = now + DAY * pr.interval;
+  }
+
+  recordActivity();
+  fcIndex += 1;
+  renderFlashcard();
+}
+
+function toggleCurrentStar() {
+  if (!currentCard) return;
+  const pr = getProg(currentCard.id);
+  pr.starred = !pr.starred;
+  saveState();
+  document.getElementById('fc-star').classList.toggle('active', pr.starred);
+}
+
+// Speech Recognition Check
+function normalizeText(s) {
+  return s.toLowerCase().replace(/[^a-z0-9\s']/g, '').replace(/\s+/g, ' ').trim();
+}
+function wordOverlapScore(target, spoken) {
+  const tWords = normalizeText(target).split(' ').filter(Boolean);
+  const sWords = normalizeText(spoken).split(' ').filter(Boolean);
+  if (!tWords.length) return 0;
+  let hits = 0;
+  const sSet = new Set(sWords);
+  tWords.forEach(w => { if (sSet.has(w)) hits++; });
+  return Math.round((hits / tWords.length) * 100);
+}
+function startSpeechCheck() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const box = document.getElementById('stt-box');
+  const st = document.getElementById('stt-status');
+  const res = document.getElementById('stt-result');
+  box.classList.remove('hidden');
+  if (!SR) {
+    st.textContent = 'このブラウザは音声認識（Web Speech API）に対応していません。Chrome/Edge/Safariでお試しください。';
+    res.textContent = '';
+    return;
+  }
+  const rec = new SR();
+  rec.lang = 'en-US';
+  rec.interimResults = false;
+  st.textContent = '聞き取り中... 英語表現を発話してください';
+  res.textContent = '';
+  rec.onresult = (e) => {
+    const transcript = e.results[0][0].transcript;
+    const score = wordOverlapScore(currentCard.phrase, transcript);
+    const color = score >= 80 ? '#16a34a' : (score >= 50 ? '#d97706' : '#dc2626');
+    st.innerHTML = `認識完了 <span class="score-pill" style="background:${color}22; color:${color};">一致率 ${score}%</span>`;
+    res.textContent = `あなたの発話: "${transcript}"`;
+  };
+  rec.onerror = () => {
+    st.textContent = '音声を認識できませんでした。マイク許可を確認して再試行してください。';
+  };
+  rec.start();
+}
+
+// Quiz Logic
+function startQuiz() {
+  const rank = document.getElementById('qz-rank').value;
+  const len = parseInt(document.getElementById('qz-len').value, 10);
+  const pool = PHRASES.filter(p => rank === 'ALL' || p.rank === rank);
+  quizQueue = shuffle(pool).slice(0, Math.min(len, pool.length));
+  quizIdx = 0;
+  quizScore = 0;
+  document.getElementById('quiz-box').classList.remove('hidden');
+  document.getElementById('quiz-done').classList.add('hidden');
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  quizAnswered = false;
+  if (quizIdx >= quizQueue.length) {
+    document.getElementById('quiz-box').classList.add('hidden');
+    document.getElementById('quiz-done').classList.remove('hidden');
+    document.getElementById('qz-final-score').textContent = `${quizScore} / ${quizQueue.length} 正解`;
+    return;
+  }
+  quizCurrent = quizQueue[quizIdx];
+  const badge = document.getElementById('qz-badge');
+  badge.textContent = quizCurrent.rank;
+  badge.className = 'badge badge-' + quizCurrent.rank;
+  document.getElementById('qz-counter').textContent = `第 ${quizIdx + 1} / ${quizQueue.length} 問`;
+  document.getElementById('qz-score').textContent = quizScore;
+  document.getElementById('qz-question').textContent = quizCurrent.meaning;
+  document.getElementById('qz-feedback').classList.add('hidden');
+
+  const distractors = shuffle(PHRASES.filter(p => p.id !== quizCurrent.id && p.rank === quizCurrent.rank)).slice(0, 3);
+  const options = shuffle([quizCurrent, ...distractors]);
+
+  const optWrap = document.getElementById('qz-options');
+  optWrap.innerHTML = '';
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = opt.phrase;
+    btn.onclick = () => selectQuizOption(btn, opt);
+    optWrap.appendChild(btn);
+  });
+}
+
+function selectQuizOption(btn, opt) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const isCorrect = opt.id === quizCurrent.id;
+  const pr = getProg(quizCurrent.id);
+  const DAY = 86400000;
+
+  document.querySelectorAll('.quiz-opt').forEach(b => {
+    b.disabled = true;
+    if (b.textContent === quizCurrent.phrase) b.classList.add('correct');
+  });
+
+  if (isCorrect) {
+    quizScore++;
+    pr.reps += 1;
+    if (pr.status === 'new') {
+      pr.status = 'learning';
+      pr.interval = 2;
+      pr.due = Date.now() + DAY * 2;
+    }
+    document.getElementById('qz-fb-label').textContent = '⭕ 正解！ 例文：';
+    document.getElementById('qz-fb-label').style.color = '#16a34a';
+  } else {
+    btn.classList.add('wrong');
+    pr.lapses = (pr.lapses || 0) + 1;
+    pr.status = 'learning';
+    pr.due = Date.now();
+    document.getElementById('qz-fb-label').textContent = `❌ 不正解（正解: ${quizCurrent.phrase}） 例文：`;
+    document.getElementById('qz-fb-label').style.color = '#dc2626';
+  }
+  recordActivity();
+  document.getElementById('qz-score').textContent = quizScore;
+  document.getElementById('qz-fb-example').textContent = quizCurrent.example;
+  document.getElementById('qz-feedback').classList.remove('hidden');
+}
+
+function nextQuizQuestion() {
+  quizIdx++;
+  renderQuizQuestion();
+}
+
+// Library
+['lib-search', 'lib-rank', 'lib-status'].forEach(id => {
+  document.getElementById(id).addEventListener('input', renderLibrary);
+  document.getElementById(id).addEventListener('change', renderLibrary);
+});
+
+function renderLibrary() {
+  const q = document.getElementById('lib-search').value.trim().toLowerCase();
+  const rank = document.getElementById('lib-rank').value;
+  const st = document.getElementById('lib-status').value;
+
+  const filtered = PHRASES.filter(p => {
+    const pr = getProg(p.id);
+    if (rank !== 'ALL' && p.rank !== rank) return false;
+    if (st === 'starred' && !pr.starred) return false;
+    if (st !== 'ALL' && st !== 'starred' && pr.status !== st) return false;
+    if (q) {
+      const hay = (p.phrase + ' ' + p.meaning + ' ' + p.example).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('lib-count').textContent = filtered.length;
+  const tbody = document.getElementById('lib-tbody');
+  tbody.innerHTML = '';
+  filtered.forEach(p => {
+    const pr = getProg(p.id);
+    const stInfo = statusLabel(pr.status);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><button class="star-btn ${pr.starred ? 'active' : ''}" data-id="${p.id}">★</button></td>
+      <td><span class="badge badge-${p.rank}">${p.rank}</span></td>
+      <td style="font-weight:600; color:#0f172a;">${escapeHtml(p.phrase)}</td>
+      <td>${escapeHtml(p.meaning)}</td>
+      <td style="color:#475569; font-size:0.83rem;">${escapeHtml(p.example)}</td>
+      <td><span class="badge ${stInfo.cls}">${stInfo.text}</span></td>
+      <td><button class="btn btn-outline btn-sm" data-speak="${p.id}">🔊</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  tbody.querySelectorAll('.star-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      const id = Number(b.dataset.id);
+      const pr = getProg(id);
+      pr.starred = !pr.starred;
+      saveState();
+      b.classList.toggle('active', pr.starred);
+    });
+  });
+  tbody.querySelectorAll('[data-speak]').forEach(b => {
+    b.addEventListener('click', () => {
+      const id = Number(b.dataset.speak);
+      const item = PHRASES.find(x => x.id === id);
+      if (item) speakText(item.phrase + '. ' + item.example);
+    });
+  });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// Keyboard Shortcuts
+document.addEventListener('keydown', (e) => {
+  if (!document.getElementById('tab-flashcard').classList.contains('active')) return;
+  if (['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if (e.code === 'Space') {
+    e.preventDefault();
+    if (!answerRevealed) revealAnswer();
+  } else if (answerRevealed && ['1','2','3','4'].includes(e.key)) {
+    rateCard(Number(e.key));
+  } else if (e.key.toLowerCase() === 'r' && currentCard && answerRevealed) {
+    speakText(currentCard.example);
+  }
+});
+
+// Data management
+function exportData() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `meeting_english_progress_${todayStr()}.json`;
+  a.click();
+}
+function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!parsed.progress) throw new Error('invalid');
+      state = parsed;
+      saveState();
+      updateDashboard();
+      alert('学習データを読み込みました。');
+    } catch (err) {
+      alert('JSONファイルの形式が正しくありません。');
+    }
+  };
+  reader.readAsText(file);
+}
+function resetAllData() {
+  if (!confirm('本当にすべての学習履歴を初期化しますか？')) return;
+  state = defaultState();
+  saveState();
+  fcQueue = [];
+  updateDashboard();
+  alert('初期化しました。');
+}
+
+// Init
+updateDashboard();
+</script>
+</body>
+</html>
